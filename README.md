@@ -20,14 +20,19 @@
 ### 环境
 
 - Python 3.12+
-- `reportlab`
+- `reportlab`（见 `requirements.txt`）
 
 ### 命令
 
 ```powershell
-python -m pip install reportlab
-python scripts/build_ai_career_plan_pdf.py
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python scripts\build_ai_career_plan_pdf.py
 ```
+
+如果学校或公司的网络限制使依赖安装失败，先确认能访问 PyPI；也可以在已安装 `reportlab` 的 Python 环境中直接执行生成脚本。
 
 生成文件位于：
 
