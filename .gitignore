@@ -1,0 +1,30 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Test, build, and editor artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.vscode/
+.idea/
+
+# Rendered inspection files are reproducible from the PDF and are not source assets
+tmp/
+
+# OS noise
+Thumbs.db
+Desktop.ini
+.DS_Store
