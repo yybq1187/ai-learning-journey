@@ -1,6 +1,7 @@
 * text=auto
 /.gitattributes text eol=lf
 /.gitignore text eol=lf
+requirements.txt text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.pdf binary
