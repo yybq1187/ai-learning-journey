@@ -1,6 +1,6 @@
 """Analyze the learning sample with Pandas and create reproducible Week 2 artifacts.
 
-This script describes only the 20 self-authored learning examples in this
+This script describes only the self-authored learning examples in this
 repository. Its counts are useful for practicing a data-analysis workflow,
 not for drawing conclusions about real-world mathematics tasks.
 """
@@ -40,7 +40,7 @@ def build_analysis(records: list[dict[str, str]]) -> dict[str, Any]:
     """Build a JSON-serializable data-quality and distribution report."""
     frame = pd.DataFrame(records)
     return {
-        "scope_note": "The data are 20 self-authored learning examples, so the distributions describe this sample only.",
+        "scope_note": "The data are self-authored learning examples, so the distributions describe this sample only.",
         "data_quality": {
             "task_count": int(len(frame)),
             "unique_id_count": int(frame["id"].nunique()),
@@ -70,7 +70,7 @@ def save_bar_chart(counts: dict[str, int], title: str, destination: Path) -> Non
     axis.grid(axis="y", alpha=0.25)
     for bar, value in zip(bars, values, strict=True):
         axis.text(bar.get_x() + bar.get_width() / 2, value + 0.05, str(value), ha="center", va="bottom")
-    figure.text(0.5, 0.01, "20 self-authored learning examples; not a benchmark distribution.", ha="center", fontsize=8)
+    figure.text(0.5, 0.01, "Self-authored learning examples; not a benchmark distribution.", ha="center", fontsize=8)
     figure.tight_layout(rect=(0, 0.05, 1, 1))
     figure.savefig(destination, dpi=160)
     plt.close(figure)

@@ -24,6 +24,12 @@ dist/
 # Rendered inspection files are reproducible from the PDF and are not source assets
 tmp/
 
+# Reproducible local modeling artifacts; reports and source data stay versioned.
+artifacts/
+checkpoints/
+*.sqlite
+.ipynb_checkpoints/
+
 # OS noise
 Thumbs.db
 Desktop.ini

@@ -1,0 +1,92 @@
+"""Create the 100-record Stage 1 dataset from transparent learning templates.
+
+The templates keep the source data compact and auditable.  Each family has
+four numerical or wording variants; split_tasks.py later keeps a whole family
+inside one split so near-duplicate variants cannot leak across evaluation.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DESTINATION = PROJECT_ROOT / "data" / "sample" / "math_tasks_sample.jsonl"
+SOURCE_NOTE = "self-authored Stage 1 learning sample"
+
+
+def _exact(topic: str, family: str, subtopic: str, difficulty: str, question: str, answer: str) -> dict[str, Any]:
+    return {"topic": topic, "template_family": family, "subtopic": subtopic, "difficulty": difficulty,
+            "question_type": "calculation", "question": question, "answer_format": "short_text",
+            "verifier_type": "exact_value", "source_note": SOURCE_NOTE, "reference_answer": answer,
+            "answer_kind": "exact", "required_keywords": []}
+
+
+def _rubric(topic: str, family: str, subtopic: str, difficulty: str, question: str, answer: str, keywords: list[str]) -> dict[str, Any]:
+    return {"topic": topic, "template_family": family, "subtopic": subtopic, "difficulty": difficulty,
+            "question_type": "concept_explanation", "question": question, "answer_format": "short_explanation",
+            "verifier_type": "rubric", "source_note": SOURCE_NOTE, "reference_answer": answer,
+            "answer_kind": "keyword_rubric", "required_keywords": keywords}
+
+
+def build_records() -> list[dict[str, Any]]:
+    """Return five topics × five families × four variants = 100 records."""
+    records: list[dict[str, Any]] = []
+    for a, b in ((2, 3), (3, 5), (4, 7), (5, 9)):
+        records.append(_exact("algebra", "algebra-linear", "linear_equation", "easy", f"解方程 {a}x={a*b}。", f"x={b}"))
+        records.append(_exact("calculus", "calculus-derivative", "derivative", "easy", f"求 f(x)=x^{a} 的导数。", f"{a}x^{a-1}"))
+        records.append(_exact("linear_algebra", "linear-diagonal", "diagonal_matrix", "easy", f"对角矩阵 diag({a}, {b}, -1) 的迹是多少？", str(a+b-1)))
+        records.append(_exact("probability", "probability-dice", "dice_probability", "easy", f"掷一枚公平 {a+2} 面骰子，掷出 1 的概率是多少？", f"1/{a+2}"))
+        records.append(_exact("statistics", "statistics-mean", "arithmetic_mean", "easy", f"样本 {a}、{b}、{a+b} 的算术平均数是多少？", str((2*a+2*b)/3)))
+    for root in (2, 3, 4, 5):
+        records.append(_exact("algebra", "algebra-factor", "factorization", "medium", f"将 x^2-{root*root} 分解为实系数一次因子的乘积。", f"(x-{root})(x+{root})"))
+        records.append(_exact("calculus", "calculus-integral", "definite_integral", "medium", f"计算积分从 0 到 1 的 ∫ x^{root} dx。", f"1/{root+1}"))
+        records.append(_exact("linear_algebra", "linear-rank", "matrix_rank", "medium", f"一个 {root}×{root} 矩阵的所有行都相同，它的秩最多是多少？", "1"))
+        records.append(_exact("probability", "probability-expectation", "discrete_expectation", "medium", f"均匀随机变量取值 1 到 {root}，它的数学期望是多少？", str((root+1)/2)))
+        records.append(_exact("statistics", "statistics-variance", "population_variance", "medium", f"数据 0、{root} 的总体方差是多少？", str((root*root)/4)))
+    for slope, intercept in ((2, 1), (3, -2), (4, 5), (5, -1)):
+        inverse = f"(x-{intercept})/{slope}" if intercept >= 0 else f"(x+{-intercept})/{slope}"
+        records.append(_exact("algebra", "algebra-inverse", "function_inverse", "medium", f"函数 f(x)={slope}x+({intercept}) 的反函数是什么？", inverse))
+        records.append(_exact("calculus", "calculus-limit", "basic_limit", "medium", f"计算极限 lim(x→0) sin({slope}x)/x。", str(slope)))
+        records.append(_exact("linear_algebra", "linear-eigenvalue", "eigenvalue", "medium", f"对角矩阵 diag({slope}, {intercept}, 0) 的特征值集合是什么？", f"{{{slope},{intercept},0}}"))
+        records.append(_exact("probability", "probability-coin", "binomial_probability", "medium", f"连续抛掷 {slope} 枚公平硬币，全部为正面的概率是多少？", f"1/{2**slope}"))
+        records.append(_exact("statistics", "statistics-standardize", "standardization", "medium", f"若均值为 {intercept}、标准差为 {slope}，观测值 {intercept+slope} 的 z 分数是多少？", "1"))
+    for n in (2, 3, 4, 5):
+        records.append(_exact("algebra", "algebra-quadratic", "quadratic_roots", "hard", f"方程 x^2-{n+1}x+{n}=0 的两个根是什么？", f"{{1,{n}}}"))
+        records.append(_exact("calculus", "calculus-second-derivative", "second_derivative", "hard", f"求 f(x)=x^{n+1} 的二阶导数。", f"{n*(n+1)}x^{n-1}"))
+        records.append(_exact("linear_algebra", "linear-dimension", "dimension", "hard", f"R^{n} 的标准基包含多少个向量？", str(n)))
+        records.append(_exact("probability", "probability-conditional", "conditional_probability", "hard", f"袋中有 {n} 个红球和 {n} 个蓝球。已知第一次取到红球，第二次取到蓝球的条件概率是多少？", f"{n}/{2*n-1}"))
+        records.append(_exact("statistics", "statistics-normal", "normal_distribution", "hard", f"正态分布 N({n}, {n*n}) 的标准差是多少？", str(n)))
+    rubric_variants = {
+        "algebra": ("algebra-positivity", "inequality", "对任意实数 x，解释为什么 x^2+{k}>0。", "平方项非负，常数为正，所以和为正。", ["非负", "正"]),
+        "calculus": ("calculus-mvt", "mean_value_theorem", "说明拉格朗日中值定理需要的两个基本条件。", "函数在闭区间连续且在开区间可导。", ["连续", "可导"]),
+        "linear_algebra": ("linear-independence", "linear_independence", "解释为什么包含零向量的向量组线性相关。", "零向量可取非零系数而线性组合仍为零。", ["零向量", "非零系数"]),
+        "probability": ("probability-independence", "independence", "解释独立事件 A、B 同时发生的概率公式。", "独立时联合概率等于两个边缘概率的乘积。", ["独立", "乘积"]),
+        "statistics": ("statistics-significance", "hypothesis_testing", "解释显著性水平 α 与第一类错误的关系。", "显著性水平限制第一类错误概率。", ["第一类错误", "概率"]),
+    }
+    for topic, (family, subtopic, prompt, answer, keywords) in rubric_variants.items():
+        for k in (1, 2, 3, 4):
+            records.append(_rubric(topic, family, subtopic, "hard", prompt.format(k=k), answer, keywords))
+
+    # Families were appended in topic-interleaved order. Stable IDs make reports and tests easier to compare.
+    topic_order = ["algebra", "calculus", "linear_algebra", "probability", "statistics"]
+    records.sort(key=lambda record: (topic_order.index(record["topic"]), record["template_family"], record["question"]))
+    for index, record in enumerate(records, start=1):
+        record["id"] = f"math-{index:03d}"
+    return records
+
+
+def write_dataset(destination: Path = DEFAULT_DESTINATION) -> list[dict[str, Any]]:
+    records = build_records()
+    if len(records) != 100:
+        raise ValueError(f"Expected 100 records, received {len(records)}.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text("\n".join(json.dumps(record, ensure_ascii=False) for record in records) + "\n", encoding="utf-8", newline="\n")
+    return records
+
+
+if __name__ == "__main__":
+    written = write_dataset()
+    print(f"Wrote {len(written)} Stage 1 learning tasks to {DEFAULT_DESTINATION}")
