@@ -1,0 +1,36 @@
+{
+  "scope_note": "The data are 20 self-authored learning examples, so the distributions describe this sample only.",
+  "data_quality": {
+    "task_count": 20,
+    "unique_id_count": 20,
+    "missing_value_count": 0,
+    "duplicate_id_count": 0
+  },
+  "distributions": {
+    "topic": {
+      "algebra": 4,
+      "calculus": 4,
+      "linear_algebra": 4,
+      "probability": 4,
+      "statistics": 4
+    },
+    "difficulty": {
+      "easy": 5,
+      "medium": 10,
+      "hard": 5
+    },
+    "question_type": {
+      "calculation": 7,
+      "concept_explanation": 4,
+      "proof_outline": 4,
+      "short_answer": 5
+    },
+    "verifier_type": {
+      "exact_value": 8,
+      "rubric": 6,
+      "rule_based": 1,
+      "symbolic": 3,
+      "symbolic_or_rule": 2
+    }
+  }
+}
