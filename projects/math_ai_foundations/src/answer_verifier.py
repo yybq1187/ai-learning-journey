@@ -16,6 +16,8 @@ from data_io import DEFAULT_DATA_PATH, load_and_validate_jsonl
 
 def normalize_answer(text: str) -> str:
     """Normalize harmless presentation differences without trying symbolic algebra."""
+    # NFKC 能统一全角标点和视觉相同的 Unicode 写法；它不会尝试改写代数式，
+    # 因为代数等价判断需要更专门的符号工具。
     normalized = unicodedata.normalize("NFKC", text).lower()
     return "".join(normalized.split()).replace("＝", "=").replace("，", ",")
 
@@ -30,6 +32,7 @@ def verify_answer(record: dict[str, Any], candidate: str) -> dict[str, Any]:
         return {"task_id": record["id"], "passed": actual == expected, "kind": "exact",
                 "normalized_expected": expected, "normalized_candidate": actual}
 
+    # 关键词匹配是一种最小且可检查的 rubric，不等于审查论证是否数学上有效。
     normalized_candidate = normalize_answer(candidate)
     matched = [keyword for keyword in record["required_keywords"] if normalize_answer(keyword) in normalized_candidate]
     missing = [keyword for keyword in record["required_keywords"] if keyword not in matched]

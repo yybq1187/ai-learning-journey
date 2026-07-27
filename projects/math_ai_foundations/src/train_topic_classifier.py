@@ -30,6 +30,7 @@ DEFAULT_REPORT_DIR = PROJECT_ROOT / "reports" / "topic_classifier"
 DEFAULT_ARTIFACT_DIR = PROJECT_ROOT / "artifacts" / "topic_classifier"
 PAD_TOKEN = "<PAD>"
 UNK_TOKEN = "<UNK>"
+SPLIT_NAMES = ("train", "validation", "test")
 
 
 def load_split_records(path: Path) -> list[dict[str, Any]]:
@@ -60,6 +61,8 @@ def vectorize(records: list[dict[str, Any]], vocabulary: dict[str, int], label_t
     labels = torch.empty(len(records), dtype=torch.long)
     for row, record in enumerate(records):
         for token in tokenize(record["question"]):
+            # 验证集和测试集会出现训练集中没见过的 token。把它们映射到同一个 UNK 特征，
+            # 才能保持输入向量维度不变，同时不让测试集词汇泄漏进训练词表。
             features[row, vocabulary.get(token, vocabulary[UNK_TOKEN])] += 1
         labels[row] = label_to_index[record["topic"]]
     return features, labels
@@ -70,6 +73,7 @@ def accuracy(logits: torch.Tensor, labels: torch.Tensor) -> float:
 
 
 def evaluate(model: nn.Module, features: torch.Tensor, labels: torch.Tensor, loss_function: nn.Module) -> tuple[float, float, torch.Tensor]:
+    """Evaluate without gradients so validation and test never update the model."""
     model.eval()
     with torch.no_grad():
         logits = model(features)
@@ -79,28 +83,42 @@ def evaluate(model: nn.Module, features: torch.Tensor, labels: torch.Tensor, los
 def save_figures(history: list[dict[str, float]], confusion: list[list[int]], labels: list[str], report_dir: Path) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
     figure, axis = plt.subplots(figsize=(7, 4.5))
-    axis.plot([item["epoch"] for item in history], [item["train_loss"] for item in history], label="train loss")
-    axis.plot([item["epoch"] for item in history], [item["validation_loss"] for item in history], label="validation loss")
-    axis.set_xlabel("epoch"); axis.set_ylabel("cross-entropy loss"); axis.set_title("Stage 1 learning curve")
-    axis.legend(); axis.grid(alpha=0.25); figure.tight_layout(); figure.savefig(report_dir / "learning_curve.png", dpi=160); plt.close(figure)
+    epochs = [item["epoch"] for item in history]
+    train_losses = [item["train_loss"] for item in history]
+    validation_losses = [item["validation_loss"] for item in history]
+    axis.plot(epochs, train_losses, label="train loss")
+    axis.plot(epochs, validation_losses, label="validation loss")
+    axis.set_xlabel("epoch")
+    axis.set_ylabel("cross-entropy loss")
+    axis.set_title("Stage 1 learning curve")
+    axis.legend()
+    axis.grid(alpha=0.25)
+    figure.tight_layout()
+    figure.savefig(report_dir / "learning_curve.png", dpi=160)
+    plt.close(figure)
 
     figure, axis = plt.subplots(figsize=(6, 5))
     image = axis.imshow(confusion, cmap="Blues")
     figure.colorbar(image, ax=axis, label="task count")
     axis.set_xticks(range(len(labels)), labels, rotation=35, ha="right")
     axis.set_yticks(range(len(labels)), labels)
-    axis.set_xlabel("predicted topic"); axis.set_ylabel("true topic"); axis.set_title("Stage 1 test confusion matrix")
+    axis.set_xlabel("predicted topic")
+    axis.set_ylabel("true topic")
+    axis.set_title("Stage 1 test confusion matrix")
     for row, values in enumerate(confusion):
         for column, value in enumerate(values):
             axis.text(column, row, str(value), ha="center", va="center")
-    figure.tight_layout(); figure.savefig(report_dir / "test_confusion_matrix.png", dpi=160); plt.close(figure)
+    figure.tight_layout()
+    figure.savefig(report_dir / "test_confusion_matrix.png", dpi=160)
+    plt.close(figure)
 
 
 def train(records: list[dict[str, Any]], config: dict[str, Any], report_dir: Path, artifact_dir: Path) -> dict[str, Any]:
     """Run the complete CPU experiment and return the saved summary payload."""
     seed = int(config["seed"])
-    random.seed(seed); torch.manual_seed(seed)
-    by_split = {name: [record for record in records if record["split"] == name] for name in ("train", "validation", "test")}
+    random.seed(seed)
+    torch.manual_seed(seed)
+    by_split = {name: [record for record in records if record["split"] == name] for name in SPLIT_NAMES}
     labels = sorted({record["topic"] for record in records})
     label_to_index = {label: index for index, label in enumerate(labels)}
     vocabulary = build_vocabulary(by_split["train"])
@@ -108,7 +126,7 @@ def train(records: list[dict[str, Any]], config: dict[str, Any], report_dir: Pat
     validation_x, validation_y = vectorize(by_split["validation"], vocabulary, label_to_index)
     test_x, test_y = vectorize(by_split["test"], vocabulary, label_to_index)
 
-    # One linear layer exposes the basic training ingredients without hiding them in a high-level pipeline.
+    # 单层线性模型刻意保留最少结构，让我能直接看到特征、损失、梯度和优化器各自的作用。
     model = nn.Linear(len(vocabulary), len(labels))
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config["learning_rate"]))
     loss_function = nn.CrossEntropyLoss()
@@ -130,6 +148,7 @@ def train(records: list[dict[str, Any]], config: dict[str, Any], report_dir: Pat
                         "validation_loss": validation_loss, "validation_accuracy": validation_accuracy})
         if validation_accuracy > best_validation_accuracy:
             best_validation_accuracy = validation_accuracy
+            # 必须复制张量：后续 epoch 仍会修改模型参数，不能只保存一个会被继续改动的引用。
             best_state = {name: tensor.detach().clone() for name, tensor in model.state_dict().items()}
 
     assert best_state is not None
@@ -145,8 +164,11 @@ def train(records: list[dict[str, Any]], config: dict[str, Any], report_dir: Pat
                                 "predicted_topic": labels[prediction], "confidence": round(float(probability[prediction]), 6),
                                 "correct": truth == prediction})
 
-    report_dir.mkdir(parents=True, exist_ok=True); artifact_dir.mkdir(parents=True, exist_ok=True)
-    torch.save({"model_state": best_state, "vocabulary": vocabulary, "labels": labels, "config": config}, artifact_dir / "best_model.pt")
+    report_dir.mkdir(parents=True, exist_ok=True)
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    # 本地权重便于重新载入，但会被 Git 忽略；公开报告保留了复现实验所需的配置和指标。
+    checkpoint = {"model_state": best_state, "vocabulary": vocabulary, "labels": labels, "config": config}
+    torch.save(checkpoint, artifact_dir / "best_model.pt")
     save_figures(history, confusion, labels, report_dir)
     summary = {"scope_note": "Small self-authored learning sample; results are not benchmark claims.", "config": config,
                "dataset_sizes": {name: len(items) for name, items in by_split.items()}, "vocabulary_size": len(vocabulary),

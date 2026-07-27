@@ -42,6 +42,7 @@ def _validate_record(raw_record: Any, line_number: int, seen_ids: set[str]) -> t
     if not isinstance(raw_record, dict):
         return None, [f"{prefix} a record must be a JSON object."]
 
+    # 先检查字段是否齐全，再检查取值含义；这样后面的错误信息才能安全读取字段。
     missing = [field for field in REQUIRED_FIELDS if field not in raw_record]
     if missing:
         return None, [f"{prefix} missing required field(s): {', '.join(missing)}."]
@@ -64,6 +65,7 @@ def _validate_record(raw_record: Any, line_number: int, seen_ids: set[str]) -> t
         errors.append(f"{prefix} difficulty must be one of {', '.join(sorted(ALLOWED_DIFFICULTIES))}.")
     if isinstance(raw_record["answer_kind"], str) and raw_record["answer_kind"] not in ALLOWED_ANSWER_KINDS:
         errors.append(f"{prefix} answer_kind must be one of {', '.join(sorted(ALLOWED_ANSWER_KINDS))}.")
+    # 答案类型决定关键词列表是否有意义，避免验证器悄悄采用错误的评测规则。
     if raw_record.get("answer_kind") == "exact" and keywords:
         errors.append(f"{prefix} exact answers must use an empty required_keywords list.")
     if raw_record.get("answer_kind") == "keyword_rubric" and not keywords:
@@ -75,6 +77,7 @@ def _validate_record(raw_record: Any, line_number: int, seen_ids: set[str]) -> t
     if errors:
         return None, errors
 
+    # 只有通过校验的记录才占用 ID，坏行不能掩盖后面恰好复用该 ID 的有效记录。
     seen_ids.add(task_id)
     return {field: raw_record[field] for field in REQUIRED_FIELDS}, []
 

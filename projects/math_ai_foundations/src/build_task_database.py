@@ -20,6 +20,7 @@ def build_database(records: list[dict[str, Any]], database_path: Path) -> None:
     database_path.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(database_path)
     try:
+        # 每次重建数据库是有意的：JSONL 保持可追踪的源数据，SQLite 只是可查询的本地视图。
         connection.executescript("""
             DROP TABLE IF EXISTS task_keywords;
             DROP TABLE IF EXISTS tasks;
@@ -41,6 +42,7 @@ def build_database(records: list[dict[str, Any]], database_path: Path) -> None:
                :question_type, :question, :answer_format, :verifier_type, :reference_answer, :answer_kind)""",
             records,
         )
+        # 关键词单独建表，因此一条题可以对应多个 rubric 概念，而不必把 JSON 列表塞进 SQL 文本。
         connection.executemany(
             "INSERT INTO task_keywords(task_id, keyword) VALUES (?, ?)",
             [(record["id"], keyword) for record in records for keyword in record["required_keywords"]],
@@ -56,18 +58,27 @@ def query_observations(database_path: Path, topic: str = "probability") -> dict[
     connection = sqlite3.connect(database_path)
     try:
         connection.row_factory = sqlite3.Row
+
         def grouped(column: str) -> dict[str, int]:
-            rows = connection.execute(f"SELECT {column}, COUNT(*) AS count FROM tasks GROUP BY {column} ORDER BY {column}")
+            query = f"SELECT {column}, COUNT(*) AS count FROM tasks GROUP BY {column} ORDER BY {column}"
+            rows = connection.execute(query)
             return {row[column]: row["count"] for row in rows}
+
+        # 查询值与 SQL 文本分开传入；未来即使主题来自用户输入，也不会改变 SQL 结构。
         selected = connection.execute(
             "SELECT id, subtopic, difficulty, question FROM tasks WHERE topic = ? ORDER BY id LIMIT 3", (topic,)
         ).fetchall()
         keyword_count = connection.execute("SELECT COUNT(*) FROM task_keywords").fetchone()[0]
         topic_counts = grouped("topic")
-        result = {"task_count": sum(topic_counts.values()), "topic_counts": topic_counts,
-            "difficulty_counts": grouped("difficulty"), "verifier_type_counts": grouped("verifier_type"),
-            "rubric_keyword_count": keyword_count, "example_topic": topic,
-            "example_tasks": [dict(row) for row in selected]}
+        result = {
+            "task_count": sum(topic_counts.values()),
+            "topic_counts": topic_counts,
+            "difficulty_counts": grouped("difficulty"),
+            "verifier_type_counts": grouped("verifier_type"),
+            "rubric_keyword_count": keyword_count,
+            "example_topic": topic,
+            "example_tasks": [dict(row) for row in selected],
+        }
     finally:
         connection.close()
     return result

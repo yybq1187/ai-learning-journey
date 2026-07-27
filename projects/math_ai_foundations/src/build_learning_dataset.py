@@ -18,22 +18,49 @@ SOURCE_NOTE = "self-authored Stage 1 learning sample"
 
 
 def _exact(topic: str, family: str, subtopic: str, difficulty: str, question: str, answer: str) -> dict[str, Any]:
-    return {"topic": topic, "template_family": family, "subtopic": subtopic, "difficulty": difficulty,
-            "question_type": "calculation", "question": question, "answer_format": "short_text",
-            "verifier_type": "exact_value", "source_note": SOURCE_NOTE, "reference_answer": answer,
-            "answer_kind": "exact", "required_keywords": []}
+    """Create a calculation task whose answer can be compared after normalization."""
+    return {
+        "topic": topic,
+        "template_family": family,
+        "subtopic": subtopic,
+        "difficulty": difficulty,
+        "question_type": "calculation",
+        "question": question,
+        "answer_format": "short_text",
+        "verifier_type": "exact_value",
+        "source_note": SOURCE_NOTE,
+        "reference_answer": answer,
+        "answer_kind": "exact",
+        # 精确答案没有概念清单；为它人为添加关键词会混淆两种验证逻辑。
+        "required_keywords": [],
+    }
 
 
 def _rubric(topic: str, family: str, subtopic: str, difficulty: str, question: str, answer: str, keywords: list[str]) -> dict[str, Any]:
-    return {"topic": topic, "template_family": family, "subtopic": subtopic, "difficulty": difficulty,
-            "question_type": "concept_explanation", "question": question, "answer_format": "short_explanation",
-            "verifier_type": "rubric", "source_note": SOURCE_NOTE, "reference_answer": answer,
-            "answer_kind": "keyword_rubric", "required_keywords": keywords}
+    """Create an explanation task with a deliberately small, transparent rubric."""
+    return {
+        "topic": topic,
+        "template_family": family,
+        "subtopic": subtopic,
+        "difficulty": difficulty,
+        "question_type": "concept_explanation",
+        "question": question,
+        "answer_format": "short_explanation",
+        "verifier_type": "rubric",
+        "source_note": SOURCE_NOTE,
+        "reference_answer": answer,
+        "answer_kind": "keyword_rubric",
+        # 关键词 rubric 只能说明概念覆盖情况，不能证明数学推理本身正确。
+        "required_keywords": keywords,
+    }
 
 
 def build_records() -> list[dict[str, Any]]:
     """Return five topics × five families × four variants = 100 records."""
     records: list[dict[str, Any]] = []
+
+    # 每个循环都为五个主题各加入同一模板家族的四个变体。固定家族大小，
+    # 才能在后续稳定得到每类 12/4/4 的 family-aware 划分。
     for a, b in ((2, 3), (3, 5), (4, 7), (5, 9)):
         records.append(_exact("algebra", "algebra-linear", "linear_equation", "easy", f"解方程 {a}x={a*b}。", f"x={b}"))
         records.append(_exact("calculus", "calculus-derivative", "derivative", "easy", f"求 f(x)=x^{a} 的导数。", f"{a}x^{a-1}"))
@@ -59,6 +86,8 @@ def build_records() -> list[dict[str, Any]]:
         records.append(_exact("linear_algebra", "linear-dimension", "dimension", "hard", f"R^{n} 的标准基包含多少个向量？", str(n)))
         records.append(_exact("probability", "probability-conditional", "conditional_probability", "hard", f"袋中有 {n} 个红球和 {n} 个蓝球。已知第一次取到红球，第二次取到蓝球的条件概率是多少？", f"{n}/{2*n-1}"))
         records.append(_exact("statistics", "statistics-normal", "normal_distribution", "hard", f"正态分布 N({n}, {n*n}) 的标准差是多少？", str(n)))
+    # 每个主题的第五个家族用于练习解释题检查。关键词数量有意保持很少，
+    # 这样可以直接看见这种简单 rubric 的能力边界。
     rubric_variants = {
         "algebra": ("algebra-positivity", "inequality", "对任意实数 x，解释为什么 x^2+{k}>0。", "平方项非负，常数为正，所以和为正。", ["非负", "正"]),
         "calculus": ("calculus-mvt", "mean_value_theorem", "说明拉格朗日中值定理需要的两个基本条件。", "函数在闭区间连续且在开区间可导。", ["连续", "可导"]),

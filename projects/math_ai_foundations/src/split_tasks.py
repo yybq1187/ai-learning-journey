@@ -28,12 +28,15 @@ def create_split(records: list[dict[str, Any]], seed: int = DEFAULT_SEED) -> lis
     for record in records:
         by_topic[record["topic"]][record["template_family"]].append(record)
 
+    # 使用独立随机数生成器而不是全局随机状态；在另一台机器上复用该种子也应得到同一划分。
     rng = random.Random(seed)
     assigned: list[dict[str, Any]] = []
     for topic in sorted(ALLOWED_TOPICS):
         families = list(by_topic[topic].items())
         if len(families) != 5 or any(len(items) != 4 for _, items in families):
             raise ValueError(f"{topic} must contain five families of four tasks for the Stage 1 split.")
+        # 打乱的是“家族”而不是单条记录；否则训练过某个表述变体后，测试集中
+        # 还可能出现几乎相同的变体，导致评估分数虚高。
         rng.shuffle(families)
         cursor = 0
         for split_name, family_count in SPLIT_FAMILY_COUNTS.items():
