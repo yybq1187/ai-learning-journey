@@ -1,0 +1,29 @@
+{
+  "scope_note": "固定的自编学习任务子集，不是通用数学基准。",
+  "task_count": 10,
+  "unique_id_count": 10,
+  "unique_question_count": 10,
+  "topic_counts": {
+    "algebra": 2,
+    "calculus": 2,
+    "linear_algebra": 2,
+    "probability": 2,
+    "statistics": 2
+  },
+  "answer_kind_counts": {
+    "exact": 5,
+    "keyword_rubric": 5
+  },
+  "source_task_ids": [
+    "math-009",
+    "math-013",
+    "math-021",
+    "math-033",
+    "math-041",
+    "math-053",
+    "math-061",
+    "math-077",
+    "math-081",
+    "math-089"
+  ]
+}
