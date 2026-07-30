@@ -1,0 +1,41 @@
+{
+  "task_count": 100,
+  "topic_counts": {
+    "algebra": 20,
+    "calculus": 20,
+    "linear_algebra": 20,
+    "probability": 20,
+    "statistics": 20
+  },
+  "difficulty_counts": {
+    "easy": 20,
+    "hard": 40,
+    "medium": 40
+  },
+  "verifier_type_counts": {
+    "exact_value": 80,
+    "rubric": 20
+  },
+  "rubric_keyword_count": 40,
+  "example_topic": "probability",
+  "example_tasks": [
+    {
+      "id": "math-061",
+      "subtopic": "binomial_probability",
+      "difficulty": "medium",
+      "question": "连续抛掷 2 枚公平硬币，全部为正面的概率是多少？"
+    },
+    {
+      "id": "math-062",
+      "subtopic": "binomial_probability",
+      "difficulty": "medium",
+      "question": "连续抛掷 3 枚公平硬币，全部为正面的概率是多少？"
+    },
+    {
+      "id": "math-063",
+      "subtopic": "binomial_probability",
+      "difficulty": "medium",
+      "question": "连续抛掷 4 枚公平硬币，全部为正面的概率是多少？"
+    }
+  ]
+}

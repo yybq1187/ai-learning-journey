@@ -1,0 +1,8 @@
+{
+  "seed": 20260727,
+  "epochs": 80,
+  "learning_rate": 0.03,
+  "batch_size": 16,
+  "minimum_character_frequency": 1,
+  "model": "character_bag_of_words_linear_classifier"
+}
