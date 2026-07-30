@@ -1,0 +1,10 @@
+{
+  "selection_rule": "每个主题 4 条，共 10 条确定性、5 条概念、5 条解释；只使用 development/calibration，保留 holdout。",
+  "task_ids": [
+    "s3-algebra-01", "s3-algebra-03", "s3-algebra-05", "s3-algebra-06",
+    "s3-calculus-01", "s3-calculus-03", "s3-calculus-05", "s3-calculus-06",
+    "s3-linear-algebra-01", "s3-linear-algebra-03", "s3-linear-algebra-05", "s3-linear-algebra-06",
+    "s3-probability-01", "s3-probability-03", "s3-probability-05", "s3-probability-06",
+    "s3-statistics-01", "s3-statistics-03", "s3-statistics-05", "s3-statistics-06"
+  ]
+}
