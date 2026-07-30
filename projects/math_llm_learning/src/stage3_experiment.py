@@ -277,6 +277,26 @@ def build_public_reports(
             },
             "latency_ms_total": sum(row["latency_ms"] or 0 for row in subset),
         }
+    retrieval_support: dict[str, Any] = {
+        "reviewed": True,
+        "status_counts": {},
+        "note": "逐条核对 retrieval 回答中的核心引用 claim 与固定教材片段；未复核 baseline（无引用）。",
+    }
+    audit_path = PROJECT_ROOT / "data" / "audits" / "stage3_citation_support_audit.jsonl"
+    if audit_path.is_file():
+        audit_rows = [json.loads(line) for line in audit_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        expected_audit_ids = {task["id"] for task in tasks}
+        observed_audit_ids = {row.get("task_id") for row in audit_rows}
+        if observed_audit_ids != expected_audit_ids or len(audit_rows) != len(tasks):
+            raise ValueError("阶段三引用支持复核必须恰好覆盖 20 条 retrieval 回答。")
+        retrieval_support["status_counts"] = dict(sorted(Counter(row["support_status"] for row in audit_rows).items()))
+        retrieval_support["details"] = audit_rows
+    else:
+        retrieval_support = {
+            "reviewed": False,
+            "status_counts": {"not_reviewed": len(tasks)},
+            "note": "尚未执行内容支持复核；引用存在与 ID 合法不能代表引用内容支持结论。",
+        }
     paired = []
     keyed = {(row["task_id"], row["variant"]): row for row in public}
     for task in tasks:
@@ -306,6 +326,7 @@ def build_public_reports(
             "backend_details": public[0]["backend_details"],
         },
         "variants": variant_stats,
+        "retrieval_citation_support_audit": retrieval_support,
         "paired_tasks": paired,
         "limitations": [
             "20 条分层自编任务仍然是小样本，不能外推为通用数学能力。",
@@ -351,6 +372,15 @@ def render_markdown(summary: dict[str, Any]) -> str:
             f"| {item['task_id']} | {item['topic']} / {item['task_type']} | {item['baseline_status']} ({item['baseline_surface']}) | "
             f"{item['retrieval_status']} ({item['retrieval_surface']}) | {item['retrieval_citation_present']} / {item['retrieval_citation_id_valid']} |"
         )
+    support = summary["retrieval_citation_support_audit"]
+    lines.extend([
+        "",
+        "## 引用内容支持复核",
+        "",
+        f"- 是否逐条复核：{support['reviewed']}",
+        f"- 状态计数：`{json.dumps(support['status_counts'], ensure_ascii=False, sort_keys=True)}`",
+        f"- 说明：{support['note']}",
+    ])
     lines.extend(["", "## 限制", ""])
     lines.extend(f"- {item}" for item in summary["limitations"])
     lines.append("")
