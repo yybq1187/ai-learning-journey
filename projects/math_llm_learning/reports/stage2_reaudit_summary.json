@@ -1,0 +1,58 @@
+{
+  "title": "阶段二 20 条真实回答的阶段三分层再审计",
+  "record_count": 20,
+  "audit_design": "第一遍使用评测器 v2 显式规则；第二遍读取独立保存的数学与引用复核；冲突逐项保留。",
+  "variants": {
+    "baseline": {
+      "count": 10,
+      "mathematical_status": {
+        "correct": 9,
+        "incorrect": 1
+      },
+      "surface_status": {
+        "mismatch": 3,
+        "normalizable": 1,
+        "not_applicable": 5,
+        "symbolically_equivalent": 1
+      },
+      "failure_origin": {
+        "evaluator": 7,
+        "model": 1,
+        "none": 2
+      },
+      "citation_support_status": {
+        "not_reviewed": 10
+      },
+      "audit_conflict_count": 7
+    },
+    "retrieval": {
+      "count": 10,
+      "mathematical_status": {
+        "correct": 10
+      },
+      "surface_status": {
+        "mismatch": 2,
+        "normalizable": 1,
+        "not_applicable": 5,
+        "numerically_equivalent": 1,
+        "symbolically_equivalent": 1
+      },
+      "failure_origin": {
+        "evaluator": 8,
+        "none": 2
+      },
+      "citation_support_status": {
+        "supported": 10
+      },
+      "audit_conflict_count": 7
+    }
+  },
+  "overall": {
+    "mathematically_correct": 19,
+    "mathematically_incorrect": 1,
+    "evaluator_origin_failures": 15,
+    "model_origin_failures": 1,
+    "audit_conflicts": 14
+  },
+  "scope_note": "引用支持复核只判断所引片段是否支持回答中的核心结论；没有对长篇解释的证明严谨性做完整同行评议。"
+}
