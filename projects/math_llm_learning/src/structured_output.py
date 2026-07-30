@@ -27,7 +27,11 @@ CODE_FENCE_PATTERN = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.IGNORE
 
 @dataclass(frozen=True)
 class ParseResult:
-    """保存成功解析的回答或全部结构错误；两者不会同时存在。"""
+    """保存 JSON 对象和全部结构错误。
+
+    JSON 语法正确但 Schema 不合规时仍保留 ``answer``，让评测层能够同时暴露
+    “结构错误”和“可读取字段中的答案错误”。只有空响应或 JSON 语法错误没有对象。
+    """
 
     answer: dict[str, Any] | None
     errors: list[str]
@@ -128,4 +132,4 @@ def parse_structured_answer(
     except json.JSONDecodeError as exc:
         return ParseResult(None, [f"JSON 解析失败：第 {exc.lineno} 行第 {exc.colno} 列，{exc.msg}。"])
     errors = validate_structured_answer(payload, expected_task_id, allowed_source_ids)
-    return ParseResult(payload if not errors else None, errors)
+    return ParseResult(payload if isinstance(payload, dict) else None, errors)

@@ -87,6 +87,8 @@ class RunExperimentTests(unittest.TestCase):
         self.assertEqual(second["skipped_success"], 1)
         self.assertEqual(endpoint.call_count, 1)
         self.assertEqual(len(records), 1)
+        self.assertTrue(records[0]["evaluation"]["structure_passed"])
+        self.assertTrue(records[0]["evaluation"]["answer_passed"])
 
 
 if __name__ == "__main__":

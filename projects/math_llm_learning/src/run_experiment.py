@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Literal
 
+from evaluation import evaluate_response
 from llm_api import CallRequest, call_llm, create_openai_client
 from prompting import load_prompt_template, render_prompt
 from run_logging import (
@@ -176,6 +177,7 @@ def execute_items(
         result = call_llm(active_client, settings, request, schema)
         parsed_response: dict[str, Any] | None = None
         structure_errors: list[str] = []
+        parsed = None
         if result.status == "success" and result.raw_response is not None:
             parsed = parse_structured_answer(
                 result.raw_response,
@@ -184,12 +186,20 @@ def execute_items(
             )
             parsed_response = parsed.answer
             structure_errors = parsed.errors
+        evaluation = evaluate_response(
+            task=item.record,
+            call_status=result.status,
+            parsed=parsed,
+            variant=item.variant,
+            allowed_source_ids=request.allowed_source_ids,
+        )
         record = build_run_record(
             request,
             result,
             settings,
             parsed_response=parsed_response,
             structure_errors=structure_errors,
+            evaluation=evaluation.to_dict(),
         )
         append_run_record(log_path, record)
         completed += 1

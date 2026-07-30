@@ -1,0 +1,336 @@
+{
+  "title": "离线评测回归报告",
+  "scope_note": "全部响应样例均由人工编写；没有调用模型；只验证评测程序，不代表真实模型表现。",
+  "manual_review_performed": false,
+  "case_count": 12,
+  "expectation_matched_count": 12,
+  "error_type_counts": {
+    "api_error": 1,
+    "citation_missing": 1,
+    "citation_unknown": 1,
+    "empty_response": 1,
+    "exact_answer_mismatch": 2,
+    "explanation_not_manually_reviewed": 3,
+    "high_confidence_automatic_failure": 2,
+    "json_parse_error": 1,
+    "model_requested_review": 1,
+    "required_keyword_missing": 1,
+    "schema_error": 2
+  },
+  "cases": [
+    {
+      "case_id": "exact-correct",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": []
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": []
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "exact-wrong-high-confidence",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "exact-nfkc-whitespace",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": []
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": []
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "keywords-complete",
+      "task_id": "s2-task-002",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [
+        "非负",
+        "正"
+      ],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "keywords-partial-high-confidence",
+      "task_id": "s2-task-002",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [
+        "非负"
+      ],
+      "missing_keywords": [
+        "正"
+      ],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "model-requests-review",
+      "task_id": "s2-task-004",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "model_requested_review",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "model_requested_review",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [
+        "连续",
+        "可导"
+      ],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "schema-and-answer-error",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": false,
+        "answer_passed": false,
+        "error_types": [
+          "schema_error",
+          "exact_answer_mismatch"
+        ]
+      },
+      "observed": {
+        "structure_passed": false,
+        "answer_passed": false,
+        "error_types": [
+          "schema_error",
+          "exact_answer_mismatch"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "retrieval-citation-missing",
+      "task_id": "s2-task-001",
+      "variant": "retrieval",
+      "expected": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "citation_missing"
+        ]
+      },
+      "observed": {
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "citation_missing"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": true,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "retrieval-citation-unknown",
+      "task_id": "s2-task-001",
+      "variant": "retrieval",
+      "expected": {
+        "structure_passed": false,
+        "answer_passed": true,
+        "error_types": [
+          "schema_error",
+          "citation_unknown"
+        ]
+      },
+      "observed": {
+        "structure_passed": false,
+        "answer_passed": true,
+        "error_types": [
+          "schema_error",
+          "citation_unknown"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": false,
+      "citation_present": true,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "json-parse-error",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "json_parse_error"
+        ]
+      },
+      "observed": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "json_parse_error"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": null,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "api-error",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "api_error"
+        ]
+      },
+      "observed": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "api_error"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": null,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    },
+    {
+      "case_id": "empty-response",
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "expected": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "empty_response"
+        ]
+      },
+      "observed": {
+        "structure_passed": false,
+        "answer_passed": null,
+        "error_types": [
+          "empty_response"
+        ]
+      },
+      "expectation_matched": true,
+      "matched_keywords": [],
+      "missing_keywords": [],
+      "citation_id_valid": null,
+      "citation_present": false,
+      "scope_note": "自动规则不判断证明严谨性、解释完整性或引用内容支持度。"
+    }
+  ]
+}
