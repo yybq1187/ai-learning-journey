@@ -60,8 +60,12 @@ def _content_fingerprint(system_prompt: str, user_prompt: str) -> str:
     return hashlib.sha256(payload).hexdigest()[:16]
 
 
-def render_prompt(record: dict[str, Any], template: PromptTemplate) -> RenderedPrompt:
-    """把隔离后的任务输入和 JSON Schema 填入模板。"""
+def render_prompt(
+    record: dict[str, Any],
+    template: PromptTemplate,
+    contexts: list[dict[str, Any]] | None = None,
+) -> RenderedPrompt:
+    """把隔离后的任务输入、可选检索上下文和 JSON Schema 填入模板。"""
     schema_text = json.dumps(template.output_schema, ensure_ascii=False, indent=2)
     task_text = json.dumps(build_prompt_input(record), ensure_ascii=False, indent=2)
     if "{{OUTPUT_SCHEMA}}" not in template.system_template:
@@ -70,6 +74,15 @@ def render_prompt(record: dict[str, Any], template: PromptTemplate) -> RenderedP
         raise ValueError("user_template.txt 缺少 {{TASK_INPUT}} 占位符。")
     system_prompt = template.system_template.replace("{{OUTPUT_SCHEMA}}", schema_text)
     user_prompt = template.user_template.replace("{{TASK_INPUT}}", task_text)
+    has_context_placeholder = "{{RETRIEVAL_CONTEXT}}" in user_prompt
+    if contexts is not None:
+        if not has_context_placeholder:
+            raise ValueError("当前提示词版本没有 {{RETRIEVAL_CONTEXT}} 占位符。")
+        # 只序列化检索层已经筛选过的公开字段，不把任务评测答案带入上下文。
+        context_text = json.dumps(contexts, ensure_ascii=False, indent=2)
+        user_prompt = user_prompt.replace("{{RETRIEVAL_CONTEXT}}", context_text)
+    elif has_context_placeholder:
+        raise ValueError("检索提示词需要显式提供 contexts。")
     return RenderedPrompt(
         version=template.version,
         fingerprint=_content_fingerprint(system_prompt, user_prompt),

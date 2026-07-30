@@ -45,6 +45,25 @@ class PromptingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_prompt_template("../outside")
 
+    def test_retrieval_prompt_requires_context_and_contains_only_public_context(self) -> None:
+        template = load_prompt_template("math_answer_rag_v1")
+        with self.assertRaisesRegex(ValueError, "contexts"):
+            render_prompt(self.record, template)
+        contexts = [{
+            "source_id": "source-001",
+            "title": "示例资料",
+            "score": 1.2,
+            "snippet": "示例片段",
+            "text_zh": "公开中文片段",
+            "text_en": "public English text",
+            "source_title": "Example",
+        }]
+        rendered = render_prompt(self.record, template, contexts=contexts)
+        self.assertEqual(rendered.version, "math_answer_rag_v1")
+        self.assertIn("source-001", rendered.user_prompt)
+        self.assertNotIn("reference_answer", rendered.user_prompt)
+        self.assertNotIn(self.record["evaluation"]["reference_answer"], rendered.user_prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

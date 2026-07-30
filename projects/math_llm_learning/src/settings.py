@@ -144,3 +144,9 @@ def require_execution_settings(settings: LLMSettings) -> None:
         missing.append("MATH_LLM_MODEL")
     if missing:
         raise ValueError("真实调用所需配置尚未完成：" + "、".join(missing) + "。")
+
+
+def require_model_setting(settings: LLMSettings) -> None:
+    """Codex CLI 自行管理认证，因此这一后端只要求项目明确记录模型。"""
+    if not settings.model:
+        raise ValueError("Codex CLI 实验所需配置尚未完成：MATH_LLM_MODEL。")

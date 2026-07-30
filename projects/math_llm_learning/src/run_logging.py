@@ -89,6 +89,8 @@ def build_run_record(
     parsed_response: dict[str, Any] | None,
     structure_errors: list[str],
     evaluation: dict[str, Any] | None = None,
+    execution_backend: str = "openai_sdk",
+    backend_details: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """把调用、解析和评测拼成完整本地记录；不保存密钥或 base URL。"""
     cost, cost_note = _cost_details(result, settings)
@@ -100,8 +102,12 @@ def build_run_record(
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "model": request.model,
         "provider_label": settings.provider_label,
+        "execution_backend": execution_backend,
+        "backend_details": backend_details or {},
         "api_mode": settings.api_mode,
-        "schema_mode": settings.schema_mode,
+        "schema_mode": (
+            "codex_output_schema" if execution_backend == "codex_cli" else settings.schema_mode
+        ),
         "prompt_version": request.prompt_version,
         "prompt_fingerprint": request.prompt_fingerprint,
         "allowed_source_ids": request.allowed_source_ids,

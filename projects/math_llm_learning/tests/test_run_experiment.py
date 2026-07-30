@@ -13,6 +13,7 @@ from types import SimpleNamespace
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from llm_api import CallResult  # noqa: E402
 from run_experiment import build_experiment_items, dry_run_summary, execute_items  # noqa: E402
 from run_logging import load_run_records  # noqa: E402
 from settings import load_settings  # noqa: E402
@@ -53,9 +54,10 @@ class RunExperimentTests(unittest.TestCase):
         })
 
     def test_dry_run_builds_plan_without_client(self) -> None:
-        summary = dry_run_summary(self.items, self.settings, "dry-test")
+        summary = dry_run_summary(self.items, self.settings, "dry-test", "codex_cli")
         self.assertEqual(summary["planned_call_count"], 1)
         self.assertIn("不会", summary["mode"])
+        self.assertEqual(summary["configuration"]["execution_backend"], "codex_cli")
 
     def test_execute_logs_immediately_and_resume_skips_success(self) -> None:
         endpoint = FakeResponses()
@@ -89,6 +91,31 @@ class RunExperimentTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertTrue(records[0]["evaluation"]["structure_passed"])
         self.assertTrue(records[0]["evaluation"]["answer_passed"])
+
+    def test_codex_backend_needs_model_but_not_project_api_key(self) -> None:
+        settings = load_settings(environ={"MATH_LLM_MODEL": "fake-model"})
+
+        def adapter(current_settings, current_request, schema):
+            return CallResult("success", VALID_RESPONSE, 20, 10, 30, 4, "thread", None, None)
+
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "codex.jsonl"
+            result = execute_items(
+                self.items,
+                settings,
+                "codex-test",
+                log_path,
+                resume=False,
+                retry_failed=False,
+                limit=None,
+                execution_backend="codex_cli",
+                call_adapter=adapter,
+            )
+            records = load_run_records(log_path)
+        self.assertEqual(result["execution_backend"], "codex_cli")
+        self.assertEqual(records[0]["execution_backend"], "codex_cli")
+        self.assertEqual(records[0]["backend_details"]["codex_reasoning_effort"], "low")
+        self.assertEqual(records[0]["schema_mode"], "codex_output_schema")
 
 
 if __name__ == "__main__":

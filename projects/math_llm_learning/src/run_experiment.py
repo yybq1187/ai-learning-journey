@@ -22,12 +22,14 @@ from run_logging import (
     experiment_log_path,
     load_run_records,
 )
-from settings import LLMSettings, load_settings, require_execution_settings
+from settings import LLMSettings, load_settings, require_execution_settings, require_model_setting
 from structured_output import parse_structured_answer
 from task_data import DEFAULT_DATA_PATH, load_and_validate_tasks
 
 
 PlanVariant = Literal["baseline", "retrieval", "paired"]
+ExecutionBackend = Literal["openai_sdk", "codex_cli"]
+CallAdapter = Callable[[LLMSettings, CallRequest, dict[str, Any]], Any]
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,7 @@ def dry_run_summary(
     items: list[ExperimentItem],
     settings: LLMSettings,
     experiment_id: str,
+    execution_backend: ExecutionBackend = "openai_sdk",
 ) -> dict[str, Any]:
     """渲染全部计划项并返回脱敏摘要；此函数不会建立客户端。"""
     model_for_preview = settings.model or "未配置"
@@ -129,7 +132,7 @@ def dry_run_summary(
         "mode": "dry-run（不会初始化客户端，也不会发送请求）",
         "experiment_id": experiment_id,
         "planned_call_count": len(details),
-        "configuration": settings.public_summary(),
+        "configuration": settings.public_summary() | {"execution_backend": execution_backend},
         "items": details,
     }
 
@@ -144,9 +147,16 @@ def execute_items(
     retry_failed: bool,
     limit: int | None,
     client: Any | None = None,
+    execution_backend: ExecutionBackend = "openai_sdk",
+    call_adapter: CallAdapter | None = None,
+    codex_executable: str | None = None,
+    codex_reasoning_effort: str = "low",
 ) -> dict[str, Any]:
     """顺序执行实验项；API 错误会写入日志并停止，避免连续产生无效请求。"""
-    require_execution_settings(settings)
+    if execution_backend == "openai_sdk":
+        require_execution_settings(settings)
+    else:
+        require_model_setting(settings)
     existing_records = load_run_records(log_path)
     statuses = existing_statuses(existing_records)
     if existing_records and not resume:
@@ -168,13 +178,30 @@ def execute_items(
     if limit is not None:
         pending = pending[:limit]
 
-    active_client = client if client is not None else create_openai_client(settings)
+    if execution_backend == "codex_cli" and client is not None:
+        raise ValueError("Codex CLI 后端不接受 OpenAI SDK 客户端。")
+    active_client = None
+    if execution_backend == "openai_sdk":
+        active_client = client if client is not None else create_openai_client(settings)
     completed = 0
     stopped_on_api_error = False
     for item in pending:
         assert settings.model is not None
         request, schema = build_call_request(experiment_id, item, settings.model)
-        result = call_llm(active_client, settings, request, schema)
+        if call_adapter is not None:
+            result = call_adapter(settings, request, schema)
+        elif execution_backend == "codex_cli":
+            from codex_cli import call_codex_cli
+
+            result = call_codex_cli(
+                settings,
+                request,
+                schema,
+                executable=codex_executable,
+                reasoning_effort=codex_reasoning_effort,
+            )
+        else:
+            result = call_llm(active_client, settings, request, schema)
         parsed_response: dict[str, Any] | None = None
         structure_errors: list[str] = []
         parsed = None
@@ -200,6 +227,12 @@ def execute_items(
             parsed_response=parsed_response,
             structure_errors=structure_errors,
             evaluation=evaluation.to_dict(),
+            execution_backend=execution_backend,
+            backend_details=(
+                {"codex_reasoning_effort": codex_reasoning_effort}
+                if execution_backend == "codex_cli"
+                else {}
+            ),
         )
         append_run_record(log_path, record)
         completed += 1
@@ -213,6 +246,7 @@ def execute_items(
         "skipped_success": skipped_success,
         "skipped_previous_failure": skipped_failure,
         "stopped_on_api_error": stopped_on_api_error,
+        "execution_backend": execution_backend,
         "log_path": str(log_path),
     }
 
@@ -225,6 +259,22 @@ def main() -> int:
     mode.add_argument("--execute", action="store_true", help="明确允许发送真实请求。")
     parser.add_argument("--experiment-id", default="stage2-paired-v1")
     parser.add_argument("--variant", choices=("baseline", "retrieval", "paired"), default="paired")
+    parser.add_argument(
+        "--backend",
+        choices=("openai_sdk", "codex_cli"),
+        default="openai_sdk",
+        help="显式选择直接 SDK 或 Codex 官方 CLI；两者之间不会自动切换。",
+    )
+    parser.add_argument(
+        "--codex-executable",
+        help="可选的 Codex CLI 可执行文件路径；只用于 codex_cli 后端且不会写入日志。",
+    )
+    parser.add_argument(
+        "--codex-reasoning-effort",
+        choices=("low", "medium", "high", "xhigh", "max"),
+        default="low",
+        help="Codex 子调用的固定推理强度；默认 low，结果会写入实验日志。",
+    )
     parser.add_argument("--tasks", type=Path, default=DEFAULT_DATA_PATH)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
@@ -249,7 +299,7 @@ def main() -> int:
         settings = load_settings()
         items = build_experiment_items(validation.records, args.variant)
         if args.dry_run:
-            summary = dry_run_summary(items, settings, args.experiment_id)
+            summary = dry_run_summary(items, settings, args.experiment_id, args.backend)
             print(json.dumps(summary, ensure_ascii=False, indent=2))
             return 0
 
@@ -262,6 +312,9 @@ def main() -> int:
             resume=args.resume,
             retry_failed=args.retry_failed,
             limit=args.limit,
+            execution_backend=args.backend,
+            codex_executable=args.codex_executable,
+            codex_reasoning_effort=args.codex_reasoning_effort,
         )
         # 终端只显示摘要，不显示原始响应、错误全文或本地接口地址。
         safe_summary = {key: value for key, value in summary.items() if key != "log_path"}
