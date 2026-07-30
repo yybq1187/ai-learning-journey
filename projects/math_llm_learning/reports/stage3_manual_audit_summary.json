@@ -1,0 +1,38 @@
+{
+  "title": "阶段三真实实验人工核心结论与引用支持复核",
+  "record_count": 40,
+  "manual_core_answer_reviewed": true,
+  "manual_explanation_rigor_reviewed": false,
+  "mathematical_status_counts": {
+    "correct": 40
+  },
+  "failure_origin_counts": {
+    "evaluator": 14,
+    "none": 26
+  },
+  "automatic_status_counts": {
+    "failed": 6,
+    "needs_review": 18,
+    "passed": 16
+  },
+  "high_confidence_automatic_failures": 5,
+  "high_confidence_confirmed_math_failures": 0,
+  "by_variant": {
+    "baseline": {
+      "mathematically_correct": 20,
+      "record_count": 20,
+      "evaluator_origin": 8
+    },
+    "retrieval": {
+      "mathematically_correct": 20,
+      "record_count": 20,
+      "evaluator_origin": 6
+    }
+  },
+  "retrieval_citation_support_counts": {
+    "supported": 14,
+    "unrelated": 3,
+    "weak": 3
+  },
+  "scope_note": "人工复核只确认核心结论；5 条 explanation 任务的两种回答均未进行证明严谨性或解释完整性审查。"
+}

@@ -282,14 +282,19 @@ def build_public_reports(
         "status_counts": {},
         "note": "逐条核对 retrieval 回答中的核心引用 claim 与固定教材片段；未复核 baseline（无引用）。",
     }
-    audit_path = PROJECT_ROOT / "data" / "audits" / "stage3_citation_support_audit.jsonl"
+    audit_path = PROJECT_ROOT / "data" / "audits" / "stage3_experiment_audit.jsonl"
     if audit_path.is_file():
-        audit_rows = [json.loads(line) for line in audit_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        audit_rows = [
+            row for row in (
+                json.loads(line) for line in audit_path.read_text(encoding="utf-8").splitlines() if line.strip()
+            )
+            if row.get("variant") == "retrieval"
+        ]
         expected_audit_ids = {task["id"] for task in tasks}
         observed_audit_ids = {row.get("task_id") for row in audit_rows}
         if observed_audit_ids != expected_audit_ids or len(audit_rows) != len(tasks):
             raise ValueError("阶段三引用支持复核必须恰好覆盖 20 条 retrieval 回答。")
-        retrieval_support["status_counts"] = dict(sorted(Counter(row["support_status"] for row in audit_rows).items()))
+        retrieval_support["status_counts"] = dict(sorted(Counter(row["citation_support_status"] for row in audit_rows).items()))
         retrieval_support["details"] = audit_rows
     else:
         retrieval_support = {
