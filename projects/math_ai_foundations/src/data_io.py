@@ -1,8 +1,7 @@
-"""Read and validate the Stage 1 Chinese mathematics learning dataset.
+"""读取并校验阶段一中文数学学习数据。
 
-The validator deliberately reports every discoverable line-level issue in one
-run.  This makes a small dataset easier to repair than a fail-fast reader that
-only reveals one problem at a time.
+校验器会在一次运行中收集所有能够发现的行级问题。相较于遇到第一个错误就停止，
+这种方式更适合逐项修复小型数据集。
 """
 
 from __future__ import annotations
@@ -30,14 +29,14 @@ ALLOWED_ANSWER_KINDS = {"exact", "keyword_rubric"}
 
 @dataclass(frozen=True)
 class ValidationResult:
-    """Valid records and all accumulated data-quality messages."""
+    """同时保存有效记录和累计得到的全部数据质量错误。"""
 
     records: list[dict[str, Any]]
     errors: list[str]
 
 
 def _validate_record(raw_record: Any, line_number: int, seen_ids: set[str]) -> tuple[dict[str, Any] | None, list[str]]:
-    """Validate one object without raising, so later bad lines are still reported."""
+    """校验单条对象但不抛异常，以便继续报告后续行的问题。"""
     prefix = f"Line {line_number}:"
     if not isinstance(raw_record, dict):
         return None, [f"{prefix} a record must be a JSON object."]
@@ -83,7 +82,7 @@ def _validate_record(raw_record: Any, line_number: int, seen_ids: set[str]) -> t
 
 
 def load_and_validate_jsonl(path: Path) -> ValidationResult:
-    """Load a UTF-8 JSONL dataset and collect all schema errors at once."""
+    """读取 UTF-8 JSONL 数据，并一次性收集所有模式错误。"""
     if not path.is_file():
         return ValidationResult([], [f"Data file does not exist: {path}"])
 
@@ -106,8 +105,9 @@ def load_and_validate_jsonl(path: Path) -> ValidationResult:
 
 
 def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Return stable JSON-friendly counts used in reports and regression tests."""
+    """返回稳定且可序列化的计数，供报告和回归测试共同使用。"""
     def counts(field: str) -> dict[str, int]:
+        """统计一个字段并按标签排序，保证多次报告的输出顺序稳定。"""
         return dict(sorted(Counter(str(record[field]) for record in records).items()))
 
     return {
@@ -121,6 +121,7 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def format_text_summary(summary: dict[str, Any]) -> str:
+    """把结构化汇总转换为适合终端阅读的多行文本。"""
     lines = [f"Validated task count: {summary['task_count']}"]
     for section in ("topic_counts", "difficulty_counts", "question_type_counts", "verifier_type_counts", "answer_kind_counts"):
         lines.extend(("", section.replace("_", " ").title() + ":"))
@@ -129,6 +130,7 @@ def format_text_summary(summary: dict[str, Any]) -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """定义数据路径和输出格式两个命令行参数。"""
     parser = argparse.ArgumentParser(description="Validate and summarize the Stage 1 math-task learning dataset.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH, help="Path to a UTF-8 JSONL data file.")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="Summary output format.")
@@ -136,6 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    """运行数据校验，并按选择的格式打印汇总。"""
     args = build_parser().parse_args()
     result = load_and_validate_jsonl(args.data)
     if result.errors:

@@ -4,7 +4,9 @@
 
 ## 我建议怎样阅读这份项目
 
-我会按下面的顺序回顾代码和结果，每一步都以前一步的输出为输入：
+如果我要系统回学，我会先打开 [`STUDY_GUIDE.md`](STUDY_GUIDE.md)。它把阶段一拆成七个学习单元，并为每一步列出目标、代码入口、运行命令、自检问题和可动手的小练习。
+
+项目主线可以概括为下面的顺序，每一步都以前一步的输出为输入：
 
 1. 先看 `data/README.md` 和 `data_io.py`，理解一条任务为什么需要参考答案、验证方式和模板家族；
 2. 再运行 `analyze_tasks.py` 与 `build_task_database.py`，分别观察表格统计和 SQL 查询怎样描述同一份数据；
@@ -21,8 +23,11 @@
 
 | 内容 | 作用 |
 | --- | --- |
+| `STUDY_GUIDE.md` | 按七个单元回学本项目的中文路线、检查点与练习。|
+| `requirements.txt` | 阶段一的数据处理与绘图依赖；CPU 版 PyTorch 单独安装。|
 | `data/sample/math_tasks_sample.jsonl` | 100 条带参考答案和验证规则的自编学习样例。|
 | `data/derived/topic_classification_splits.jsonl` | 用固定种子生成的 family-aware 训练/验证/测试划分。|
+| `src/build_learning_dataset.py` | 从透明模板生成源数据，并用分数文本保存精确有理数答案。|
 | `src/data_io.py` | JSONL 模式校验与统计。|
 | `src/build_task_database.py` | 将 JSONL 重建为本地 SQLite 数据库并导出 SQL 查询结果。|
 | `src/answer_verifier.py` | 精确答案与关键词 rubric 的透明小型验证器。|
@@ -35,10 +40,10 @@
 
 ## 从头运行
 
-在仓库根目录 `E:\work\project` 中执行。以下命令使用项目虚拟环境：
+在克隆后的仓库根目录中执行。以下命令统一使用项目虚拟环境：
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r projects\math_ai_foundations\requirements.txt
 .\.venv\Scripts\python.exe -m pip install torch==2.13.0+cpu --index-url https://download.pytorch.org/whl/cpu
 
 .\.venv\Scripts\python.exe projects\math_ai_foundations\src\build_learning_dataset.py
@@ -50,6 +55,8 @@
 .\.venv\Scripts\python.exe -m unittest discover -s projects\math_ai_foundations\tests -v
 ```
 
+基础依赖和 PyTorch 分两步安装是有意的：项目内的 `requirements.txt` 只负责 Pandas、Matplotlib 等通用依赖，第二条命令明确选择 CPU 版 PyTorch，避免第一步先从默认源安装另一个构建版本。阶段一使用自己的依赖清单，也避免为了运行这个子项目而安装仓库中其他文档工具需要的包。
+
 查看一个确定性答案检查的例子：
 
 ```powershell
@@ -58,7 +65,9 @@
 
 ## 我目前观察到什么
 
-固定的 60/20/20 family-aware 划分上，这个字符 Bag-of-Words 线性模型的最佳验证准确率为 **0.70**，测试准确率为 **0.65**。训练集很快达到 1.00，而独立测试集只达到 0.65，说明这个小模型已经明显依赖有限模板和表面词汇。线性代数中的特征值题被预测为 algebra，部分硬币概率题被预测为 statistics，是我下一轮最具体的误差入口。
+固定的 60/20/20 family-aware 划分上，这个字符 Bag-of-Words 线性模型在第 1 个 epoch 得到最佳验证准确率 **0.95**，到第 80 个 epoch 时验证准确率降为 **0.50**，使用最佳验证轮次参数得到的测试准确率为 **0.60**。训练准确率很快达到 1.00，但验证结果随训练明显下降，而且最佳验证结果也没有转化为同等测试表现。这说明 20 条验证样例过小、不同家族难度不同，单次高验证分数很不稳定，不能单独用来说明泛化能力。
+
+当前八个测试错误来自两个完整家族：四个线性代数特征值题被预测为 algebra；四个硬币概率题中，三个被预测为 linear_algebra，一个被预测为 statistics。这两个家族都没有同家族训练样例，正好暴露了字符计数模型面对新题型表述时的局限。
 
 ## 已知限制
 

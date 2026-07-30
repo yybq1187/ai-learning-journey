@@ -2,15 +2,27 @@
 
 这份记录只分析 20 条测试学习样例，不将结果解释为通用能力。
 
-- 测试准确率：0.650
-- 错误数：7
+- 最佳验证准确率：0.950（第 1 个 epoch）
+- 最后一个 epoch 的验证准确率：0.500
+- 测试准确率：0.600
+- 错误数：8
 
 ## 当前错误样例
 
-- `math-049`：真实 `linear_algebra`，预测 `algebra`，置信度 0.705。
-- `math-050`：真实 `linear_algebra`，预测 `algebra`，置信度 0.622。
-- `math-051`：真实 `linear_algebra`，预测 `algebra`，置信度 0.521。
-- `math-052`：真实 `linear_algebra`，预测 `algebra`，置信度 0.587。
-- `math-061`：真实 `probability`，预测 `statistics`，置信度 0.286。
-- `math-062`：真实 `probability`，预测 `statistics`，置信度 0.333。
-- `math-064`：真实 `probability`，预测 `statistics`，置信度 0.349。
+| ID | 题目 | 真实主题 | 预测主题 | 置信度 |
+| --- | --- | --- | --- | ---: |
+| `math-049` | 对角矩阵 diag(2, 1, 0) 的特征值集合是什么？ | `linear_algebra` | `algebra` | 0.336 |
+| `math-050` | 对角矩阵 diag(3, -2, 0) 的特征值集合是什么？ | `linear_algebra` | `algebra` | 0.303 |
+| `math-051` | 对角矩阵 diag(4, 5, 0) 的特征值集合是什么？ | `linear_algebra` | `algebra` | 0.264 |
+| `math-052` | 对角矩阵 diag(5, -1, 0) 的特征值集合是什么？ | `linear_algebra` | `algebra` | 0.307 |
+| `math-061` | 连续抛掷 2 枚公平硬币，全部为正面的概率是多少？ | `probability` | `linear_algebra` | 0.250 |
+| `math-062` | 连续抛掷 3 枚公平硬币，全部为正面的概率是多少？ | `probability` | `linear_algebra` | 0.255 |
+| `math-063` | 连续抛掷 4 枚公平硬币，全部为正面的概率是多少？ | `probability` | `linear_algebra` | 0.247 |
+| `math-064` | 连续抛掷 5 枚公平硬币，全部为正面的概率是多少？ | `probability` | `statistics` | 0.256 |
+
+## 我对当前错误的初步观察
+
+- `linear-eigenvalue`（4 条）：特征值家族整体位于测试集，字符计数没有把“对角矩阵、特征值”等组合稳定归到线性代数。
+- `probability-coin`（4 条）：硬币家族整体位于测试集，“枚、公平、正面”等新表述没有形成稳定的概率主题证据。
+
+这些只是由当前划分和预测现象得到的待验证解释。置信度都不高，也说明五类分数较接近；下一步需要检查特征权重或增加对照数据，而不能把初步观察当成确定因果。

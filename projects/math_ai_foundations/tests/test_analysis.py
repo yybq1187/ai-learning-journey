@@ -1,4 +1,4 @@
-"""Tests for the Pandas analysis built on the Stage 1 dataset."""
+"""检验阶段一 Pandas 分析的计数与公开产物。"""
 
 from __future__ import annotations
 
@@ -22,7 +22,13 @@ class TaskAnalysisTests(unittest.TestCase):
 
     def test_analysis_counts_match_the_stage_one_sample(self) -> None:
         analysis = build_analysis(self.records)
-        self.assertEqual(analysis["data_quality"], {"task_count": 100, "unique_id_count": 100, "missing_value_count": 0, "duplicate_id_count": 0})
+        self.assertEqual(analysis["data_quality"], {
+            "task_count": 100,
+            "unique_id_count": 100,
+            "missing_value_count": 0,
+            "duplicate_id_count": 0,
+            "duplicate_question_count": 0,
+        })
         self.assertEqual(analysis["distributions"]["topic"], {topic: 20 for topic in ("algebra", "calculus", "linear_algebra", "probability", "statistics")})
 
     def test_artifact_writer_creates_report_and_charts(self) -> None:

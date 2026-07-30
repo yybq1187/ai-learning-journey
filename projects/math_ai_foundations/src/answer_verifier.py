@@ -1,7 +1,7 @@
-"""Small transparent answer checks for the Stage 1 learning dataset.
+"""为阶段一学习数据提供小型、透明的答案检查。
 
-Exact matching is intentionally narrow.  Keyword rubrics only report whether
-listed concepts occurred; they do not judge a proof's mathematical validity.
+精确匹配的能力边界是有意收窄的；关键词规则只报告指定概念是否出现，
+不会判断一段证明在数学上是否成立。
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from data_io import DEFAULT_DATA_PATH, load_and_validate_jsonl
 
 
 def normalize_answer(text: str) -> str:
-    """Normalize harmless presentation differences without trying symbolic algebra."""
+    """只统一无关紧要的呈现差异，不尝试进行符号代数等价判断。"""
     # NFKC 能统一全角标点和视觉相同的 Unicode 写法；它不会尝试改写代数式，
     # 因为代数等价判断需要更专门的符号工具。
     normalized = unicodedata.normalize("NFKC", text).lower()
@@ -23,7 +23,7 @@ def normalize_answer(text: str) -> str:
 
 
 def verify_answer(record: dict[str, Any], candidate: str) -> dict[str, Any]:
-    """Return inspectable evidence instead of a bare pass/fail value."""
+    """返回可以检查的匹配证据，而不只给出通过或失败。"""
     if not candidate.strip():
         return {"task_id": record["id"], "passed": False, "reason": "candidate answer is blank"}
     if record["answer_kind"] == "exact":
@@ -41,6 +41,7 @@ def verify_answer(record: dict[str, Any], candidate: str) -> dict[str, Any]:
 
 
 def main() -> int:
+    """从命令行读取任务 ID 和候选答案，并打印检查结果。"""
     parser = argparse.ArgumentParser(description="Verify one candidate answer against a Stage 1 task.")
     parser.add_argument("task_id", help="Task ID, for example math-001")
     parser.add_argument("candidate", help="Candidate answer to check")

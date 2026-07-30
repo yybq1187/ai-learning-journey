@@ -1,4 +1,4 @@
-"""Tests for split construction, SQL observations, answer checks, and training smoke runs."""
+"""检验数据划分、SQL 查询、答案检查与训练冒烟流程。"""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from split_tasks import create_split  # noqa: E402
 
 TORCH_AVAILABLE = importlib.util.find_spec("torch") is not None
 if TORCH_AVAILABLE:
-    from train_topic_classifier import train  # noqa: E402
+    from train_topic_classifier import UNK_TOKEN, build_vocabulary, train  # noqa: E402
 
 
 class StageOneWorkflowTests(unittest.TestCase):
@@ -57,10 +57,20 @@ class StageOneWorkflowTests(unittest.TestCase):
         self.assertFalse(verify_answer(rubric, "")["passed"])
 
     @unittest.skipUnless(TORCH_AVAILABLE, "PyTorch is required for the training smoke test")
+    def test_vocabulary_applies_minimum_frequency_without_padding_token(self) -> None:
+        vocabulary = build_vocabulary([{"question": "甲甲乙"}], minimum_frequency=2)
+        self.assertEqual(vocabulary, {UNK_TOKEN: 0, "甲": 1})
+        with self.assertRaises(ValueError):
+            build_vocabulary([{"question": "甲"}], minimum_frequency=0)
+
+    @unittest.skipUnless(TORCH_AVAILABLE, "PyTorch is required for the training smoke test")
     def test_cpu_training_smoke_run_writes_metrics(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            config = {"seed": 7, "epochs": 2, "learning_rate": 0.03, "batch_size": 16}
+            config = {"seed": 7, "epochs": 2, "learning_rate": 0.03, "batch_size": 16,
+                      "minimum_character_frequency": 1}
             summary = train(create_split(self.records), config, Path(directory) / "reports", Path(directory) / "artifacts")
         self.assertEqual(summary["dataset_sizes"], {"train": 60, "validation": 20, "test": 20})
+        self.assertIn(summary["best_epoch"], (1, 2))
+        self.assertIn("final_validation_accuracy", summary)
         self.assertGreaterEqual(summary["test_accuracy"], 0.0)
         self.assertLessEqual(summary["test_accuracy"], 1.0)

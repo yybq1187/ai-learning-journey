@@ -1,4 +1,4 @@
-"""Store the learning tasks in SQLite and export repeatable SQL observations."""
+"""把学习任务写入 SQLite，并导出可重复生成的 SQL 观察结果。"""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ DEFAULT_REPORT_PATH = PROJECT_ROOT / "reports" / "week03_sql_results.json"
 
 
 def build_database(records: list[dict[str, Any]], database_path: Path) -> None:
-    """Rebuild a local database so each run starts from the JSONL source of truth."""
+    """重建本地数据库，保证每次运行都以 JSONL 源数据为准。"""
     database_path.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(database_path)
     try:
@@ -49,17 +49,18 @@ def build_database(records: list[dict[str, Any]], database_path: Path) -> None:
         )
         connection.commit()
     finally:
-        # SQLite context managers commit or roll back, but do not close Windows file handles.
+        # 显式关闭连接，避免 Windows 上残留文件句柄而影响后续测试清理临时目录。
         connection.close()
 
 
 def query_observations(database_path: Path, topic: str = "probability") -> dict[str, Any]:
-    """Use parameterized SQL rather than string formatting for the topic filter."""
+    """执行汇总查询；主题筛选使用参数化 SQL，而不是拼接查询文本。"""
     connection = sqlite3.connect(database_path)
     try:
         connection.row_factory = sqlite3.Row
 
         def grouped(column: str) -> dict[str, int]:
+            """按内部白名单字段分组计数；字段名不会接收外部输入。"""
             query = f"SELECT {column}, COUNT(*) AS count FROM tasks GROUP BY {column} ORDER BY {column}"
             rows = connection.execute(query)
             return {row[column]: row["count"] for row in rows}
@@ -85,6 +86,7 @@ def query_observations(database_path: Path, topic: str = "probability") -> dict[
 
 
 def main() -> int:
+    """校验 JSONL、重建数据库并导出公开的查询结果。"""
     parser = argparse.ArgumentParser(description="Build the local SQLite view of the Stage 1 learning dataset.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH)
     parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE_PATH)

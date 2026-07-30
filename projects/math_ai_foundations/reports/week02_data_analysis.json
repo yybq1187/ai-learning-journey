@@ -4,7 +4,8 @@
     "task_count": 100,
     "unique_id_count": 100,
     "missing_value_count": 0,
-    "duplicate_id_count": 0
+    "duplicate_id_count": 0,
+    "duplicate_question_count": 0
   },
   "distributions": {
     "topic": {

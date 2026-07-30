@@ -1,8 +1,7 @@
-"""Create a deterministic, family-aware train/validation/test split.
+"""生成确定且能感知模板家族的训练、验证、测试划分。
 
-Variants from one template family stay in the same split.  This is stricter
-than a record-level random split and avoids testing on almost identical wording
-that was already present in training.
+同一个模板家族的变体会留在同一集合。这比逐条随机划分更严格，
+可以避免用训练阶段已经见过的近似表述进行测试。
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ SPLIT_FAMILY_COUNTS = {"train": 3, "validation": 1, "test": 1}
 
 
 def create_split(records: list[dict[str, Any]], seed: int = DEFAULT_SEED) -> list[dict[str, Any]]:
-    """Assign five four-record families per topic to a fixed 12/4/4 split."""
+    """把每主题五个四题家族划为固定的 12/4/4 条训练、验证和测试记录。"""
     by_topic: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
     for record in records:
         by_topic[record["topic"]][record["template_family"]].append(record)
@@ -49,11 +48,13 @@ def create_split(records: list[dict[str, Any]], seed: int = DEFAULT_SEED) -> lis
 
 
 def write_split(records: list[dict[str, Any]], destination: Path) -> None:
+    """把带划分标签的记录写为 UTF-8 JSONL。"""
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("\n".join(json.dumps(record, ensure_ascii=False) for record in records) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> int:
+    """校验源数据，生成 family-aware 划分并写入派生数据文件。"""
     parser = argparse.ArgumentParser(description="Build the family-aware Stage 1 topic-classification split.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)

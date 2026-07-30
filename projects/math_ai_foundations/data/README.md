@@ -2,6 +2,8 @@
 
 `sample/math_tasks_sample.jsonl` 是本项目的 JSON Lines 源数据。每行是一条独立任务，共 100 条，五个主题各 20 条。`derived/topic_classification_splits.jsonl` 由 `src/split_tasks.py` 用固定种子生成，不需要手工编辑。
 
+源数据由 `src/build_learning_dataset.py` 中可以直接检查的模板生成。当前 100 条题目文本彼此不同；涉及有理数的精确答案使用约分后的整数或分数文本，而不是浮点数近似。这样既方便我重新生成数据，也能避免 `3.333333...` 一类表示误差混入精确答案检查。
+
 ## 字段
 
 | 字段 | 含义 |

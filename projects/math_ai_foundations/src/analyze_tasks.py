@@ -1,8 +1,7 @@
-"""Analyze the learning sample with Pandas and create reproducible Week 2 artifacts.
+"""用 Pandas 分析学习样例，并生成可复现的数据报告与图表。
 
-This script describes only the self-authored learning examples in this
-repository. Its counts are useful for practicing a data-analysis workflow,
-not for drawing conclusions about real-world mathematics tasks.
+脚本只描述本仓库中的自编学习样例。统计结果用于练习数据分析流程，
+不能据此推断真实数学任务的总体分布。
 """
 
 from __future__ import annotations
@@ -27,7 +26,7 @@ DIFFICULTY_ORDER = ("easy", "medium", "hard")
 
 
 def _count_column(frame: pd.DataFrame, column: str, order: tuple[str, ...] | None = None) -> dict[str, int]:
-    """Count one categorical column, retaining a chosen display order when supplied."""
+    """统计一个分类字段；传入顺序时按指定顺序展示并补齐零计数。"""
     counts = frame[column].value_counts()
     if order is not None:
         counts = counts.reindex(order, fill_value=0)
@@ -37,7 +36,7 @@ def _count_column(frame: pd.DataFrame, column: str, order: tuple[str, ...] | Non
 
 
 def build_analysis(records: list[dict[str, str]]) -> dict[str, Any]:
-    """Build a JSON-serializable data-quality and distribution report."""
+    """构造可以直接写入 JSON 的数据质量与分布报告。"""
     frame = pd.DataFrame(records)
     return {
         "scope_note": "The data are self-authored learning examples, so the distributions describe this sample only.",
@@ -46,6 +45,7 @@ def build_analysis(records: list[dict[str, str]]) -> dict[str, Any]:
             "unique_id_count": int(frame["id"].nunique()),
             "missing_value_count": int(frame.isna().sum().sum()),
             "duplicate_id_count": int(frame["id"].duplicated().sum()),
+            "duplicate_question_count": int(frame["question"].duplicated().sum()),
         },
         "distributions": {
             "topic": _count_column(frame, "topic"),
@@ -57,7 +57,7 @@ def build_analysis(records: list[dict[str, str]]) -> dict[str, Any]:
 
 
 def save_bar_chart(counts: dict[str, int], title: str, destination: Path) -> None:
-    """Save a compact bar chart and label it as a learning-sample result."""
+    """保存紧凑柱状图，并明确标记它只描述当前学习样例。"""
     destination.parent.mkdir(parents=True, exist_ok=True)
     figure, axis = plt.subplots(figsize=(7, 4.5))
     labels = list(counts)
@@ -77,10 +77,14 @@ def save_bar_chart(counts: dict[str, int], title: str, destination: Path) -> Non
 
 
 def write_analysis_artifacts(analysis: dict[str, Any], output_dir: Path, create_figures: bool = True) -> list[Path]:
-    """Write the report JSON and, unless skipped, the two Week 2 charts."""
+    """写入分析 JSON；未跳过图表时同时生成主题和难度分布图。"""
     output_dir.mkdir(parents=True, exist_ok=True)
     written = [output_dir / "week02_data_analysis.json"]
-    written[0].write_text(json.dumps(analysis, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    written[0].write_text(
+        json.dumps(analysis, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
     if create_figures:
         figure_dir = output_dir / "figures"
@@ -93,6 +97,7 @@ def write_analysis_artifacts(analysis: dict[str, Any], output_dir: Path, create_
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """集中定义命令行参数，便于在测试或后续脚本中复用。"""
     parser = argparse.ArgumentParser(description="Analyze the Week 1 math-task learning sample with Pandas.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH, help="Path to the validated UTF-8 JSONL file.")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Directory for the JSON report and charts.")
@@ -101,6 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    """先校验数据，再生成统计结果与图表。"""
     args = build_parser().parse_args()
     validation = load_and_validate_jsonl(args.data)
     if validation.errors:
