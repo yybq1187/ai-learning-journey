@@ -1,8 +1,8 @@
-# 数学大模型学习原型：阶段二
+# 数学大模型学习原型：阶段二与阶段三
 
-这是我在阶段一数据与模型基础之上继续推进的学习项目。我会从 10 条固定自编数学任务开始，逐步练习提示词版本、结构化输出、真实 API 调用、实验记录、回答评测、本地资料检索和轻量界面。
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三进一步把重点转向评测有效性、任务集质量和引用内容支持。
 
-我不按固定周次组织阶段二，而按可以运行和检查的成果模块推进。完整路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)。
+我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)。
 
 ## 当前已经完成
 
@@ -19,6 +19,11 @@
 - 可在没有 `.env` 时启动的 Streamlit 离线界面，以及受费用确认保护的单题实时模式；
 - 以 `gpt-5.6-terra`、Codex CLI 和 `low` 推理强度完成 20 项真实配对实验；
 - 两个不发起 API 请求的只读 notebook，已保存正式配对报告、表格和图表输出。
+- 60 条数学任务集 v2、30/15/15 固定划分和 family 泄漏检查；
+- 规范化、安全数值、受限 SymPy、概念组和复核边界组成的评测器 v2；
+- 20/20 离线校准、阶段二 20 条回答的分层再审计和 20 题检索诊断；
+- 使用 `gpt-5.6-terra`、Codex CLI、`low` 完成阶段三 40 项真实配对实验；
+- 核心数学结论与引用内容支持复核，以及四张图表和一个只读已执行 Notebook。
 
 ## 当前目录
 
@@ -56,6 +61,14 @@
 | `tests/` | 当前数据契约的回归测试。|
 | `reports/` | 可以公开复查的汇总结果。|
 | `reports/STAGE2_SUMMARY.md` | 阶段二数据、调用、检索、实验结果与限制的集中总结。|
+| `STAGE3_PLAN.md` | 阶段三评测有效性、任务集 v2 与受控实验边界。|
+| `data/math_tasks_v2.jsonl` | 60 条自编任务及分层评分契约。|
+| `data/splits/` | development/calibration/holdout 固定划分。|
+| `src/evaluation_v2.py` | 分层规范化、数值、符号、概念与复核结果。|
+| `src/symbolic_verification.py` | 变量/函数白名单内的受限 SymPy 等价检查。|
+| `src/stage3_experiment.py` | 阶段三 dry-run、真实调用、恢复与脱敏报告。|
+| `data/audits/stage3_experiment_audit.jsonl` | 40 条核心结论和引用支持的逐条复核。|
+| `reports/STAGE3_SUMMARY.md` | 阶段三数据、评测、真实实验与限制总结。|
 
 ## 运行当前内容
 
@@ -72,6 +85,22 @@
 .\.venv\Scripts\python.exe projects\math_llm_learning\src\execute_notebooks.py
 .\.venv\Scripts\python.exe -m unittest discover -s projects\math_llm_learning\tests -v
 ```
+
+阶段三离线复现与公开报告生成：
+
+```powershell
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage3_dataset.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\task_data_v2.py --write-splits
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\calibrate_evaluation_v2.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\reaudit_stage2_results.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage3_retrieval_evaluation.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage3_experiment.py --dry-run
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\audit_stage3_results.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\make_stage3_figures.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage3_notebook.py
+```
+
+已经存在真实日志时，`--dry-run` 和报告脚本都不会重新调用模型。完整阶段三结果见 [`reports/STAGE3_SUMMARY.md`](reports/STAGE3_SUMMARY.md)。真实实验使用 20 条 development/calibration 任务，holdout 15 条仍未使用。
 
 `--dry-run` 会校验任务、渲染提示词并显示脱敏配置摘要，但不会初始化 API 客户端。真实执行必须改用 `--execute`，并先在 `projects/math_llm_learning/.env` 中填写接口信息。调用层不会在 Responses 与 Chat Completions 之间自动切换，SDK 的默认网络重试也已关闭；如果服务失败，我会先保留失败记录，再明确决定是否重试。
 

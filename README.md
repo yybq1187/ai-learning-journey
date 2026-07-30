@@ -34,7 +34,7 @@
 | `scripts/build_ai_learning_plan_pdf.py` | 生成该 PDF 的 Python 脚本。 |
 | `LEARNING_LOG.md` | 我将持续维护的学习记录模板与当前阶段目标。 |
 | `projects/math_ai_foundations/` | 阶段一的数据、SQL、规则验证与 PyTorch 小实验。 |
-| `projects/math_llm_learning/` | 阶段二的数学大模型提示词、结构化输出、评测与检索学习原型。 |
+| `projects/math_llm_learning/` | 阶段二与阶段三的数学大模型调用、检索、评测器 v2、任务集 v2 与真实配对实验。 |
 
 ## 生成 PDF
 

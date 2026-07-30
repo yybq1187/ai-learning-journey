@@ -33,8 +33,8 @@
 ## 生成与校验
 
 ```powershell
-E:\work\project\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage3_dataset.py
-E:\work\project\.venv\Scripts\python.exe projects\math_llm_learning\src\task_data_v2.py --write-splits
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage3_dataset.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\task_data_v2.py --write-splits
 ```
 
 生成器用于保留可读的出题规格；公开 JSONL 是固定实验输入。校验器还会检查 60 个唯一 ID、60 个唯一题面、主题/题型/划分计数和 family 泄漏。
