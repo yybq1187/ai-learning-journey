@@ -1,0 +1,12 @@
+{
+  "s2-task-001": ["openstax-algebra-linear-equation"],
+  "s2-task-002": ["openstax-algebra-square-nonnegative"],
+  "s2-task-003": ["openstax-calculus-power-rule"],
+  "s2-task-004": ["openstax-calculus-mvt-conditions"],
+  "s2-task-005": ["hefferon-linear-algebra-trace"],
+  "s2-task-006": ["hefferon-linear-algebra-zero-dependent"],
+  "s2-task-007": ["openstax-probability-binomial-coin"],
+  "s2-task-008": ["openstax-probability-independent-product"],
+  "s2-task-009": ["openstax-statistics-arithmetic-mean"],
+  "s2-task-010": ["openstax-statistics-type-one-error"]
+}

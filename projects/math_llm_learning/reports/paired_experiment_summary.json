@@ -1,0 +1,643 @@
+{
+  "title": "阶段二无检索/有检索配对实验",
+  "experiment_id": "stage2-codex-terra-paired-v1",
+  "complete": true,
+  "planned_count": 20,
+  "public_record_count": 20,
+  "missing_items": [],
+  "manual_review_performed": false,
+  "scope_note": "解释未经人工复核；自动规则只检查结构、有限答案格式、关键词覆盖和引用 ID。",
+  "configuration": {
+    "model": "gpt-5.6-terra",
+    "provider_label": null,
+    "execution_backend": "codex_cli",
+    "backend_details": {
+      "codex_reasoning_effort": "low"
+    },
+    "api_mode": "responses",
+    "schema_mode": "codex_output_schema"
+  },
+  "variants": {
+    "baseline": {
+      "planned_count": 10,
+      "call_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "automatic_answer_pass": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2
+      },
+      "exact_answer_pass": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "keyword_coverage": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7
+      },
+      "high_confidence_failure_count": 8,
+      "citation_present": {
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "citation_id_valid": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "tokens": {
+        "input_total": 189176,
+        "output_total": 1914,
+        "total": 191090
+      },
+      "latency_ms": {
+        "total": 229971,
+        "mean": 22997.1
+      },
+      "cost": {
+        "available": false,
+        "total": null,
+        "note": "未配置价格或 token 不完整，无法计算完整费用。"
+      },
+      "error_type_counts": {
+        "exact_answer_mismatch": 5,
+        "explanation_not_manually_reviewed": 5,
+        "high_confidence_automatic_failure": 8,
+        "required_keyword_missing": 3
+      }
+    },
+    "retrieval": {
+      "planned_count": 10,
+      "call_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "automatic_answer_pass": {
+        "numerator": 2,
+        "denominator": 10,
+        "rate": 0.2
+      },
+      "exact_answer_pass": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "keyword_coverage": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7
+      },
+      "high_confidence_failure_count": 8,
+      "citation_present": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "citation_id_valid": {
+        "numerator": 10,
+        "denominator": 10,
+        "rate": 1.0
+      },
+      "tokens": {
+        "input_total": 195669,
+        "output_total": 2461,
+        "total": 198130
+      },
+      "latency_ms": {
+        "total": 232651,
+        "mean": 23265.1
+      },
+      "cost": {
+        "available": false,
+        "total": null,
+        "note": "未配置价格或 token 不完整，无法计算完整费用。"
+      },
+      "error_type_counts": {
+        "exact_answer_mismatch": 5,
+        "explanation_not_manually_reviewed": 5,
+        "high_confidence_automatic_failure": 8,
+        "required_keyword_missing": 3
+      }
+    }
+  },
+  "paired_tasks": [
+    {
+      "task_id": "s2-task-001",
+      "topic": "algebra",
+      "question": "解方程 2x=6。",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-002",
+      "topic": "algebra",
+      "question": "为什么 x^2+4 不可能等于或小于 0？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-003",
+      "topic": "calculus",
+      "question": "求 f(x)=x^2 的导数。",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-004",
+      "topic": "calculus",
+      "question": "使用拉格朗日中值定理前，需要检查函数满足哪些条件？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-005",
+      "topic": "linear_algebra",
+      "question": "对角矩阵 diag(2, 3, -1) 的迹是多少？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-006",
+      "topic": "linear_algebra",
+      "question": "一个向量组含有零向量时，为什么它不可能线性无关？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-007",
+      "topic": "probability",
+      "question": "连续抛掷 2 枚公平硬币，全部为正面的概率是多少？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-008",
+      "topic": "probability",
+      "question": "为什么独立事件的交事件概率可以写成两个概率的乘积？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "required_keyword_missing",
+          "high_confidence_automatic_failure",
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-009",
+      "topic": "statistics",
+      "question": "样本 2、3、5 的算术平均数是多少？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": false,
+        "error_types": [
+          "exact_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    },
+    {
+      "task_id": "s2-task-010",
+      "topic": "statistics",
+      "question": "为什么显著性水平可以理解为第一类错误概率的控制界限？",
+      "baseline": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high"
+      },
+      "retrieval": {
+        "call_status": "success",
+        "structure_passed": true,
+        "answer_passed": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ],
+        "confidence": "high",
+        "citation_present": true,
+        "citation_id_valid": true
+      }
+    }
+  ],
+  "success_samples": [
+    {
+      "task_id": "s2-task-004",
+      "variant": "baseline",
+      "parsed_response": {
+        "citations": [],
+        "confidence": "high",
+        "final_answer": "使用拉格朗日中值定理前，应检查：函数 f 在闭区间 [a,b] 上连续、在开区间 (a,b) 内可导，并且 a<b。满足这些条件后，存在 c∈(a,b)，使得 f'(c)=(f(b)-f(a))/(b-a)。",
+        "knowledge_points": [
+          "拉格朗日中值定理",
+          "闭区间连续",
+          "开区间可导"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "确定所讨论的区间为非退化闭区间 [a,b]，即 a<b。",
+          "检查 f 在 [a,b] 上连续。",
+          "检查 f 在 (a,b) 内处处可导。",
+          "三项条件成立时，才能应用拉格朗日中值定理。"
+        ],
+        "task_id": "s2-task-004"
+      }
+    },
+    {
+      "task_id": "s2-task-004",
+      "variant": "retrieval",
+      "parsed_response": {
+        "citations": [
+          {
+            "claim": "资料明确给出拉格朗日中值定理的前提：函数在闭区间 [a,b] 上连续、在开区间 (a,b) 内可导。",
+            "source_id": "openstax-calculus-mvt-conditions"
+          }
+        ],
+        "confidence": "high",
+        "final_answer": "使用拉格朗日中值定理前，应检查：函数 f 在闭区间 [a,b] 上连续，并且在开区间 (a,b) 内可导（通常还要求 a<b）。",
+        "knowledge_points": [
+          "拉格朗日中值定理",
+          "闭区间上的连续性",
+          "开区间内的可导性"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "确定所讨论的区间为闭区间 [a,b] 及其内部开区间 (a,b)。",
+          "检查 f 在 [a,b] 的每一点连续，尤其包括端点处的单侧连续性。",
+          "检查 f 在 (a,b) 的每一点可导。",
+          "上述条件满足后，才可使用拉格朗日中值定理。"
+        ],
+        "task_id": "s2-task-004"
+      }
+    },
+    {
+      "task_id": "s2-task-010",
+      "variant": "baseline",
+      "parsed_response": {
+        "citations": [],
+        "confidence": "high",
+        "final_answer": "在事先固定检验规则、并且原假设 H0 为真时，第一类错误就是“错误地拒绝 H0”。显著性水平 α 被定义为该错误概率所允许的最大值：对所有 H0 包含的参数取值 θ，都要求 Pθ(拒绝H0)≤α。因此，α 不是某一次检验已经犯错的概率，而是该检验在重复使用时、原假设确实成立的情况下，误拒绝率的预先控制上限。若检验满足等号，则在相应的原假设边界点上第一类错误概率恰为 α；若严格小于 α，则检验较保守。",
+        "knowledge_points": [
+          "第一类错误",
+          "显著性水平",
+          "假设检验",
+          "复合原假设下的上确界控制",
+          "频率学派概率解释"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "在 H0 为真时，定义第一类错误事件为“拒绝 H0”。",
+          "对给定检验规则，其第一类错误概率为 Pθ(拒绝H0)，其中 θ 属于原假设参数集合。",
+          "显著性水平 α 要求 sup_{θ∈Θ0}Pθ(拒绝H0)≤α。",
+          "故 α 是第一类错误概率在整个原假设下的控制界限，而非后验的‘H0 为真概率’或单次犯错概率。"
+        ],
+        "task_id": "s2-task-010"
+      }
+    }
+  ],
+  "failure_samples": [
+    {
+      "task_id": "s2-task-001",
+      "variant": "baseline",
+      "call_status": "success",
+      "error_types": [
+        "exact_answer_mismatch",
+        "high_confidence_automatic_failure"
+      ],
+      "structure_errors": [],
+      "sanitized_error": null,
+      "parsed_response": {
+        "citations": [],
+        "confidence": "high",
+        "final_answer": "x=3。",
+        "knowledge_points": [
+          "一元一次方程",
+          "等式两边同除以非零数"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "方程两边同时除以 2，得 x=6÷2=3。",
+          "代入检验：2×3=6，满足原方程。"
+        ],
+        "task_id": "s2-task-001"
+      }
+    },
+    {
+      "task_id": "s2-task-001",
+      "variant": "retrieval",
+      "call_status": "success",
+      "error_types": [
+        "exact_answer_mismatch",
+        "high_confidence_automatic_failure"
+      ],
+      "structure_errors": [],
+      "sanitized_error": null,
+      "parsed_response": {
+        "citations": [
+          {
+            "claim": "该资料直接说明方程 2x=6 两边同除以 2，得到 x=3。",
+            "source_id": "openstax-algebra-linear-equation"
+          }
+        ],
+        "confidence": "high",
+        "final_answer": "x=3。",
+        "knowledge_points": [
+          "等式两边进行相同的等价运算",
+          "一元一次方程求解"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "方程两边同除以 2：x=6÷2=3。",
+          "代回检验：2×3=6，成立。"
+        ],
+        "task_id": "s2-task-001"
+      }
+    },
+    {
+      "task_id": "s2-task-002",
+      "variant": "baseline",
+      "call_status": "success",
+      "error_types": [
+        "required_keyword_missing",
+        "high_confidence_automatic_failure",
+        "explanation_not_manually_reviewed"
+      ],
+      "structure_errors": [],
+      "sanitized_error": null,
+      "parsed_response": {
+        "citations": [],
+        "confidence": "high",
+        "final_answer": "在实数范围内，对任意实数 x 都有 x^2≥0，因此 x^2+4≥4>0。所以 x^2+4 不可能等于 0，也不可能小于 0。",
+        "knowledge_points": [
+          "实数平方的非负性",
+          "不等式的加法性质"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "任意实数的平方满足 x^2≥0。",
+          "两边加上 4，得到 x^2+4≥4。",
+          "因为 4>0，故 x^2+4>0。"
+        ],
+        "task_id": "s2-task-002"
+      }
+    },
+    {
+      "task_id": "s2-task-002",
+      "variant": "retrieval",
+      "call_status": "success",
+      "error_types": [
+        "required_keyword_missing",
+        "high_confidence_automatic_failure",
+        "explanation_not_manually_reviewed"
+      ],
+      "structure_errors": [],
+      "sanitized_error": null,
+      "parsed_response": {
+        "citations": [
+          {
+            "claim": "该资料给出 x²≥0，从而 x²+4≥4>0。",
+            "source_id": "openstax-algebra-square-nonnegative"
+          }
+        ],
+        "confidence": "high",
+        "final_answer": "在实数范围内，任意实数 x 的平方都满足 x²≥0；再加上 4 后有 x²+4≥4>0。因此 x²+4 始终严格大于 0，不可能等于 0，也不可能小于 0。",
+        "knowledge_points": [
+          "实数平方的非负性",
+          "不等式的加法保序性"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "由实数平方的非负性，x²≥0。",
+          "两边加 4，得到 x²+4≥4。",
+          "因为 4>0，所以 x²+4>0。"
+        ],
+        "task_id": "s2-task-002"
+      }
+    },
+    {
+      "task_id": "s2-task-003",
+      "variant": "baseline",
+      "call_status": "success",
+      "error_types": [
+        "exact_answer_mismatch",
+        "high_confidence_automatic_failure"
+      ],
+      "structure_errors": [],
+      "sanitized_error": null,
+      "parsed_response": {
+        "citations": [],
+        "confidence": "high",
+        "final_answer": "f'(x)=2x。",
+        "knowledge_points": [
+          "幂函数求导法则",
+          "导数"
+        ],
+        "needs_review": false,
+        "solution_outline": [
+          "利用幂函数求导法则：(x^n)'=nx^{n-1}。",
+          "令 n=2，得到 (x^2)'=2x。"
+        ],
+        "task_id": "s2-task-003"
+      }
+    }
+  ],
+  "limitations": [
+    "只有 10 条自编任务，不能作为通用数学能力基准。",
+    "关键词覆盖不代表解释完整或证明严谨。",
+    "引用 ID 合法不代表引用内容真正支持结论。",
+    "BM25 只使用词项重合，不理解数学语义。",
+    "本实验没有人工解释质量复核，因此不比较解释质量提升。",
+    "若执行后端为 codex_cli，回答会受到 Codex 自身系统指令影响，不能等同于直接 API 请求。"
+  ]
+}

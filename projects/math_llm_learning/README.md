@@ -1,0 +1,155 @@
+# 数学大模型学习原型：阶段二
+
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我会从 10 条固定自编数学任务开始，逐步练习提示词版本、结构化输出、真实 API 调用、实验记录、回答评测、本地资料检索和轻量界面。
+
+我不按固定周次组织阶段二，而按可以运行和检查的成果模块推进。完整路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)。
+
+## 当前已经完成
+
+- 固定任务子集及确定性生成脚本；
+- 模型输入与参考答案的隔离边界；
+- 数据校验、分布报告和自动测试；
+- `math_answer_v1` 提示词、JSON Schema、结构化解析和离线回归样例；
+- 不含参考答案的提示词预览，以及明确标注“未调用模型”的离线检查报告。
+- 兼容 Responses 与 Chat Completions 的统一调用层；
+- 不泄露密钥的配置检查、逐条本地 JSONL 日志、dry-run 与恢复机制。
+- 精确答案与关键词 rubric 的自动评测、固定错误分类和人工离线回归报告。
+- 10 条许可边界清楚的固定双语教材片段与本地 BM25，当前 Recall@3 为 10/10；
+- `math_answer_rag_v1` 检索提示词、10×2 配对实验编排和假客户端 20 项集成测试；
+- 可在没有 `.env` 时启动的 Streamlit 离线界面，以及受费用确认保护的单题实时模式；
+- 以 `gpt-5.6-terra`、Codex CLI 和 `low` 推理强度完成 20 项真实配对实验；
+- 两个不发起 API 请求的只读 notebook，已保存正式配对报告、表格和图表输出。
+
+## 当前目录
+
+| 路径 | 作用 |
+| --- | --- |
+| `STAGE2_PLAN.md` | 阶段二六个成果模块、验收条件和公开边界。|
+| `data/README.md` | 任务字段以及模型输入/评测信息的边界。|
+| `data/tasks/math_llm_tasks.jsonl` | 10 条固定的自编数学学习任务。|
+| `data/fixtures/structured_output_cases.jsonl` | 人工编写的结构成功/失败回归样例，不是真实模型输出。|
+| `data/fixtures/evaluation_cases.jsonl` | 人工编写的答案、置信度和引用错误回归样例。|
+| `data/corpus/` | 按许可证分开的 10 条固定双语教材片段。|
+| `data/retrieval_expectations.json` | 逐题预期相关来源，只用于检索后的 Recall 计算。|
+| `prompts/` | 版本化系统提示词和用户模板。|
+| `schemas/` | 数学回答的 JSON Schema。|
+| `.env.example` | 可以公开的配置变量示例，不含任何真实凭据。|
+| `requirements.txt` | 阶段二接口、界面和图表所需的独立依赖。|
+| `src/build_task_subset.py` | 从阶段一源数据确定性生成任务子集。|
+| `src/task_data.py` | 校验任务并构造不含参考答案的提示词输入。|
+| `src/prompting.py` | 读取提示词版本、渲染任务并计算内容指纹。|
+| `src/structured_output.py` | 解析 JSON、检查字段并阻止引用不存在的资料。|
+| `src/run_offline_structure_check.py` | 用离线样例运行端到端结构检查。|
+| `src/settings.py` | 读取并校验本地配置，只生成脱敏摘要。|
+| `src/llm_api.py` | 把两类兼容接口转换成统一调用结果。|
+| `src/codex_cli.py` | 通过隔离的 Codex 官方 CLI 执行单题，并拒绝工具使用和隐式重试。|
+| `src/run_logging.py` | 逐条追加本地实验日志并提供恢复索引。|
+| `src/run_experiment.py` | 明确区分 dry-run 与真实执行的实验入口。|
+| `src/evaluation.py` | 分别检查结构、精确答案、关键词、置信度和引用 ID。|
+| `src/run_offline_evaluation.py` | 生成明确标注为人工样例的离线评测报告。|
+| `src/corpus.py` | 校验语料字段与分文件许可证边界。|
+| `src/retrieval.py` | 中文单字/双字与英文词块 BM25，以及 Recall@3 报告。|
+| `src/experiment_reporting.py` | 从本地原始日志生成脱敏 JSONL、JSON 与 Markdown 报告。|
+| `src/generate_visuals.py` | 从正式公开报告生成三张对照图。|
+| `app.py` | Streamlit 离线浏览与可选单题实时调用界面。|
+| `notebooks/` | 离线流程检查和正式配对实验分析。|
+| `tests/` | 当前数据契约的回归测试。|
+| `reports/` | 可以公开复查的汇总结果。|
+| `reports/STAGE2_SUMMARY.md` | 阶段二数据、调用、检索、实验结果与限制的集中总结。|
+
+## 运行当前内容
+
+在仓库根目录执行：
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r projects\math_llm_learning\requirements.txt
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_task_subset.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\task_data.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_offline_structure_check.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_offline_evaluation.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\retrieval.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --dry-run --variant paired
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\execute_notebooks.py
+.\.venv\Scripts\python.exe -m unittest discover -s projects\math_llm_learning\tests -v
+```
+
+`--dry-run` 会校验任务、渲染提示词并显示脱敏配置摘要，但不会初始化 API 客户端。真实执行必须改用 `--execute`，并先在 `projects/math_llm_learning/.env` 中填写接口信息。调用层不会在 Responses 与 Chat Completions 之间自动切换，SDK 的默认网络重试也已关闭；如果服务失败，我会先保留失败记录，再明确决定是否重试。
+
+`reports/prompt_preview.md` 可以帮助我逐行检查最终提示词，`reports/offline_structure_check.json` 只说明本地解析器的成功与失败分支符合预期，不能解释为模型准确率。真实响应、错误全文和恢复状态会逐条写入 `artifacts/runs/`，该目录不会进入 Git。
+
+自动评测不会把一个总分包装成“数学正确性”。精确题只做 NFKC、大小写和空白规范化；解释题只检查 `final_answer`、`solution_outline` 与 `knowledge_points` 的关键词覆盖。所有解释题都会标记 `explanation_not_manually_reviewed`。因此结构通过不代表答案通过，关键词齐全也不代表解释完整或证明严谨。
+
+## 真实配对实验检查点
+
+所有离线代码完成后，我才在本地创建 `.env`。可以先复制变量名，再由我自己填写真实值：
+
+```powershell
+Copy-Item projects\math_llm_learning\.env.example projects\math_llm_learning\.env
+```
+
+`.env` 至少需要 `MATH_LLM_API_KEY` 和 `MATH_LLM_MODEL`。使用兼容服务时再填写 `MATH_LLM_BASE_URL`，并根据服务能力显式选择 `responses` 或 `chat_completions`。Schema 默认使用兼容性更高的 `prompt`；只有服务明确支持原生 JSON Schema 时才改为 `native`。
+
+填好后按固定顺序执行：
+
+```powershell
+# 只确认模型、接口模式、Schema 模式、价格状态和 20 个计划项
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --dry-run --variant paired --experiment-id stage2-paired-v1
+
+# 首个任务的 baseline/retrieval 正好是计划中的前两项，不是额外请求
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --execute --variant paired --experiment-id stage2-paired-v1 --limit 2
+
+# 两项正常写入后，跳过成功项并完成其余 18 项
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --execute --variant paired --experiment-id stage2-paired-v1 --resume
+
+# 只有 20 项都有记录时，才能生成正式公开报告、图表和最终 notebook 输出
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\experiment_reporting.py --experiment-id stage2-paired-v1
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\generate_visuals.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\execute_notebooks.py
+```
+
+API 错误会立即写入本地日志并暂停当前进程。`--resume` 不会自动重试失败项；只有我明确检查错误并决定增加请求时，才同时使用 `--resume --retry-failed`。结构解析失败和答案规则失败是实验结果，不重跑。
+
+### 仅允许 Codex 官方客户端时的显式后端
+
+我实际检查凭据后发现，兼容服务会拒绝普通 OpenAI SDK 请求，并返回“只允许 Codex 官方客户端”。我保留了这条本地失败记录，没有伪造 User-Agent、请求头或客户端身份。为继续验证同一学习流程，我增加了一个必须显式选择的 `codex_cli` 后端；它不会由 `openai_sdk` 自动降级而来。
+
+这个后端具有以下边界：
+
+- 复用本机已经登录的 Codex，密钥不进入命令行，项目 `.env` 变量也不会传给 Codex 子进程；
+- 每项在独立临时目录和只读沙箱中执行，提示词禁止读取文件、运行命令或使用工具；日志会拒绝出现工具项目的结果；
+- 使用 `--ephemeral`，不为每道题保留独立 Codex 会话；
+- 把普通请求重试和流式重试都设为 0，避免静默增加调用；
+- 用 Codex 的 `--output-schema` 约束最终 JSON，并在日志中标记 `schema_mode=codex_output_schema`；
+- Codex 自身仍有隐藏的系统上下文，因此它不是直接 API 调用，token、延迟和回答行为不能与 SDK 路径等同。
+
+我用当前 VS Code 扩展自带的官方 Codex 0.145、`gpt-5.6-terra` 和 `low` 推理强度完成了前两项冒烟调用。两项接口与结构都成功，retrieval 的引用 ID 也合法；两项最终答案都是 `x=3。`，由于精确评测不会删除句号，因此都被如实记录为高置信度自动失败。baseline 使用 19,015 tokens、耗时 41,341 ms；retrieval 使用 19,697 tokens、耗时 21,351 ms。这个结果同时暴露了精确规则的边界和 Codex 隐藏上下文带来的较大 token 开销。
+
+正式实验已经完成 20/20。若要从头复现同一设置，我会固定相同模型、客户端版本和推理强度；若已有局部日志，则使用 `--resume` 跳过成功项：
+
+```powershell
+# 当前 PowerShell 会话内覆盖模型，不改写保存密钥的 .env
+$env:MATH_LLM_MODEL = 'gpt-5.6-terra'
+$codexBin = 'C:\path\to\current\codex.exe'
+
+# 预览 20 项，不调用模型
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --dry-run --backend codex_cli --variant paired --experiment-id stage2-codex-terra-paired-v1
+
+# 明确执行；已有成功项会被跳过
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\run_experiment.py --execute --backend codex_cli --codex-executable $codexBin --codex-reasoning-effort low --variant paired --experiment-id stage2-codex-terra-paired-v1 --resume
+```
+
+正式结果中，20/20 调用成功、20/20 结构通过。baseline 与 retrieval 的自动答案通过率都为 2/10，精确答案通过率均为 0/5，关键词覆盖率均为 7/10；retrieval 的引用存在率和引用 ID 合法率均为 10/10。两组自动答案指标没有差异，因此我不会声称检索提高了数学回答质量。完整结果见 [`reports/paired_experiment_report.md`](reports/paired_experiment_report.md)，阶段总结见 [`reports/STAGE2_SUMMARY.md`](reports/STAGE2_SUMMARY.md)。
+
+## Streamlit
+
+离线模式不需要 `.env`：
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app.py
+```
+
+界面不会显示参考答案、required keywords、API key 或完整 base URL。实时模式只能选择现有 10 条任务，每次最多调用一条，必须先勾选费用确认，并显式选择 Codex CLI 或 OpenAI 兼容 SDK。
+
+## 数据与公开边界
+
+任务来自我在阶段一编写的学习样例，不代表真实题库或通用数学基准。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料、脱敏结果、图表、notebook 和学习记录。

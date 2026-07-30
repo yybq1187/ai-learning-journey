@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "math_answer_rag_v1.schema.json",
+  "title": "阶段二带检索数学回答结构",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "final_answer",
+    "solution_outline",
+    "knowledge_points",
+    "confidence",
+    "needs_review",
+    "citations"
+  ],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "final_answer": {"type": "string", "minLength": 1},
+    "solution_outline": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "knowledge_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    "needs_review": {"type": "boolean"},
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "claim"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "claim": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

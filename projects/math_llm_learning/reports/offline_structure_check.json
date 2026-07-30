@@ -1,0 +1,84 @@
+{
+  "scope_note": "人工编写的离线结构回归样例；没有调用模型，不代表模型表现。",
+  "prompt_version": "math_answer_v1",
+  "case_count": 6,
+  "expectation_matched_count": 6,
+  "valid_case_count": 2,
+  "invalid_case_count": 4,
+  "error_message_counts": {
+    "citations[0] 引用了未提供的 source_id：book-unknown。": 1,
+    "confidence 必须是 high、medium 或 low。": 1,
+    "needs_review 必须是布尔值。": 1,
+    "solution_outline 必须包含 1 到 4 项。": 1,
+    "task_id 必须与输入任务一致：s2-task-004。": 1,
+    "缺少字段：final_answer。": 1
+  },
+  "prompt_fingerprints": {
+    "s2-task-001": "22251670251100ae",
+    "s2-task-002": "09978c8bfbbf0153",
+    "s2-task-003": "0bd1d1f8f5e017f7",
+    "s2-task-004": "7c16cba79516a94d",
+    "s2-task-005": "8bec70e6832d2217",
+    "s2-task-006": "99296a2130fd2910"
+  },
+  "cases": [
+    {
+      "case_id": "valid_exact_plain_json",
+      "task_id": "s2-task-001",
+      "expected_valid": true,
+      "observed_valid": true,
+      "expectation_matched": true,
+      "errors": []
+    },
+    {
+      "case_id": "valid_rubric_code_fence",
+      "task_id": "s2-task-002",
+      "expected_valid": true,
+      "observed_valid": true,
+      "expectation_matched": true,
+      "errors": []
+    },
+    {
+      "case_id": "missing_final_answer",
+      "task_id": "s2-task-003",
+      "expected_valid": false,
+      "observed_valid": false,
+      "expectation_matched": true,
+      "errors": [
+        "缺少字段：final_answer。"
+      ]
+    },
+    {
+      "case_id": "wrong_task_id",
+      "task_id": "s2-task-004",
+      "expected_valid": false,
+      "observed_valid": false,
+      "expectation_matched": true,
+      "errors": [
+        "task_id 必须与输入任务一致：s2-task-004。"
+      ]
+    },
+    {
+      "case_id": "invalid_types_and_confidence",
+      "task_id": "s2-task-005",
+      "expected_valid": false,
+      "observed_valid": false,
+      "expectation_matched": true,
+      "errors": [
+        "solution_outline 必须包含 1 到 4 项。",
+        "confidence 必须是 high、medium 或 low。",
+        "needs_review 必须是布尔值。"
+      ]
+    },
+    {
+      "case_id": "invented_citation_without_context",
+      "task_id": "s2-task-006",
+      "expected_valid": false,
+      "observed_valid": false,
+      "expectation_matched": true,
+      "errors": [
+        "citations[0] 引用了未提供的 source_id：book-unknown。"
+      ]
+    }
+  ]
+}

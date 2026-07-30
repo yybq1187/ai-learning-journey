@@ -1,0 +1,415 @@
+{
+  "scope_note": "查询只使用题目文本；预期来源仅用于检索后的 Recall 计算。BM25 分数不表示数学正确性。",
+  "corpus_count": 10,
+  "task_count": 10,
+  "top_k": 3,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "expected_source_count": 10,
+  "recalled_source_count": 10,
+  "recall_at_k": 1.0,
+  "tasks": [
+    {
+      "task_id": "s2-task-001",
+      "question": "解方程 2x=6。",
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "recalled_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-algebra-linear-equation",
+          "title": "一元一次方程的等价变形",
+          "score": 13.409074,
+          "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "openstax-algebra-square-nonnegative",
+          "title": "实数平方的非负性",
+          "score": 5.196019,
+          "snippet": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_zh": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_en": "Multiplying a real number by itself gives its square; a square is never negative.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "openstax-calculus-power-rule",
+          "title": "幂函数求导法则",
+          "score": 3.223764,
+          "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+          "source_title": "Calculus Volume 1"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-002",
+      "question": "为什么 x^2+4 不可能等于或小于 0？",
+      "expected_source_ids": [
+        "openstax-algebra-square-nonnegative"
+      ],
+      "recalled_source_ids": [
+        "openstax-algebra-square-nonnegative"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-algebra-square-nonnegative",
+          "title": "实数平方的非负性",
+          "score": 9.407561,
+          "snippet": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_zh": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_en": "Multiplying a real number by itself gives its square; a square is never negative.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "hefferon-linear-algebra-trace",
+          "title": "矩阵的迹与对角线",
+          "score": 7.156732,
+          "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+          "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+          "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+          "source_title": "Linear Algebra"
+        },
+        {
+          "source_id": "openstax-statistics-arithmetic-mean",
+          "title": "算术平均数",
+          "score": 5.14206,
+          "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-003",
+      "question": "求 f(x)=x^2 的导数。",
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "recalled_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-calculus-power-rule",
+          "title": "幂函数求导法则",
+          "score": 13.192818,
+          "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+          "source_title": "Calculus Volume 1"
+        },
+        {
+          "source_id": "openstax-algebra-square-nonnegative",
+          "title": "实数平方的非负性",
+          "score": 5.498683,
+          "snippet": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_zh": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_en": "Multiplying a real number by itself gives its square; a square is never negative.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "openstax-algebra-linear-equation",
+          "title": "一元一次方程的等价变形",
+          "score": 5.127479,
+          "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+          "source_title": "College Algebra 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-004",
+      "question": "使用拉格朗日中值定理前，需要检查函数满足哪些条件？",
+      "expected_source_ids": [
+        "openstax-calculus-mvt-conditions"
+      ],
+      "recalled_source_ids": [
+        "openstax-calculus-mvt-conditions"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-calculus-mvt-conditions",
+          "title": "拉格朗日中值定理的条件",
+          "score": 57.574088,
+          "snippet": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+          "text_zh": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+          "text_en": "Let f be continuous on the closed interval [a,b] and differentiable on the open interval (a,b).",
+          "source_title": "Calculus Volume 1"
+        },
+        {
+          "source_id": "openstax-probability-independent-product",
+          "title": "独立事件的乘法公式",
+          "score": 7.566165,
+          "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-calculus-power-rule",
+          "title": "幂函数求导法则",
+          "score": 5.769773,
+          "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+          "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+          "source_title": "Calculus Volume 1"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-005",
+      "question": "对角矩阵 diag(2, 3, -1) 的迹是多少？",
+      "expected_source_ids": [
+        "hefferon-linear-algebra-trace"
+      ],
+      "recalled_source_ids": [
+        "hefferon-linear-algebra-trace"
+      ],
+      "top_results": [
+        {
+          "source_id": "hefferon-linear-algebra-trace",
+          "title": "矩阵的迹与对角线",
+          "score": 32.417989,
+          "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+          "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+          "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+          "source_title": "Linear Algebra"
+        },
+        {
+          "source_id": "openstax-statistics-arithmetic-mean",
+          "title": "算术平均数",
+          "score": 4.191015,
+          "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-probability-binomial-coin",
+          "title": "公平硬币与二项试验",
+          "score": 3.601188,
+          "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-006",
+      "question": "一个向量组含有零向量时，为什么它不可能线性无关？",
+      "expected_source_ids": [
+        "hefferon-linear-algebra-zero-dependent"
+      ],
+      "recalled_source_ids": [
+        "hefferon-linear-algebra-zero-dependent"
+      ],
+      "top_results": [
+        {
+          "source_id": "hefferon-linear-algebra-zero-dependent",
+          "title": "含零向量的向量组线性相关",
+          "score": 52.426597,
+          "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+          "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+          "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+          "source_title": "Linear Algebra"
+        },
+        {
+          "source_id": "openstax-probability-independent-product",
+          "title": "独立事件的乘法公式",
+          "score": 7.292696,
+          "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-algebra-linear-equation",
+          "title": "一元一次方程的等价变形",
+          "score": 5.71714,
+          "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+          "source_title": "College Algebra 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-007",
+      "question": "连续抛掷 2 枚公平硬币，全部为正面的概率是多少？",
+      "expected_source_ids": [
+        "openstax-probability-binomial-coin"
+      ],
+      "recalled_source_ids": [
+        "openstax-probability-binomial-coin"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-probability-binomial-coin",
+          "title": "公平硬币与二项试验",
+          "score": 40.654844,
+          "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-statistics-type-one-error",
+          "title": "显著性水平与第一类错误",
+          "score": 8.334954,
+          "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-probability-independent-product",
+          "title": "独立事件的乘法公式",
+          "score": 7.680177,
+          "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-008",
+      "question": "为什么独立事件的交事件概率可以写成两个概率的乘积？",
+      "expected_source_ids": [
+        "openstax-probability-independent-product"
+      ],
+      "recalled_source_ids": [
+        "openstax-probability-independent-product"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-probability-independent-product",
+          "title": "独立事件的乘法公式",
+          "score": 53.312287,
+          "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+          "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-probability-binomial-coin",
+          "title": "公平硬币与二项试验",
+          "score": 16.611709,
+          "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-statistics-type-one-error",
+          "title": "显著性水平与第一类错误",
+          "score": 12.269956,
+          "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-009",
+      "question": "样本 2、3、5 的算术平均数是多少？",
+      "expected_source_ids": [
+        "openstax-statistics-arithmetic-mean"
+      ],
+      "recalled_source_ids": [
+        "openstax-statistics-arithmetic-mean"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-statistics-arithmetic-mean",
+          "title": "算术平均数",
+          "score": 34.477836,
+          "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+          "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-algebra-square-nonnegative",
+          "title": "实数平方的非负性",
+          "score": 4.925503,
+          "snippet": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_zh": "实数的平方来自这个数与自身相乘，因此平方项总是非负。于是 x²≥0，而 x²+4≥4>0。",
+          "text_en": "Multiplying a real number by itself gives its square; a square is never negative.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "openstax-probability-binomial-coin",
+          "title": "公平硬币与二项试验",
+          "score": 3.457596,
+          "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    },
+    {
+      "task_id": "s2-task-010",
+      "question": "为什么显著性水平可以理解为第一类错误概率的控制界限？",
+      "expected_source_ids": [
+        "openstax-statistics-type-one-error"
+      ],
+      "recalled_source_ids": [
+        "openstax-statistics-type-one-error"
+      ],
+      "top_results": [
+        {
+          "source_id": "openstax-statistics-type-one-error",
+          "title": "显著性水平与第一类错误",
+          "score": 59.446483,
+          "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+          "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+          "source_title": "Introductory Statistics 2e"
+        },
+        {
+          "source_id": "openstax-algebra-linear-equation",
+          "title": "一元一次方程的等价变形",
+          "score": 8.459746,
+          "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+          "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+          "source_title": "College Algebra 2e"
+        },
+        {
+          "source_id": "openstax-probability-binomial-coin",
+          "title": "公平硬币与二项试验",
+          "score": 7.380305,
+          "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+          "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+          "source_title": "Introductory Statistics 2e"
+        }
+      ],
+      "hit": true
+    }
+  ]
+}
