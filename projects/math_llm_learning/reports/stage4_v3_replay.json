@@ -1,0 +1,343 @@
+{
+  "title": "阶段四公开回答的评测器 v3 只读回放",
+  "created_after_result_inspection": true,
+  "replaces_frozen_metrics": false,
+  "model_calls": 0,
+  "raw_logs_read": false,
+  "record_count": 35,
+  "v2_frozen_pass_count": 8,
+  "v3_replay_pass_count": 10,
+  "v3_automatic_decision_coverage": {
+    "numerator": 22,
+    "denominator": 34,
+    "ratio": 0.6470588235294118
+  },
+  "v3_status_counts": {
+    "failed": 12,
+    "needs_review": 12,
+    "not_checked": 1,
+    "passed": 10
+  },
+  "stage4_frozen_tool_consistency": {
+    "numerator": 1,
+    "denominator": 5
+  },
+  "scope_note": "评测器 v3 在查看阶段四结果后开发，本报告不能替代阶段四冻结主指标。",
+  "results": [
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "not_checked",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "equation_solution"
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "equation_solution"
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "equation_solution"
+    },
+    {
+      "task_id": "s3-algebra-11",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-algebra-11",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-algebra-12",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-algebra-12",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "symbolic_expression"
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "symbolic_expression"
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_tool_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "symbolic_expression"
+    },
+    {
+      "task_id": "s3-calculus-11",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-calculus-11",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-calculus-12",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-calculus-12",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-linear-algebra-11",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-linear-algebra-11",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-linear-algebra-12",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-linear-algebra-12",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": true,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_tool_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "rational"
+    },
+    {
+      "task_id": "s3-probability-11",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-probability-11",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-probability-12",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-probability-12",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "decimal"
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "decimal"
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_tool_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "needs_review",
+      "v3_replay_typed_answer_passed": null,
+      "v3_replay_automatic_decision_made": false,
+      "v3_replay_verification_method": "decimal"
+    },
+    {
+      "task_id": "s3-statistics-11",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-statistics-11",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": false,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-statistics-12",
+      "variant": "baseline_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "failed",
+      "v3_replay_typed_answer_passed": false,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    },
+    {
+      "task_id": "s3-statistics-12",
+      "variant": "retrieval_v2",
+      "v2_frozen_short_answer_passed": null,
+      "v3_replay_automatic_status": "passed",
+      "v3_replay_typed_answer_passed": true,
+      "v3_replay_automatic_decision_made": true,
+      "v3_replay_verification_method": "predefined_concept_coverage"
+    }
+  ]
+}

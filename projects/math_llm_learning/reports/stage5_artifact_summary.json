@@ -1,0 +1,67 @@
+{
+  "title": "阶段五任务、证据单元与冻结前校准公开摘要",
+  "task_count": 60,
+  "split_counts": {
+    "calibration": 20,
+    "development": 20,
+    "protocol_sealed_evaluation": 20
+  },
+  "task_type_counts": {
+    "concept": 15,
+    "deterministic": 30,
+    "explanation": 15
+  },
+  "split_topic_counts": {
+    "calibration": {
+      "algebra": 4,
+      "calculus": 4,
+      "linear_algebra": 4,
+      "probability": 4,
+      "statistics": 4
+    },
+    "development": {
+      "algebra": 4,
+      "calculus": 4,
+      "linear_algebra": 4,
+      "probability": 4,
+      "statistics": 4
+    },
+    "protocol_sealed_evaluation": {
+      "algebra": 4,
+      "calculus": 4,
+      "linear_algebra": 4,
+      "probability": 4,
+      "statistics": 4
+    }
+  },
+  "formal_task_count": 20,
+  "robustness_pair_count": 5,
+  "evidence_source_count": 40,
+  "evidence_unit_count": 80,
+  "evidence_topic_counts": {
+    "algebra": 16,
+    "calculus": 16,
+    "linear_algebra": 16,
+    "probability": 16,
+    "statistics": 16
+  },
+  "evaluator_regression": {
+    "case_count": 68,
+    "matched_count": 68,
+    "model_calls": 0,
+    "automatic_decision_coverage": {
+      "numerator": 49,
+      "denominator": 66,
+      "ratio": 0.7424242424242424
+    }
+  },
+  "pre_freeze_retrieval": {
+    "task_count": 40,
+    "recall_at_3": {
+      "numerator": 37,
+      "denominator": 40,
+      "ratio": 0.925
+    }
+  },
+  "boundary": "公开摘要不包含参考答案、概念组、预期来源、工具私有契约、凭据或原始日志。"
+}

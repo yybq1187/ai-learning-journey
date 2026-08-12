@@ -1,0 +1,937 @@
+{
+  "title": "阶段五冻结前 source 级 BM25 覆盖检查",
+  "scope": "只使用 development 与 calibration；查询严格等于题面，不读取参考答案、概念组、工具结果或预期来源。",
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "task_count": 40,
+  "recall_at_3": {
+    "numerator": 37,
+    "denominator": 40,
+    "ratio": 0.925
+  },
+  "rows": [
+    {
+      "task_id": "s5-dev-algebra-01",
+      "split": "development",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-zero-product",
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-zero-product#u1",
+        "openstax-algebra-zero-product#u2",
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "recall_at_3_hit": false
+    },
+    {
+      "task_id": "s5-dev-algebra-02",
+      "split": "development",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-square-nonnegative",
+        "openstax-calculus-rolle-theorem"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2",
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "recall_at_3_hit": false
+    },
+    {
+      "task_id": "s5-dev-algebra-03",
+      "split": "development",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-quadratic-discriminant",
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-zero-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-quadratic-discriminant#u1",
+        "openstax-algebra-quadratic-discriminant#u2",
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2",
+        "openstax-algebra-zero-product#u1",
+        "openstax-algebra-zero-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-quadratic-discriminant"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-algebra-04",
+      "split": "development",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-nonzero-division",
+        "openstax-algebra-equivalent-operations",
+        "openstax-algebra-linear-equation"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2",
+        "openstax-algebra-equivalent-operations#u1",
+        "openstax-algebra-equivalent-operations#u2",
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-nonzero-division"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-calculus-01",
+      "split": "development",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-power-rule",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-calculus-02",
+      "split": "development",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-power-rule",
+        "openstax-calculus-absolute-value-corner",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-calculus-03",
+      "split": "development",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-differentiable-continuous",
+        "openstax-calculus-absolute-value-corner",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-differentiable-continuous#u1",
+        "openstax-calculus-differentiable-continuous#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-differentiable-continuous"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-calculus-04",
+      "split": "development",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-derivative-definition",
+        "openstax-calculus-differentiable-continuous",
+        "openstax-calculus-critical-points"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2",
+        "openstax-calculus-differentiable-continuous#u1",
+        "openstax-calculus-differentiable-continuous#u2",
+        "openstax-calculus-critical-points#u1",
+        "openstax-calculus-critical-points#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-derivative-definition"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-linear_algebra-01",
+      "split": "development",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-weighted-mean",
+        "hefferon-linear-algebra-trace"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "hefferon-linear-algebra-trace#u1",
+        "hefferon-linear-algebra-trace#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-linear_algebra-02",
+      "split": "development",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "openstax-statistics-weighted-mean"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-linear_algebra-03",
+      "split": "development",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-basis",
+        "hefferon-linear-algebra-zero-dependent",
+        "hefferon-linear-algebra-rank-nullity"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-basis#u1",
+        "hefferon-linear-algebra-basis#u2",
+        "hefferon-linear-algebra-zero-dependent#u1",
+        "hefferon-linear-algebra-zero-dependent#u2",
+        "hefferon-linear-algebra-rank-nullity#u1",
+        "hefferon-linear-algebra-rank-nullity#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-basis"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-linear_algebra-04",
+      "split": "development",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-zero-dependent",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "hefferon-linear-algebra-basis"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-zero-dependent#u1",
+        "hefferon-linear-algebra-zero-dependent#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "hefferon-linear-algebra-basis#u1",
+        "hefferon-linear-algebra-basis#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-zero-dependent"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-probability-01",
+      "split": "development",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-total-probability"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-total-probability#u1",
+        "openstax-probability-total-probability#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-probability-02",
+      "split": "development",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-independent-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-probability-03",
+      "split": "development",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-independent-product",
+        "openstax-probability-certain-event",
+        "openstax-probability-mutually-exclusive-independent"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-mutually-exclusive-independent#u1",
+        "openstax-probability-mutually-exclusive-independent#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-independent-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-probability-04",
+      "split": "development",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-conditional-positive",
+        "openstax-probability-independent-product",
+        "openstax-probability-mutually-exclusive-independent"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-conditional-positive#u1",
+        "openstax-probability-conditional-positive#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2",
+        "openstax-probability-mutually-exclusive-independent#u1",
+        "openstax-probability-mutually-exclusive-independent#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-conditional-positive"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-statistics-01",
+      "split": "development",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "openstax-statistics-median"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "openstax-statistics-median#u1",
+        "openstax-statistics-median#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-statistics-02",
+      "split": "development",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "openstax-statistics-p-value"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "openstax-statistics-p-value#u1",
+        "openstax-statistics-p-value#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-statistics-03",
+      "split": "development",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-median",
+        "openstax-probability-continuous-point",
+        "openstax-probability-total-probability"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-median#u1",
+        "openstax-statistics-median#u2",
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2",
+        "openstax-probability-total-probability#u1",
+        "openstax-probability-total-probability#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-median"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-dev-statistics-04",
+      "split": "development",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-p-value",
+        "openstax-statistics-type-two-error",
+        "openstax-statistics-type-one-error"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-p-value#u1",
+        "openstax-statistics-p-value#u2",
+        "openstax-statistics-type-two-error#u1",
+        "openstax-statistics-type-two-error#u2",
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-p-value"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-algebra-01",
+      "split": "calibration",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-nonzero-division",
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-linear-equation"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2",
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-algebra-02",
+      "split": "calibration",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-zero-product",
+        "openstax-algebra-nonzero-division"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2",
+        "openstax-algebra-zero-product#u1",
+        "openstax-algebra-zero-product#u2",
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-algebra-03",
+      "split": "calibration",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-zero-product",
+        "openstax-algebra-quadratic-discriminant"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-zero-product#u1",
+        "openstax-algebra-zero-product#u2",
+        "openstax-algebra-quadratic-discriminant#u1",
+        "openstax-algebra-quadratic-discriminant#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-zero-coefficient"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-algebra-04",
+      "split": "calibration",
+      "topic": "algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-product",
+        "openstax-algebra-nonzero-division",
+        "hefferon-linear-algebra-scalar-multiple-dependent"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-product#u1",
+        "openstax-algebra-zero-product#u2",
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-zero-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-calculus-01",
+      "split": "calibration",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-power-rule",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-calculus-02",
+      "split": "calibration",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-absolute-value-corner",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "recall_at_3_hit": false
+    },
+    {
+      "task_id": "s5-cal-calculus-03",
+      "split": "calibration",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-critical-points",
+        "openstax-calculus-rolle-theorem",
+        "hefferon-linear-algebra-basis"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-critical-points#u1",
+        "openstax-calculus-critical-points#u2",
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2",
+        "hefferon-linear-algebra-basis#u1",
+        "hefferon-linear-algebra-basis#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-critical-points"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-calculus-04",
+      "split": "calibration",
+      "topic": "calculus",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-calculus-mvt-conditions",
+        "openstax-calculus-rolle-theorem",
+        "openstax-probability-continuous-point"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-mvt-conditions#u1",
+        "openstax-calculus-mvt-conditions#u2",
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2",
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-mvt-conditions"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-linear_algebra-01",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "hefferon-linear-algebra-zero-dependent",
+        "openstax-statistics-arithmetic-mean"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "hefferon-linear-algebra-zero-dependent#u1",
+        "hefferon-linear-algebra-zero-dependent#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-linear_algebra-02",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-scalar-multiple-dependent"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-linear_algebra-03",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-determinant-two-by-two",
+        "hefferon-linear-algebra-trace",
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-determinant-two-by-two#u1",
+        "hefferon-linear-algebra-determinant-two-by-two#u2",
+        "hefferon-linear-algebra-trace#u1",
+        "hefferon-linear-algebra-trace#u2",
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-determinant-two-by-two"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-linear_algebra-04",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-zero-dependent",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "hefferon-linear-algebra-basis"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-zero-dependent#u1",
+        "hefferon-linear-algebra-zero-dependent#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "hefferon-linear-algebra-basis#u1",
+        "hefferon-linear-algebra-basis#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-scalar-multiple-dependent"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-probability-01",
+      "split": "calibration",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-independent-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-probability-02",
+      "split": "calibration",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-certain-event",
+        "openstax-probability-sample-space",
+        "openstax-probability-independent-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-probability-03",
+      "split": "calibration",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-mutually-exclusive-independent",
+        "openstax-probability-independent-product",
+        "openstax-probability-total-probability"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-mutually-exclusive-independent#u1",
+        "openstax-probability-mutually-exclusive-independent#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2",
+        "openstax-probability-total-probability#u1",
+        "openstax-probability-total-probability#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-mutually-exclusive-independent"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-probability-04",
+      "split": "calibration",
+      "topic": "probability",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-probability-total-probability",
+        "openstax-probability-certain-event",
+        "openstax-probability-sample-space"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-total-probability#u1",
+        "openstax-probability-total-probability#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-total-probability"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-statistics-01",
+      "split": "calibration",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-statistics-02",
+      "split": "calibration",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-probability-binomial-coin",
+        "openstax-statistics-median"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2",
+        "openstax-statistics-median#u1",
+        "openstax-statistics-median#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-statistics-03",
+      "split": "calibration",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-type-two-error",
+        "openstax-statistics-type-one-error",
+        "openstax-statistics-p-value"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-type-two-error#u1",
+        "openstax-statistics-type-two-error#u2",
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2",
+        "openstax-statistics-p-value#u1",
+        "openstax-statistics-p-value#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-type-two-error"
+      ],
+      "recall_at_3_hit": true
+    },
+    {
+      "task_id": "s5-cal-statistics-04",
+      "split": "calibration",
+      "topic": "statistics",
+      "query_equals_question": true,
+      "retrieved_source_ids": [
+        "openstax-statistics-correlation-causation",
+        "hefferon-linear-algebra-zero-dependent",
+        "hefferon-linear-algebra-scalar-multiple-dependent"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-correlation-causation#u1",
+        "openstax-statistics-correlation-causation#u2",
+        "hefferon-linear-algebra-zero-dependent#u1",
+        "hefferon-linear-algebra-zero-dependent#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-correlation-causation"
+      ],
+      "recall_at_3_hit": true
+    }
+  ]
+}

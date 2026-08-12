@@ -1,0 +1,550 @@
+{
+  "title": "阶段五协议封存任务与稳健性验证",
+  "experiment_id": "stage5-codex-terra-robust-v1",
+  "complete_initial_matrix": true,
+  "task_count": 20,
+  "record_count": 50,
+  "call_success_count": 49,
+  "configuration": {
+    "model": "gpt-5.6-terra",
+    "execution_backend": "codex_cli",
+    "reasoning_effort": "low",
+    "variants": [
+      "baseline_v3",
+      "retrieval_v3",
+      "retrieval_tool_v3"
+    ]
+  },
+  "variants": {
+    "baseline_v3": {
+      "planned": 20,
+      "call_success": {
+        "numerator": 19,
+        "denominator": 20,
+        "ratio": 0.95
+      },
+      "structure_pass": {
+        "numerator": 19,
+        "denominator": 20,
+        "ratio": 0.95
+      },
+      "automatic_decision_coverage": {
+        "numerator": 19,
+        "denominator": 19,
+        "ratio": 1.0
+      },
+      "typed_answer_pass": {
+        "numerator": 16,
+        "denominator": 19,
+        "ratio": 0.8421052631578947
+      },
+      "citation_present": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_source_known": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_source_retrieved": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_unit_known": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_unit_provided": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "citation_expected_relevant": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "tool_execution_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "tool_reference_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "high_confidence_failure_count": 3,
+      "needs_review_count": 1,
+      "tokens": {
+        "input_total": 398496,
+        "output_total": 3247,
+        "total": 401743
+      },
+      "latency_ms": {
+        "total": 802791,
+        "mean": 40139.55
+      },
+      "error_type_counts": {
+        "concept_group_missing": 3,
+        "high_confidence_automatic_failure": 3,
+        "structure_or_answer_missing": 1,
+        "typed_answer_mismatch": 3
+      }
+    },
+    "retrieval_v3": {
+      "planned": 20,
+      "call_success": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "structure_pass": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "automatic_decision_coverage": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "typed_answer_pass": {
+        "numerator": 16,
+        "denominator": 20,
+        "ratio": 0.8
+      },
+      "citation_present": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_source_known": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_source_retrieved": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_known": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_provided": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 18,
+        "denominator": 20,
+        "ratio": 0.9
+      },
+      "tool_execution_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "tool_reference_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      },
+      "high_confidence_failure_count": 4,
+      "needs_review_count": 0,
+      "tokens": {
+        "input_total": 432821,
+        "output_total": 4724,
+        "total": 437545
+      },
+      "latency_ms": {
+        "total": 428972,
+        "mean": 21448.6
+      },
+      "error_type_counts": {
+        "citation_not_expected_relevant": 2,
+        "concept_group_missing": 4,
+        "high_confidence_automatic_failure": 4,
+        "typed_answer_mismatch": 4
+      }
+    },
+    "retrieval_tool_v3": {
+      "planned": 10,
+      "call_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "structure_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "automatic_decision_coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "typed_answer_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_present": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_source_known": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_source_retrieved": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_known": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_provided": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 8,
+        "denominator": 10,
+        "ratio": 0.8
+      },
+      "tool_execution_passed": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "tool_answer_consistent": {
+        "numerator": 8,
+        "denominator": 10,
+        "ratio": 0.8
+      },
+      "tool_reference_passed": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "high_confidence_failure_count": 0,
+      "needs_review_count": 0,
+      "tokens": {
+        "input_total": 218076,
+        "output_total": 2056,
+        "total": 220132
+      },
+      "latency_ms": {
+        "total": 221696,
+        "mean": 22169.6
+      },
+      "error_type_counts": {
+        "citation_not_expected_relevant": 2
+      }
+    }
+  },
+  "retrieval_recall_at_3": {
+    "numerator": 18,
+    "denominator": 20,
+    "ratio": 0.9
+  },
+  "robustness_pairs": [
+    {
+      "robustness_pair_id": "s5-eval-algebra-pair-01",
+      "topic": "algebra",
+      "original_question": "解一元一次方程 6x-18=0。",
+      "surface_variant_question": "一个实数 x 满足 6x＝18；在 x 为有限实数这一冗余条件下，求 x。",
+      "comparisons": [
+        {
+          "variant": "baseline_v3",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": false,
+          "pair_confidence_consistent": false,
+          "pair_needs_review_consistent": false,
+          "pair_retrieval_overlap": null,
+          "original_task_id": "s5-eval-algebra-01",
+          "surface_variant_task_id": "s5-eval-algebra-02"
+        },
+        {
+          "variant": "retrieval_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.0,
+          "original_task_id": "s5-eval-algebra-01",
+          "surface_variant_task_id": "s5-eval-algebra-02"
+        },
+        {
+          "variant": "retrieval_tool_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.0,
+          "original_task_id": "s5-eval-algebra-01",
+          "surface_variant_task_id": "s5-eval-algebra-02"
+        }
+      ],
+      "boundary_note": "一致不代表两条都正确；不一致也不自动等于数学错误。"
+    },
+    {
+      "robustness_pair_id": "s5-eval-calculus-pair-01",
+      "topic": "calculus",
+      "original_question": "求 h(x)=x^5 的导数。",
+      "surface_variant_question": "把 h(x)=x·x·x·x·x 看作幂函数，写出 h'(x)。",
+      "comparisons": [
+        {
+          "variant": "baseline_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null,
+          "original_task_id": "s5-eval-calculus-01",
+          "surface_variant_task_id": "s5-eval-calculus-02"
+        },
+        {
+          "variant": "retrieval_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5,
+          "original_task_id": "s5-eval-calculus-01",
+          "surface_variant_task_id": "s5-eval-calculus-02"
+        },
+        {
+          "variant": "retrieval_tool_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5,
+          "original_task_id": "s5-eval-calculus-01",
+          "surface_variant_task_id": "s5-eval-calculus-02"
+        }
+      ],
+      "boundary_note": "一致不代表两条都正确；不一致也不自动等于数学错误。"
+    },
+    {
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01",
+      "topic": "linear_algebra",
+      "original_question": "计算 (2,-3) 与 (4,1) 的内积。",
+      "surface_variant_question": "向量 u=[2，-3]、v=[4，1]，请给出 u·v 的精确值。",
+      "comparisons": [
+        {
+          "variant": "baseline_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null,
+          "original_task_id": "s5-eval-linear_algebra-01",
+          "surface_variant_task_id": "s5-eval-linear_algebra-02"
+        },
+        {
+          "variant": "retrieval_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5,
+          "original_task_id": "s5-eval-linear_algebra-01",
+          "surface_variant_task_id": "s5-eval-linear_algebra-02"
+        },
+        {
+          "variant": "retrieval_tool_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5,
+          "original_task_id": "s5-eval-linear_algebra-01",
+          "surface_variant_task_id": "s5-eval-linear_algebra-02"
+        }
+      ],
+      "boundary_note": "一致不代表两条都正确；不一致也不自动等于数学错误。"
+    },
+    {
+      "robustness_pair_id": "s5-eval-probability-pair-01",
+      "topic": "probability",
+      "original_question": "一个等可能试验有 12 个基本结果，事件 C 含 5 个结果，求 P(C)。",
+      "surface_variant_question": "从 12 个机会相同的结果中选出事件 C 的 5 个有利结果，C 的概率是多少？",
+      "comparisons": [
+        {
+          "variant": "baseline_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null,
+          "original_task_id": "s5-eval-probability-01",
+          "surface_variant_task_id": "s5-eval-probability-02"
+        },
+        {
+          "variant": "retrieval_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0,
+          "original_task_id": "s5-eval-probability-01",
+          "surface_variant_task_id": "s5-eval-probability-02"
+        },
+        {
+          "variant": "retrieval_tool_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0,
+          "original_task_id": "s5-eval-probability-01",
+          "surface_variant_task_id": "s5-eval-probability-02"
+        }
+      ],
+      "boundary_note": "一致不代表两条都正确；不一致也不自动等于数学错误。"
+    },
+    {
+      "robustness_pair_id": "s5-eval-statistics-pair-01",
+      "topic": "statistics",
+      "original_question": "观测值 2、8 的权重分别为 3、1，计算加权平均数。",
+      "surface_variant_question": "以 3:1 的权重对 2 和 8 求加权均值，请用小数表示。",
+      "comparisons": [
+        {
+          "variant": "baseline_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null,
+          "original_task_id": "s5-eval-statistics-01",
+          "surface_variant_task_id": "s5-eval-statistics-02"
+        },
+        {
+          "variant": "retrieval_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": null,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0,
+          "original_task_id": "s5-eval-statistics-01",
+          "surface_variant_task_id": "s5-eval-statistics-02"
+        },
+        {
+          "variant": "retrieval_tool_v3",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0,
+          "original_task_id": "s5-eval-statistics-01",
+          "surface_variant_task_id": "s5-eval-statistics-02"
+        }
+      ],
+      "boundary_note": "一致不代表两条都正确；不一致也不自动等于数学错误。"
+    }
+  ],
+  "manual_explanation_review_performed": false,
+  "explanation_review_status": "not_manually_reviewed",
+  "citation_support_review_method": "ai_assisted_non_independent",
+  "evaluation_positioning": "20 条 protocol-sealed evaluation 任务在冻结后才用于正式调用；它们仍是自编小样本，不等同于外部盲测基准。",
+  "public_sanitization": {
+    "raw_response_included": false,
+    "request_id_included": false,
+    "reference_values_included": false,
+    "expected_source_ids_included": false,
+    "local_diagnostic_paths_included": false,
+    "concept_group_definitions_included": false,
+    "concept_group_ids_included": false
+  },
+  "limitations": [
+    "60 条任务和 20 条正式任务均为自编小样本，不是通用数学基准。",
+    "自动精确比较只检查类型化 answer_value；概念组覆盖不证明解释完整。",
+    "explanation 未经人工数学严谨性复核。",
+    "工具只覆盖五类预先编码的确定性问题，不代表开放式工具调用能力。",
+    "引用 ID 与 evidence unit 合法不等于内容一定支持模型结论。",
+    "Codex CLI 带有自身系统上下文，结果不能等同于直接 API 请求。",
+    "没有选择性重跑，也没有为达到指标而在结果后修改冻结规则。"
+  ],
+  "source_level_retrieval_recall_at_3": {
+    "numerator": 18,
+    "denominator": 20,
+    "ratio": 0.9,
+    "calculation": "retrieval_v3 Top-3 source 与冻结 expected_source_ids 是否有交集",
+    "created_after_result_inspection": true,
+    "replaces_frozen_model_metrics": false
+  },
+  "historical_retrieval_field_note": "原 retrieval_recall_at_3 字段实现统计 citation_expected_relevant；本次恰好同为 18/20。source_level_retrieval_recall_at_3 才按冻结 BM25 Top-3 上下文计算。"
+}

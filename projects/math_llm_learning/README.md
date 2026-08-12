@@ -1,8 +1,8 @@
-# 数学大模型学习原型：阶段二至阶段四
+# 数学大模型学习原型：阶段二至阶段五
 
-这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三把重点转向评测有效性、任务集质量和引用内容支持；阶段四继续验证短答案契约、受控数学工具和确定性路由。
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三把重点转向评测有效性、任务集质量和引用内容支持；阶段四验证短答案契约、受控数学工具和确定性路由；阶段五进一步建立全新协议封存任务、类型化答案评测器、evidence-unit 引用和题面改写稳健性分析。
 
-我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)，阶段四的冻结边界与实施记录见 [`STAGE4_PLAN.md`](STAGE4_PLAN.md)。
+我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)，阶段四记录见 [`STAGE4_PLAN.md`](STAGE4_PLAN.md)，阶段五的预冻结协议与真实结果见 [`STAGE5_PLAN.md`](STAGE5_PLAN.md)。
 
 ## 当前已经完成
 
@@ -28,6 +28,11 @@
 - 40 条固定双语教材语料、15 条可见固定评测任务和 35 项冻结实验矩阵；
 - 使用 `gpt-5.6-terra`、Codex CLI、`low` 完成阶段四 35 个初始实验项，保留 1 项 Schema 失败且不重试；
 - 阶段四脱敏结果、冻结/事后格式诊断、四张图、只读已执行 Notebook 和 Streamlit 学习助手 v2。
+- 60 条全新任务的 development/calibration/protocol-sealed evaluation 划分，以及五组数学等价题面；
+- 独立 `math_answer_v3`、六类类型化评测、68 条人工回归样例和 13 条安全回归样例；
+- 在原 40 条语料上建立 80 个 evidence units，并完成 30 个检索项的非独立支持审核；
+- 冻结 20 条正式任务和 50 项矩阵，使用 `gpt-5.6-terra`、Codex CLI、`low` 完成全部初始项记录；
+- 阶段五脱敏结果、五组稳健性分析、阶段四 v3 回放、六张图、已执行 Notebook 和 Streamlit 学习助手 v3。
 
 ## 当前目录
 
@@ -84,6 +89,16 @@
 | `app_stage4.py` | Streamlit 学习助手 v2：历史浏览、三变体对照和单题确认调用。|
 | `notebooks/stage4_controlled_tool_workflow.ipynb` | 只读取公开报告的阶段四已执行 Notebook。|
 | `reports/STAGE4_SUMMARY.md` | 阶段四真实结果、格式诊断和限制总结。|
+| `STAGE5_PLAN.md` | 阶段五协议封存、v3 评测器、50 项冻结实验与实施记录。|
+| `data/math_tasks_v3.jsonl` | 60 条全新自编任务及模型输入/本地评测边界。|
+| `data/stage5_freeze_manifest.json` | 任务、语料、证据单元、提示词、评测器、模型和 50 项顺序的冻结指纹。|
+| `data/corpus/evidence_units/` | 对既有 40 条教材片段的 80 个双语证据单元侧车。|
+| `schemas/math_answer_v3.schema.json` | 类型化 `answer_value` 与细粒度 citation 的回答契约。|
+| `src/evaluation_v3.py` | Fraction、Decimal、方程、受限符号、布尔和概念组的预冻结评测。|
+| `src/stage5_experiment.py` | 阶段五冻结校验、dry-run、50 项执行、恢复和脱敏报告入口。|
+| `app_stage5.py` | Streamlit 学习助手 v3：正式结果、稳健性、证据审核与单题探索模式。|
+| `notebooks/stage5_robust_evaluation.ipynb` | 只读取公开报告的阶段五已执行 Notebook。|
+| `reports/STAGE5_SUMMARY.md` | 阶段五真实结果、失败、资源、诊断和限制总结。|
 
 ## 运行当前内容
 
@@ -128,6 +143,20 @@
 ```
 
 阶段四 dry-run 固定输出 15 条任务、35 个实验项、15/15/5 三种变体、5 条工具适用题、`gpt-5.6-terra` 和 `low`，但不会初始化真实调用。35 个初始项已经执行并写入报告，因此普通复现不运行 `--execute`；任何补充调用都需要重新确认。完整结果见 [`reports/STAGE4_SUMMARY.md`](reports/STAGE4_SUMMARY.md)。
+
+阶段五离线复现与公开产物生成：
+
+```powershell
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage5_experiment.py --dry-run
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\audit_stage5_citations.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage5_posthoc_diagnostics.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\replay_stage4_with_v3.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\make_stage5_figures.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage5_notebook.py
+.\.venv\Scripts\python.exe -m unittest discover -s projects\math_llm_learning\tests -v
+```
+
+阶段五 dry-run 校验 20 条协议封存任务和 50 项冻结矩阵，但不会初始化 Codex CLI 调用。50/50 个初始项已经产生唯一记录，其中 49 项成功、1 项超时且没有重试；普通复现不运行 `--execute`。冻结类型化答案通过为 baseline 16/19、retrieval 16/20、retrieval-tool 10/10，正式 source-level BM25 Recall@3 为 18/20。原汇总中的同名历史字段误用了引用命中行为，数值在本批中恰好相同；新字段明确从冻结 Top-3 上下文计算。完整边界见 [`reports/STAGE5_SUMMARY.md`](reports/STAGE5_SUMMARY.md)。
 
 `--dry-run` 会校验任务、渲染提示词并显示脱敏配置摘要，但不会初始化 API 客户端。真实执行必须改用 `--execute`，并先在 `projects/math_llm_learning/.env` 中填写接口信息。调用层不会在 Responses 与 Chat Completions 之间自动切换，SDK 的默认网络重试也已关闭；如果服务失败，我会先保留失败记录，再明确决定是否重试。
 
@@ -214,6 +243,14 @@ $codexBin = 'C:\path\to\current\codex.exe'
 
 实时模式只允许阶段四已有任务和有效变体，每次最多发起一次 Codex CLI 调用；按钮必须先勾选确认。调用前不会显示参考答案、概念 rubric 或工具结果，完整实时日志仍只保存在 Git 忽略目录。
 
+阶段五学习助手 v3 读取 50 项公开结果，并增加答案类型筛选、五组表面改写、evidence-unit 支持审核、冻结/事后指标区分和阶段四 v3 回放：
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app_stage5.py
+```
+
+离线模式不需要 `.env`。探索性模式一次最多调用一个任务和一个变体，必须先勾选确认，并明确标记为“不属于冻结的 50 项实验”；正式验收不会点击实时按钮。
+
 ## 数据与公开边界
 
-任务来自我编写的学习样例，不代表真实题库或通用数学基准。阶段四固定集在设计时已经可见，不能声称是严格盲测。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志、浏览器验收截图和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料、脱敏结果、图表、notebook 和学习记录。
+任务来自我编写的学习样例，不代表真实题库或通用数学基准。阶段四固定集在设计时已经可见；阶段五正式任务虽在冻结后才调用，仍是自编协议封存小样本。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志、浏览器验收截图和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料与 evidence units、脱敏结果、图表、notebook 和学习记录。所有 explanation 均未进行人工数学严谨性复核，AI 辅助引用审核也明确标记为非独立审核。

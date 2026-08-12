@@ -1,0 +1,13 @@
+{
+  "title": "阶段五 evidence-unit 引用内容支持审核",
+  "review_method": "ai_assisted_non_independent",
+  "independent_review": false,
+  "additional_model_calls": 0,
+  "audited_experiment_item_count": 30,
+  "citation_record_count": 43,
+  "label_counts": {
+    "direct_support": 38,
+    "partial_support": 5
+  },
+  "scope_note": "审核判断引用内容是否支持声明，不判断数学解释的整体严谨性，也不替代冻结自动指标。"
+}

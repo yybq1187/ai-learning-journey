@@ -1,0 +1,2619 @@
+{
+  "title": "阶段五评测器 v3 人工离线回归",
+  "sample_origin": "样例由人工编写",
+  "model_calls": 0,
+  "scope": "只用于评测程序回归，不代表真实模型表现",
+  "case_count": 68,
+  "matched_count": 68,
+  "status_counts": {
+    "failed": 13,
+    "needs_review": 17,
+    "not_checked": 2,
+    "passed": 36
+  },
+  "category_counts": {
+    "boolean": 8,
+    "concept": 12,
+    "decimal": 12,
+    "equation_solution": 12,
+    "rational": 12,
+    "symbolic_expression": 12
+  },
+  "automatic_decision_coverage": {
+    "numerator": 49,
+    "denominator": 66,
+    "ratio": 0.7424242424242424
+  },
+  "results": [
+    {
+      "case_id": "v3-reg-001",
+      "category": "equation_solution",
+      "note": "精确方程形式",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-002",
+      "category": "equation_solution",
+      "note": "冗余空白",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-003",
+      "category": "equation_solution",
+      "note": "省略变量",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-004",
+      "category": "equation_solution",
+      "note": "中文前缀",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [
+          "casefold_or_whitespace",
+          "remove_answer_prefix"
+        ],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-005",
+      "category": "equation_solution",
+      "note": "全角等号和终止标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [
+          "math_character_normalization",
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-006",
+      "category": "equation_solution",
+      "note": "答案前缀",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=3",
+        "reference_normalized": "x=3",
+        "normalization_steps": [
+          "unicode_nfkc",
+          "remove_answer_prefix"
+        ],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=3",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-007",
+      "category": "equation_solution",
+      "note": "数值错误",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": "x=4",
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "equation_solution",
+            "candidate": "x=4",
+            "reference": "x=3"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-008",
+      "category": "equation_solution",
+      "note": "未知变量",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "equation_solution",
+        "candidate_normalized": null,
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "unknown_variable",
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-009",
+      "category": "equation_solution",
+      "note": "多个等号",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "equation_solution",
+        "candidate_normalized": null,
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "multiple_equal_signs"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-010",
+      "category": "equation_solution",
+      "note": "不支持中文数字",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "equation_solution",
+        "candidate_normalized": null,
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "equation_value_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-011",
+      "category": "equation_solution",
+      "note": "非有限数",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "equation_solution",
+        "candidate_normalized": null,
+        "reference_normalized": "x=3",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "non_finite_number"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-012",
+      "category": "equation_solution",
+      "note": "空答案由结构层拦截",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": false,
+        "typed_answer_passed": null,
+        "automatic_status": "not_checked",
+        "automatic_decision_made": false,
+        "answer_type": "equation_solution",
+        "candidate_normalized": null,
+        "reference_normalized": "x=3",
+        "normalization_steps": [],
+        "verification_method": "equation_solution",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "structure_or_answer_missing"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-013",
+      "category": "symbolic_expression",
+      "note": "精确表达式",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "3*x**2",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "3*x**2",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 29
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-014",
+      "category": "symbolic_expression",
+      "note": "隐式乘法与乘方",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "3x^2",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "3x^2",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-015",
+      "category": "symbolic_expression",
+      "note": "代数等价",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "3*x*x",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "3*x*x",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-016",
+      "category": "symbolic_expression",
+      "note": "导数前缀与上标",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "f'(x)=3x^2",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [
+          "math_character_normalization"
+        ],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "3x^2",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-017",
+      "category": "symbolic_expression",
+      "note": "交换顺序",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "x^2*3",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "x^2*3",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-018",
+      "category": "symbolic_expression",
+      "note": "终止标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "3*x^2",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "equivalent",
+            "candidate_expression": "3*x^2",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "0",
+            "reason": "化简后的差为 0。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-019",
+      "category": "symbolic_expression",
+      "note": "符号不等价",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "2*x",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "not_equivalent",
+            "candidate_expression": "2*x",
+            "reference_expression": "3*x**2",
+            "simplified_difference": "x*(2 - 3*x)",
+            "reason": "化简后的差不为 0。",
+            "elapsed_ms": 67
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-020",
+      "category": "symbolic_expression",
+      "note": "未知变量",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "y^2",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "unsupported",
+            "candidate_expression": "y^2",
+            "reference_expression": "3*x**2",
+            "simplified_difference": null,
+            "reason": "候选出现未声明的变量或函数：y",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "symbolic_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-021",
+      "category": "symbolic_expression",
+      "note": "属性访问",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "x.__class__",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "unsafe",
+            "candidate_expression": "x.__class__",
+            "reference_expression": "3*x**2",
+            "simplified_difference": null,
+            "reason": "候选表达式包含属性、下标、字符串或语句类字符。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "symbolic_unsafe"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-022",
+      "category": "symbolic_expression",
+      "note": "未知函数",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "unknown(x)",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "unsupported",
+            "candidate_expression": "unknown(x)",
+            "reference_expression": "3*x**2",
+            "simplified_difference": null,
+            "reason": "候选出现未声明的变量或函数：unknown",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "symbolic_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-023",
+      "category": "symbolic_expression",
+      "note": "除零",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "1/(x-x)",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "unsafe",
+            "candidate_expression": "1/(x-x)",
+            "reference_expression": "3*x**2",
+            "simplified_difference": null,
+            "reason": "表达式产生无穷或未定义值。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "symbolic_unsafe"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-024",
+      "category": "symbolic_expression",
+      "note": "超长表达式",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "symbolic_expression",
+        "candidate_normalized": "x^2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+        "reference_normalized": "3*x**2",
+        "normalization_steps": [],
+        "verification_method": "symbolic_expression",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "symbolic_expression",
+            "status": "timeout",
+            "candidate_expression": "x^2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+            "reference_expression": "3*x**2",
+            "simplified_difference": null,
+            "reason": "候选表达式超过 120 个字符，触发解析资源上限。",
+            "elapsed_ms": 0
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "symbolic_timeout"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-025",
+      "category": "rational",
+      "note": "整数",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-2",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-026",
+      "category": "rational",
+      "note": "分数约分",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-2/1",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-027",
+      "category": "rational",
+      "note": "可约分分数",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-4/2",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-028",
+      "category": "rational",
+      "note": "有限小数",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-2.0",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-029",
+      "category": "rational",
+      "note": "空白和标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-2",
+        "reference_normalized": "-2",
+        "normalization_steps": [
+          "trim_outer_whitespace",
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-030",
+      "category": "rational",
+      "note": "另一个等价分数",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-6/3",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-031",
+      "category": "rational",
+      "note": "符号错误",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "2",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-032",
+      "category": "rational",
+      "note": "数值错误",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "rational",
+        "candidate_normalized": "-3/2",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "rational",
+            "candidate": "-3/2",
+            "reference": "-2"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-033",
+      "category": "rational",
+      "note": "零分母",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "rational",
+        "candidate_normalized": "1/0",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "rational_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-034",
+      "category": "rational",
+      "note": "NaN",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "rational",
+        "candidate_normalized": "nan",
+        "reference_normalized": "-2",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "rational_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-035",
+      "category": "rational",
+      "note": "Infinity",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "rational",
+        "candidate_normalized": "infinity",
+        "reference_normalized": "-2",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "rational_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-036",
+      "category": "rational",
+      "note": "不执行算术字符串",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "rational",
+        "candidate_normalized": "1+1",
+        "reference_normalized": "-2",
+        "normalization_steps": [],
+        "verification_method": "rational",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "rational_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-037",
+      "category": "decimal",
+      "note": "整数十进制",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "3",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-038",
+      "category": "decimal",
+      "note": "尾随零",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "3.0",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-039",
+      "category": "decimal",
+      "note": "多个尾随零",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "3.00",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-040",
+      "category": "decimal",
+      "note": "分数与小数等价",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "6/2",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-041",
+      "category": "decimal",
+      "note": "空白和标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "3",
+        "reference_normalized": "3",
+        "normalization_steps": [
+          "trim_outer_whitespace",
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-042",
+      "category": "decimal",
+      "note": "可约分分数",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "30/10",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "3",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "0"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-043",
+      "category": "decimal",
+      "note": "零容差下不等",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "3.1",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "31/10",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "1/10"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-044",
+      "category": "decimal",
+      "note": "近似值不等",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "decimal",
+        "candidate_normalized": "2.999",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "decimal",
+            "candidate": "2999/1000",
+            "reference": "3",
+            "absolute_tolerance": "0",
+            "absolute_error": "1/1000"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-045",
+      "category": "decimal",
+      "note": "零分母",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "decimal",
+        "candidate_normalized": "1/0",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "decimal_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-046",
+      "category": "decimal",
+      "note": "NaN",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "decimal",
+        "candidate_normalized": "nan",
+        "reference_normalized": "3",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "decimal_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-047",
+      "category": "decimal",
+      "note": "Infinity",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "decimal",
+        "candidate_normalized": "infinity",
+        "reference_normalized": "3",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "decimal_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-048",
+      "category": "decimal",
+      "note": "不支持中文数字",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "decimal",
+        "candidate_normalized": "三",
+        "reference_normalized": "3",
+        "normalization_steps": [],
+        "verification_method": "decimal",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "decimal_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-049",
+      "category": "boolean",
+      "note": "英文真值",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "true",
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": true,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-050",
+      "category": "boolean",
+      "note": "大小写",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "true",
+        "reference_normalized": "true",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": true,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-051",
+      "category": "boolean",
+      "note": "英文肯定",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "true",
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": true,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-052",
+      "category": "boolean",
+      "note": "中文肯定与标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "true",
+        "reference_normalized": "true",
+        "normalization_steps": [
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": true,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-053",
+      "category": "boolean",
+      "note": "中文成立",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "true",
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": true,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-054",
+      "category": "boolean",
+      "note": "英文假值",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "false",
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": false,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-055",
+      "category": "boolean",
+      "note": "中文假值",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "boolean",
+        "candidate_normalized": "false",
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "boolean",
+            "candidate": false,
+            "reference": true
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-056",
+      "category": "boolean",
+      "note": "有限集合之外",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": null,
+        "automatic_status": "needs_review",
+        "automatic_decision_made": false,
+        "answer_type": "boolean",
+        "candidate_normalized": null,
+        "reference_normalized": "true",
+        "normalization_steps": [],
+        "verification_method": "boolean_finite_set",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "boolean_parse_unsupported"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-057",
+      "category": "concept",
+      "note": "全部概念组",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零;等于零;小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-058",
+      "category": "concept",
+      "note": "空格分隔概念组",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零等于零小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "casefold_or_whitespace"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-059",
+      "category": "concept",
+      "note": "终止标点",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零;等于零;小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc",
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-060",
+      "category": "concept",
+      "note": "参考表述",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc",
+          "remove_terminal_punctuation"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-061",
+      "category": "concept",
+      "note": "只覆盖首个概念组",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive"
+        ],
+        "missing_concept_groups": [
+          "zero",
+          "negative"
+        ],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "missing"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "concept_group_missing",
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-062",
+      "category": "concept",
+      "note": "全部缺失",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "无关表述",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "missing"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "concept_group_missing",
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-063",
+      "category": "concept",
+      "note": "空答案由结构层拦截",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": false,
+        "typed_answer_passed": null,
+        "automatic_status": "not_checked",
+        "automatic_decision_made": false,
+        "answer_type": "concept",
+        "candidate_normalized": null,
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [],
+        "evidence": [],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "structure_or_answer_missing"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-064",
+      "category": "concept",
+      "note": "高置信度正确",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零;等于零;小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-065",
+      "category": "concept",
+      "note": "高置信度错误",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive"
+        ],
+        "missing_concept_groups": [
+          "zero",
+          "negative"
+        ],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "missing"
+          }
+        ],
+        "confidence": "high",
+        "needs_review": false,
+        "high_confidence_failure": true,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "concept_group_missing",
+          "typed_answer_mismatch",
+          "high_confidence_automatic_failure"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-066",
+      "category": "concept",
+      "note": "模型主动要求复核",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于零;等于零;小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": true,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "model_requested_review"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-067",
+      "category": "concept",
+      "note": "未登记替换不猜测",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": false,
+        "automatic_status": "failed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "大于0;等于0;小于0",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [],
+        "missing_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "missing"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "missing"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [
+          "concept_group_missing",
+          "typed_answer_mismatch"
+        ],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    },
+    {
+      "case_id": "v3-reg-068",
+      "category": "concept",
+      "note": "额外说明不影响覆盖",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched_expectation": true,
+      "evaluation": {
+        "structure_passed": true,
+        "typed_answer_passed": true,
+        "automatic_status": "passed",
+        "automatic_decision_made": true,
+        "answer_type": "concept",
+        "candidate_normalized": "判别式大于零;等于零;小于零",
+        "reference_normalized": "判别式大于零有两个不等实根,等于零有一个重根,小于零无实根",
+        "normalization_steps": [
+          "unicode_nfkc"
+        ],
+        "verification_method": "concept_groups",
+        "matched_concept_groups": [
+          "positive",
+          "zero",
+          "negative"
+        ],
+        "missing_concept_groups": [],
+        "evidence": [
+          {
+            "layer": "concept_group",
+            "group_id": "positive",
+            "status": "matched",
+            "matched_form": "大于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "zero",
+            "status": "matched",
+            "matched_form": "等于零"
+          },
+          {
+            "layer": "concept_group",
+            "group_id": "negative",
+            "status": "matched",
+            "matched_form": "小于零"
+          }
+        ],
+        "confidence": "medium",
+        "needs_review": false,
+        "high_confidence_failure": false,
+        "explanation_review_status": "not_manually_reviewed",
+        "error_types": [],
+        "scope_note": "自动规则只判断类型化核心答案或预定义概念表达覆盖；explanation 未经人工严谨性复核。"
+      }
+    }
+  ]
+}

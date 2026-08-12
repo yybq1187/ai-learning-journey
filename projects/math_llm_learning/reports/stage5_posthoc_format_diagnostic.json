@@ -1,0 +1,76 @@
+{
+  "title": "阶段五工具一致性结果后有限格式诊断",
+  "created_after_result_inspection": true,
+  "replaces_frozen_metrics": false,
+  "scope": "只为 decimal answer_value 与工具精确分数之间增加 Fraction 等价桥梁，不重评概念题或解释。",
+  "frozen_metric": {
+    "numerator": 8,
+    "denominator": 10
+  },
+  "posthoc_diagnostic": {
+    "numerator": 10,
+    "denominator": 10
+  },
+  "details": [
+    {
+      "task_id": "s5-eval-algebra-01",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-algebra-02",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-calculus-01",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-calculus-02",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-01",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-02",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-probability-01",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-probability-02",
+      "frozen_tool_answer_consistent": true,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "frozen_result_unchanged"
+    },
+    {
+      "task_id": "s5-eval-statistics-01",
+      "frozen_tool_answer_consistent": null,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "posthoc_exact_fraction_decimal_bridge"
+    },
+    {
+      "task_id": "s5-eval-statistics-02",
+      "frozen_tool_answer_consistent": null,
+      "posthoc_limited_format_consistent": true,
+      "diagnostic_method": "posthoc_exact_fraction_decimal_bridge"
+    }
+  ]
+}
