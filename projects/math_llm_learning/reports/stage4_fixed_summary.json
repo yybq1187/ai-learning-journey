@@ -1,0 +1,733 @@
+{
+  "title": "阶段四短答案、检索与受控工具固定评测实验",
+  "experiment_id": "stage4-codex-terra-fixed-v1",
+  "complete_initial_matrix": true,
+  "all_calls_successful": false,
+  "task_count": 15,
+  "record_count": 35,
+  "call_success_count": 34,
+  "manual_explanation_review_performed": false,
+  "explanation_review_status": "not_manually_reviewed",
+  "configuration": {
+    "model": "gpt-5.6-terra",
+    "execution_backend": "codex_cli",
+    "reasoning_effort": "low",
+    "variants": [
+      "baseline_v2",
+      "retrieval_v2",
+      "retrieval_tool_v2"
+    ]
+  },
+  "variants": {
+    "baseline_v2": {
+      "planned": 15,
+      "call_success": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.9333333333333333
+      },
+      "structure_pass": {
+        "numerator": 14,
+        "denominator": 15,
+        "rate": 0.9333333333333333
+      },
+      "short_answer_pass": {
+        "numerator": 2,
+        "denominator": 6,
+        "rate": 0.3333333333333333
+      },
+      "citation_present": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "citation_known": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "citation_retrieved": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "citation_expected_relevant": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "tool_execution_pass": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "high_confidence_failure_count": 4,
+      "needs_review_count": 9,
+      "tokens": {
+        "input_total": 288664,
+        "output_total": 2877,
+        "total": 291541
+      },
+      "latency_ms": {
+        "total": 314094,
+        "mean": 20939.6
+      },
+      "error_type_counts": {
+        "concept_group_missing": 6,
+        "explanation_not_manually_reviewed": 5,
+        "high_confidence_automatic_failure": 4,
+        "numeric_parse_unsupported": 2,
+        "structure_or_answer_missing": 1,
+        "symbolic_unsafe": 1
+      }
+    },
+    "retrieval_v2": {
+      "planned": 15,
+      "call_success": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "short_answer_pass": {
+        "numerator": 5,
+        "denominator": 8,
+        "rate": 0.625
+      },
+      "citation_present": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "citation_known": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "citation_retrieved": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 15,
+        "denominator": 15,
+        "rate": 1.0
+      },
+      "tool_execution_pass": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "high_confidence_failure_count": 3,
+      "needs_review_count": 7,
+      "tokens": {
+        "input_total": 318824,
+        "output_total": 2957,
+        "total": 321781
+      },
+      "latency_ms": {
+        "total": 345753,
+        "mean": 23050.2
+      },
+      "error_type_counts": {
+        "concept_group_missing": 6,
+        "explanation_not_manually_reviewed": 5,
+        "high_confidence_automatic_failure": 3,
+        "numeric_parse_unsupported": 1,
+        "symbolic_unsafe": 1
+      }
+    },
+    "retrieval_tool_v2": {
+      "planned": 5,
+      "call_success": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "short_answer_pass": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      },
+      "citation_present": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "citation_known": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "citation_retrieved": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "tool_execution_pass": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "tool_answer_consistent": {
+        "numerator": 1,
+        "denominator": 5,
+        "rate": 0.2
+      },
+      "high_confidence_failure_count": 0,
+      "needs_review_count": 4,
+      "tokens": {
+        "input_total": 107334,
+        "output_total": 768,
+        "total": 108102
+      },
+      "latency_ms": {
+        "total": 95664,
+        "mean": 19132.8
+      },
+      "error_type_counts": {
+        "numeric_parse_unsupported": 3,
+        "symbolic_unsupported": 1,
+        "tool_answer_mismatch": 4
+      }
+    }
+  },
+  "paired_tasks": [
+    {
+      "task_id": "s3-algebra-10",
+      "topic": "algebra",
+      "task_type": "deterministic",
+      "baseline_v2": {
+        "call_status": "api_error",
+        "structure_passed": false,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": null,
+        "needs_review": true,
+        "error_types": [
+          "structure_or_answer_missing"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      },
+      "retrieval_tool_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": true,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      }
+    },
+    {
+      "task_id": "s3-algebra-11",
+      "topic": "algebra",
+      "task_type": "concept",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      }
+    },
+    {
+      "task_id": "s3-algebra-12",
+      "topic": "algebra",
+      "task_type": "explanation",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "concept_group_missing",
+          "explanation_not_manually_reviewed"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "topic": "calculus",
+      "task_type": "deterministic",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "symbolic_unsafe"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "symbolic_unsafe"
+        ]
+      },
+      "retrieval_tool_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": false,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "symbolic_unsupported",
+          "tool_answer_mismatch"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-calculus-11",
+      "topic": "calculus",
+      "task_type": "concept",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-calculus-12",
+      "topic": "calculus",
+      "task_type": "explanation",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "concept_group_missing",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "concept_group_missing",
+          "explanation_not_manually_reviewed"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "topic": "linear_algebra",
+      "task_type": "deterministic",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      },
+      "retrieval_tool_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": false,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported",
+          "tool_answer_mismatch"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-linear-algebra-11",
+      "topic": "linear_algebra",
+      "task_type": "concept",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      }
+    },
+    {
+      "task_id": "s3-linear-algebra-12",
+      "topic": "linear_algebra",
+      "task_type": "explanation",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "concept_group_missing",
+          "explanation_not_manually_reviewed"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-probability-10",
+      "topic": "probability",
+      "task_type": "deterministic",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": true,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": []
+      },
+      "retrieval_tool_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": false,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported",
+          "tool_answer_mismatch"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-probability-11",
+      "topic": "probability",
+      "task_type": "concept",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-probability-12",
+      "topic": "probability",
+      "task_type": "explanation",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "topic": "statistics",
+      "task_type": "deterministic",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported"
+        ]
+      },
+      "retrieval_tool_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": false,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "numeric_parse_unsupported",
+          "tool_answer_mismatch"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-statistics-11",
+      "topic": "statistics",
+      "task_type": "concept",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": false,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": false,
+        "error_types": [
+          "concept_group_missing",
+          "high_confidence_automatic_failure"
+        ]
+      }
+    },
+    {
+      "task_id": "s3-statistics-12",
+      "topic": "statistics",
+      "task_type": "explanation",
+      "baseline_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": null,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "concept_group_missing",
+          "explanation_not_manually_reviewed"
+        ]
+      },
+      "retrieval_v2": {
+        "call_status": "success",
+        "structure_passed": true,
+        "short_answer_passed": null,
+        "citation_expected_relevant": true,
+        "tool_answer_consistent": null,
+        "confidence": "high",
+        "needs_review": true,
+        "error_types": [
+          "explanation_not_manually_reviewed"
+        ]
+      }
+    }
+  ],
+  "fixed_evaluation_positioning": "这 15 条任务在阶段四设计期间已经可见，因此称为固定评测集，不作为严格盲测泛化证据。",
+  "limitations": [
+    "15 条自编固定评测任务仍是小样本，不能外推为通用数学能力。",
+    "这些任务在阶段四设计期间已经可见，因此不属于严格盲测集。",
+    "explanation 未经人工数学复核；关键词覆盖不代表解释完整或证明严谨。",
+    "引用 ID 合法、来自 Top-3 或属于预登记来源，都不等于引用内容必然支持结论。",
+    "五个白名单工具只覆盖预先编码的确定性问题，不代表通用工具调用能力。",
+    "Codex CLI 带有自身系统上下文，结果不能等同于直接 API 请求。",
+    "没有选择性重跑结构或答案错误，也没有设置必须达到的准确率。"
+  ],
+  "public_sanitization": {
+    "raw_response_included": false,
+    "request_id_included": false,
+    "local_diagnostic_paths_included": false,
+    "note": "公开失败项只保留错误类型和统一概括；详细诊断仅存在于 Git 忽略日志。"
+  }
+}

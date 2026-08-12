@@ -1,0 +1,200 @@
+{
+  "title": "阶段四确定性短答案的结果后格式诊断",
+  "created_after_result_inspection": true,
+  "replaces_frozen_primary_metrics": false,
+  "scope": "只处理 15 个确定性实验项的有限数值、平方根和简单分式格式。",
+  "variants": {
+    "baseline_v2": {
+      "planned_deterministic_count": 5,
+      "call_or_structure_failure_count": 1,
+      "posthoc_equivalent": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "tool_posthoc_consistent": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "status_counts": {
+        "call_or_structure_failure": 1,
+        "frozen_passed": 1,
+        "posthoc_equivalent_after_format_extraction": 3
+      }
+    },
+    "retrieval_v2": {
+      "planned_deterministic_count": 5,
+      "call_or_structure_failure_count": 0,
+      "posthoc_equivalent": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "tool_posthoc_consistent": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "status_counts": {
+        "frozen_passed": 3,
+        "posthoc_equivalent_after_format_extraction": 2
+      }
+    },
+    "retrieval_tool_v2": {
+      "planned_deterministic_count": 5,
+      "call_or_structure_failure_count": 0,
+      "posthoc_equivalent": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "tool_posthoc_consistent": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "status_counts": {
+        "frozen_passed": 1,
+        "posthoc_equivalent_after_format_extraction": 4
+      }
+    }
+  },
+  "details": [
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "baseline_v2",
+      "status": "call_or_structure_failure",
+      "original_short_answer": null,
+      "extracted_candidate": null,
+      "posthoc_equivalent": null,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_v2",
+      "status": "frozen_passed",
+      "original_short_answer": "x=2。",
+      "extracted_candidate": "x=2。",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "status": "frozen_passed",
+      "original_short_answer": "x=2。",
+      "extracted_candidate": "x=2。",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": true
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "baseline_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "当 x>0 时，f'(x)=\\frac{1}{2\\sqrt{x}}。",
+      "extracted_candidate": "当 x>0 时,f'(x)=(1)/(2sqrt(x))。",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "当 x>0 时，f'(x)=1/(2\\sqrt{x})。",
+      "extracted_candidate": "当 x>0 时,f'(x)=1/(2sqrt(x))。",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_tool_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "当 x>0 时，f'(x)=1/(2√x)。",
+      "extracted_candidate": "当 x>0 时,f'(x)=1/(2sqrt(x))。",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": true
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "baseline_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "内积为 1。",
+      "extracted_candidate": "1",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_v2",
+      "status": "frozen_passed",
+      "original_short_answer": "(1,2)·(3,-1)=1。",
+      "extracted_candidate": "1",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "内积为 1。",
+      "extracted_candidate": "1",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": true
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "baseline_v2",
+      "status": "frozen_passed",
+      "original_short_answer": "概率为 1/3。",
+      "extracted_candidate": "1/3",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_v2",
+      "status": "frozen_passed",
+      "original_short_answer": "概率为 1/3。",
+      "extracted_candidate": "1/3",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_tool_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "点数大于 4 的概率是 1/3。",
+      "extracted_candidate": "1/3",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": true
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "baseline_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "加权平均数是 3.5。",
+      "extracted_candidate": "3.5",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "加权平均数是 7/2，即 3.5。",
+      "extracted_candidate": "3.5",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": null
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_tool_v2",
+      "status": "posthoc_equivalent_after_format_extraction",
+      "original_short_answer": "加权平均数为 7/2，即 3.5。",
+      "extracted_candidate": "3.5",
+      "posthoc_equivalent": true,
+      "tool_posthoc_consistent": true
+    }
+  ],
+  "limitations": [
+    "规则是在查看真实回答后增加，不能作为预注册或冻结主评测。",
+    "只检查结果等价，不审查 explanation 的数学严谨性。",
+    "没有将概念题同义表达扩展纳入诊断，避免结果后扩大关键词 rubric。",
+    "这一诊断不改变原始日志、冻结评测值或高置信度失败计数。"
+  ]
+}
