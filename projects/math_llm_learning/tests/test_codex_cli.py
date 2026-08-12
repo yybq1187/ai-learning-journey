@@ -128,6 +128,25 @@ class CodexCliTests(unittest.TestCase):
         self.assertNotIn("secret-value", result.sanitized_error or "")
         self.assertNotIn("private.example", result.sanitized_error or "")
 
+    def test_cli_error_keeps_tail_after_nonfatal_startup_warnings(self) -> None:
+        def failed_runner(command, **kwargs):
+            warnings = "WARN remote plugin catalog authentication required\n" * 80
+            return SimpleNamespace(
+                returncode=1,
+                stdout="",
+                stderr=warnings + "ERROR output schema contains unsupported keyword uniqueItems",
+            )
+
+        result = call_codex_cli(
+            self.settings,
+            request(),
+            SCHEMA,
+            executable="codex-test",
+            runner=failed_runner,
+        )
+        self.assertEqual(result.status, "api_error")
+        self.assertIn("unsupported keyword", result.sanitized_error or "")
+
 
 if __name__ == "__main__":
     unittest.main()

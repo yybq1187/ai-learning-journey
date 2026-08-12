@@ -1,0 +1,13 @@
+请回答下面的数学任务。输入对象只包含允许进入提示词的公开题面字段：
+
+{{TASK_INPUT}}
+
+下面是本地 BM25 返回的固定教材片段。只能引用这里实际出现的 source_id：
+
+{{RETRIEVAL_CONTEXT}}
+
+下面是程序按冻结工具契约生成的一条确定性证据。只能使用这里实际出现的 evidence_id：
+
+{{TOOL_EVIDENCE}}
+
+请根据题目、资料和工具证据作答。把直接结论放入 short_answer，在 citations 中至少引用一个资料来源，并在 tool_evidence_ids 中记录给定证据。

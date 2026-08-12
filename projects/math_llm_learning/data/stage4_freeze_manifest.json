@@ -1,0 +1,522 @@
+{
+  "title": "阶段四固定评测实验冻结清单",
+  "experiment_id": "stage4-codex-terra-fixed-v1",
+  "implementation_commit": "cdeec3823d222800d194c4175cd5a1b39f83bf09",
+  "model": "gpt-5.6-terra",
+  "execution_backend": "codex_cli",
+  "reasoning_effort": "low",
+  "task_count": 15,
+  "planned_call_count": 35,
+  "variant_counts": {
+    "baseline_v2": 15,
+    "retrieval_tool_v2": 5,
+    "retrieval_v2": 15
+  },
+  "tool_applicable_count": 5,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "file_sha256": {
+    "data/corpus/openstax_chunks.jsonl": "7ef4bf40df92b3687ddc410a607ee279be292960bccf68fe08991e41467ac365",
+    "data/corpus/hefferon_chunks.jsonl": "2dfa9d414e4ae8bd11ffec5f939d7d7c33085a95e2a2ebc1721c2d6e48dd87a1",
+    "data/stage4_retrieval_expectations.json": "56ae0dca6cd1b9d863f0a3f23a60416e895ba9c67c9793344263669b40c806e4",
+    "data/stage4_tool_contracts.json": "5e119cb944411dd653c410c4d282b767f5ab9ba82166400c266f88da2f361f2c",
+    "data/splits/math_tasks_v2_holdout.jsonl": "86bf50b02f772ecc5090d2d0bc72a3065a8ecc5f2d5c7319a55c93fb3f63f030",
+    "schemas/math_answer_v2.schema.json": "c1d94cfde0e75695cd8606b92033d0228680d28ebb475c4c6ace1e3541f62cfe",
+    "src/stage4_evaluation.py": "09f8ca078a3cc0fc386847903c29ba65efd4714a17be23a9d029598ce2372ded",
+    "src/stage4_experiment.py": "90d79cf4112f2720e9a8fd0b6fc64276c2706ea5dbd63ca231a63da7f39c3087",
+    "src/stage4_prompting.py": "36c0306674e40a8518c0f46d8af819ccd5d76147d51d8a6caf2d96ab0a98ecb5",
+    "src/controlled_math_tools.py": "65151798305d01172f28cd6f78f0706b0ca43bc4f345b08b5a633293587417a8",
+    "src/codex_cli.py": "fd10042e7a930eda262d3dab18a45b7b156a877f85a1ec15318e87be1fe75fc8"
+  },
+  "items": [
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "a774e3bac8a2492c",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-equivalent-operations"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "3e2a4858714b6bc3",
+      "retrieved_source_ids": [
+        "openstax-algebra-nonzero-division",
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-equivalent-operations"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "prompt_version": "math_answer_tool_v2",
+      "prompt_fingerprint": "c17e142bafade983",
+      "retrieved_source_ids": [
+        "openstax-algebra-nonzero-division",
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-equivalent-operations"
+      ],
+      "tool_evidence_ids": [
+        "tool-s3-algebra-10-f343c23e709e"
+      ]
+    },
+    {
+      "task_id": "s3-algebra-11",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "07ae7893121c7916",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-zero-product"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-algebra-11",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "35db5cd1a466b57b",
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-equivalent-operations",
+        "openstax-algebra-zero-product"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-zero-product"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-algebra-12",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "e4b92ea8e8ae99cc",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-nonzero-division"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-algebra-12",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "9bacfea1a06e9069",
+      "retrieved_source_ids": [
+        "openstax-algebra-nonzero-division",
+        "openstax-algebra-equivalent-operations",
+        "openstax-algebra-zero-coefficient"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-nonzero-division"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "d01fb45d7e6fd6c8",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-power-rule"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "7b9eaa7542ec71ff",
+      "retrieved_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-derivative-definition",
+        "openstax-calculus-power-rule"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-power-rule"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-10",
+      "variant": "retrieval_tool_v2",
+      "prompt_version": "math_answer_tool_v2",
+      "prompt_fingerprint": "488d89e395b25095",
+      "retrieved_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-derivative-definition",
+        "openstax-calculus-power-rule"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-power-rule"
+      ],
+      "tool_evidence_ids": [
+        "tool-s3-calculus-10-cfee2f810b55"
+      ]
+    },
+    {
+      "task_id": "s3-calculus-11",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "7b555b16c258a0b8",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-critical-points"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-11",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "ba1a551296c19ce8",
+      "retrieved_source_ids": [
+        "openstax-calculus-critical-points",
+        "openstax-calculus-differentiable-continuous",
+        "openstax-calculus-rolle-theorem"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-critical-points"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-12",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "b9535f923f5d0971",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-rolle-theorem",
+        "openstax-calculus-mvt-conditions"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-calculus-12",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "b76c3bcbc0129e85",
+      "retrieved_source_ids": [
+        "openstax-calculus-rolle-theorem",
+        "openstax-calculus-mvt-conditions",
+        "openstax-calculus-critical-points"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-rolle-theorem",
+        "openstax-calculus-mvt-conditions"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "5243f9a30146338d",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "d4de233d97d8058e",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-weighted-mean",
+        "hefferon-linear-algebra-trace"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-10",
+      "variant": "retrieval_tool_v2",
+      "prompt_version": "math_answer_tool_v2",
+      "prompt_fingerprint": "70b6286c5cd2636b",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-weighted-mean",
+        "hefferon-linear-algebra-trace"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "tool_evidence_ids": [
+        "tool-s3-linear-algebra-10-de90239087c7"
+      ]
+    },
+    {
+      "task_id": "s3-linear-algebra-11",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "454de40e7f3c4e6a",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-rank-nullity"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-11",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "d16a14be6ee7b6dd",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-rank-nullity",
+        "hefferon-linear-algebra-determinant-two-by-two",
+        "hefferon-linear-algebra-zero-dependent"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-rank-nullity"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-12",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "0d9735b373bc8ba9",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-linear-algebra-12",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "b2062d2952644123",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-invertible-columns",
+        "hefferon-linear-algebra-basis",
+        "hefferon-linear-algebra-determinant-two-by-two"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "7a750f2515f14625",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "01365d43de7c2665",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-binomial-coin",
+        "openstax-probability-continuous-point"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-10",
+      "variant": "retrieval_tool_v2",
+      "prompt_version": "math_answer_tool_v2",
+      "prompt_fingerprint": "af02e3073a7cdc6d",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-binomial-coin",
+        "openstax-probability-continuous-point"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "tool_evidence_ids": [
+        "tool-s3-probability-10-1fb19ad1755a"
+      ]
+    },
+    {
+      "task_id": "s3-probability-11",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "8fea5cc06c078917",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-total-probability"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-11",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "14c24bdef30ec2d2",
+      "retrieved_source_ids": [
+        "openstax-probability-total-probability",
+        "openstax-probability-independent-product",
+        "openstax-probability-mutually-exclusive-independent"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-total-probability"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-12",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "8409463f36f5d41a",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-continuous-point"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-probability-12",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "ce0abf5c0e699af3",
+      "retrieved_source_ids": [
+        "openstax-probability-continuous-point",
+        "openstax-probability-sample-space",
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-continuous-point"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "5709c3a29e01025f",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "e14970a8f169898c",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "openstax-statistics-median"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-10",
+      "variant": "retrieval_tool_v2",
+      "prompt_version": "math_answer_tool_v2",
+      "prompt_fingerprint": "eafe5fb1c2695ff9",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "openstax-statistics-median"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "tool_evidence_ids": [
+        "tool-s3-statistics-10-ad985275c333"
+      ]
+    },
+    {
+      "task_id": "s3-statistics-11",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "fb3589bcf79b2b15",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-confidence-coverage"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-11",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "1e3000552fcd4cb3",
+      "retrieved_source_ids": [
+        "openstax-statistics-confidence-coverage",
+        "openstax-statistics-type-one-error",
+        "openstax-probability-binomial-coin"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-confidence-coverage"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-12",
+      "variant": "baseline_v2",
+      "prompt_version": "math_answer_v2",
+      "prompt_fingerprint": "76a93a1d34dc2cf5",
+      "retrieved_source_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-correlation-causation"
+      ],
+      "tool_evidence_ids": []
+    },
+    {
+      "task_id": "s3-statistics-12",
+      "variant": "retrieval_v2",
+      "prompt_version": "math_answer_rag_v2",
+      "prompt_fingerprint": "f4c5b96ed8aaa6c3",
+      "retrieved_source_ids": [
+        "openstax-statistics-correlation-causation",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "hefferon-linear-algebra-zero-dependent"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-correlation-causation"
+      ],
+      "tool_evidence_ids": []
+    }
+  ],
+  "evaluation_positioning": "这 15 条任务在阶段四设计期间已经可见，因此称为固定评测集，不作为严格盲测泛化证据。",
+  "retry_policy": "每个计划键只允许一个初始调用；任何已记录状态在 resume 时都跳过。",
+  "manifest_fingerprint": "7e9830c6bc78537507e049b491df7a08e4e1d3c4acb1f2ff64c222b83fbbe8db"
+}

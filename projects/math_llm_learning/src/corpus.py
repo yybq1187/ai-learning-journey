@@ -1,4 +1,4 @@
-"""读取并校验阶段二固定双语教材片段。
+"""读取并校验阶段四扩展后的固定双语教材片段。
 
 OpenStax 与 Hefferon 内容分文件保存，避免不同许可证在数据层混淆。运行时只读本地
 固定语料，不抓取网页；来源网址和许可只作为可追溯元数据保留。
@@ -20,6 +20,8 @@ DEFAULT_CORPUS_PATHS = (
     CORPUS_DIR / "hefferon_chunks.jsonl",
 )
 ALLOWED_TOPICS = {"algebra", "calculus", "linear_algebra", "probability", "statistics"}
+EXPECTED_TOPIC_COUNTS = {topic: 8 for topic in ALLOWED_TOPICS}
+EXPECTED_FILE_COUNTS = {"openstax_chunks.jsonl": 32, "hefferon_chunks.jsonl": 8}
 EXPECTED_LICENSE_BY_FILE = {
     "openstax_chunks.jsonl": "CC BY-NC-SA 4.0",
     "hefferon_chunks.jsonl": "CC BY-SA 3.0",
@@ -101,4 +103,15 @@ def load_and_validate_corpus(paths: Iterable[Path] = DEFAULT_CORPUS_PATHS) -> Co
                 continue
             seen_ids.add(record["source_id"])
             records.append(record)
+    path_names = {path.name for path in paths}
+    if path_names == set(EXPECTED_FILE_COUNTS) and not errors:
+        topic_counts = {topic: sum(record["topic"] == topic for record in records) for topic in ALLOWED_TOPICS}
+        file_counts = {
+            "openstax_chunks.jsonl": sum(record["license"] == "CC BY-NC-SA 4.0" for record in records),
+            "hefferon_chunks.jsonl": sum(record["license"] == "CC BY-SA 3.0" for record in records),
+        }
+        if topic_counts != EXPECTED_TOPIC_COUNTS:
+            errors.append(f"固定语料必须在五个主题上各有 8 条，实际为 {dict(sorted(topic_counts.items()))}。")
+        if file_counts != EXPECTED_FILE_COUNTS:
+            errors.append(f"两个许可文件的记录数必须为 32/8，实际为 {file_counts}。")
     return CorpusValidation(records, errors)

@@ -217,6 +217,9 @@ def call_codex_cli(
 
             if completed.returncode != 0:
                 diagnostic = completed.stderr or completed.stdout or "Codex CLI 执行失败。"
+                # CLI 启动时可能先输出大量非致命插件警告。优先保留末尾诊断，避免
+                # 1000 字符脱敏上限只留下警告而丢失真正导致非零退出的错误。
+                diagnostic = diagnostic[-1000:]
                 return CallResult(
                     "api_error", None, None, None, None, latency_ms, thread_id,
                     "CodexCliError", sanitize_error(diagnostic, sensitive_values),

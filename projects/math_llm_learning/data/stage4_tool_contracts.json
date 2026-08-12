@@ -1,0 +1,122 @@
+[
+  {
+    "task_id": "s3-algebra-10",
+    "tool_applicable": true,
+    "tool_name": "solve_linear_equation",
+    "tool_args": {"coefficient": 5, "constant": -10, "variable": "x"},
+    "expected_evidence_kind": "symbolic_exact",
+    "design_note": "我用受限的一元一次方程工具为该确定性题生成可复查证据。"
+  },
+  {
+    "task_id": "s3-algebra-11",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "该题考察零乘积性质，不把概念判断伪装成确定性工具计算。"
+  },
+  {
+    "task_id": "s3-algebra-12",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "该题要求解释除以变量的条件，白名单工具不审查解释严谨性。"
+  },
+  {
+    "task_id": "s3-calculus-10",
+    "tool_applicable": true,
+    "tool_name": "differentiate_expression",
+    "tool_args": {"expression": "sqrt(x)", "variable": "x", "assumptions": ["x>0"]},
+    "expected_evidence_kind": "symbolic_exact",
+    "design_note": "我用受限符号求导工具核验基本导数，并显式记录题目给出的定义域条件。"
+  },
+  {
+    "task_id": "s3-calculus-11",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "导数为零是否充分属于概念判断，不交给符号求导工具代替。"
+  },
+  {
+    "task_id": "s3-calculus-12",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "罗尔定理条件的说明需要数学解释，当前工具层不评价论证完整性。"
+  },
+  {
+    "task_id": "s3-linear-algebra-10",
+    "tool_applicable": true,
+    "tool_name": "dot_product",
+    "tool_args": {"left": [1, 2], "right": [3, -1]},
+    "expected_evidence_kind": "numeric_exact",
+    "design_note": "我用精确向量内积工具生成可复查的数值证据。"
+  },
+  {
+    "task_id": "s3-linear-algebra-11",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "秩与零化度的维数关系属于概念表述，不加入通用线性代数求解器。"
+  },
+  {
+    "task_id": "s3-linear-algebra-12",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "可逆性与线性无关的论证不由当前确定性工具自动审阅。"
+  },
+  {
+    "task_id": "s3-probability-10",
+    "tool_applicable": true,
+    "tool_name": "finite_uniform_probability",
+    "tool_args": {"favorable_count": 2, "total_count": 6},
+    "expected_evidence_kind": "numeric_exact",
+    "design_note": "我用有限等可能样本空间工具计算并约分概率。"
+  },
+  {
+    "task_id": "s3-probability-11",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "全概率公式中划分的作用属于概念解释，不由计数工具替代。"
+  },
+  {
+    "task_id": "s3-probability-12",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "连续分布的单点概率解释超出有限等可能工具的边界。"
+  },
+  {
+    "task_id": "s3-statistics-10",
+    "tool_applicable": true,
+    "tool_name": "weighted_mean",
+    "tool_args": {"values": [2, 4], "weights": [1, 3]},
+    "expected_evidence_kind": "numeric_exact",
+    "design_note": "我用精确分数计算加权平均数，避免浮点近似掩盖结果。"
+  },
+  {
+    "task_id": "s3-statistics-11",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "置信水平的重复抽样含义属于概念题，不交给数值统计工具判断。"
+  },
+  {
+    "task_id": "s3-statistics-12",
+    "tool_applicable": false,
+    "tool_name": null,
+    "tool_args": {},
+    "expected_evidence_kind": "not_applicable",
+    "design_note": "相关与因果的区别需要解释和额外证据，当前工具层不自动判定因果。"
+  }
+]

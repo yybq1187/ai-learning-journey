@@ -18,7 +18,10 @@ from settings import LLMSettings, require_execution_settings
 
 
 CallStatus = Literal["success", "api_error", "empty_response"]
-Variant = Literal["baseline", "retrieval"]
+Variant = Literal[
+    "baseline", "retrieval",
+    "baseline_v2", "retrieval_v2", "retrieval_tool_v2",
+]
 
 
 @dataclass(frozen=True)

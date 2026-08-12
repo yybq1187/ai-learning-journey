@@ -1,0 +1,22 @@
+{
+  "title": "阶段四固定检索语料公开摘要",
+  "record_count": 40,
+  "topic_counts": {
+    "algebra": 8,
+    "calculus": 8,
+    "linear_algebra": 8,
+    "probability": 8,
+    "statistics": 8
+  },
+  "source_title_counts": {
+    "Calculus Volume 1": 8,
+    "College Algebra 2e": 8,
+    "Introductory Statistics 2e": 16,
+    "Linear Algebra": 8
+  },
+  "license_counts": {
+    "CC BY-NC-SA 4.0": 32,
+    "CC BY-SA 3.0": 8
+  },
+  "boundary": "这里只汇总固定公开语料，不包含运行时抓取、模型回答或本地实验日志。"
+}

@@ -1,8 +1,8 @@
-# 数学大模型学习原型：阶段二与阶段三
+# 数学大模型学习原型：阶段二至阶段四
 
-这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三进一步把重点转向评测有效性、任务集质量和引用内容支持。
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三把重点转向评测有效性、任务集质量和引用内容支持；阶段四继续验证短答案契约、受控数学工具和确定性路由。
 
-我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)。
+我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)，阶段四的冻结边界与实施记录见 [`STAGE4_PLAN.md`](STAGE4_PLAN.md)。
 
 ## 当前已经完成
 
@@ -24,6 +24,10 @@
 - 20/20 离线校准、阶段二 20 条回答的分层再审计和 20 题检索诊断；
 - 使用 `gpt-5.6-terra`、Codex CLI、`low` 完成阶段三 40 项真实配对实验；
 - 核心数学结论与引用内容支持复核，以及四张图表和一个只读已执行 Notebook。
+- 独立的 `math_answer_v2` 短答案契约、五个受限数学工具和确定性状态机；
+- 40 条固定双语教材语料、15 条可见固定评测任务和 35 项冻结实验矩阵；
+- 使用 `gpt-5.6-terra`、Codex CLI、`low` 完成阶段四 35 个初始实验项，保留 1 项 Schema 失败且不重试；
+- 阶段四脱敏结果、冻结/事后格式诊断、四张图、只读已执行 Notebook 和 Streamlit 学习助手 v2。
 
 ## 当前目录
 
@@ -34,7 +38,7 @@
 | `data/tasks/math_llm_tasks.jsonl` | 10 条固定的自编数学学习任务。|
 | `data/fixtures/structured_output_cases.jsonl` | 人工编写的结构成功/失败回归样例，不是真实模型输出。|
 | `data/fixtures/evaluation_cases.jsonl` | 人工编写的答案、置信度和引用错误回归样例。|
-| `data/corpus/` | 按许可证分开的 10 条固定双语教材片段。|
+| `data/corpus/` | 按许可证分开的 40 条固定双语教材片段，五主题各 8 条。|
 | `data/retrieval_expectations.json` | 逐题预期相关来源，只用于检索后的 Recall 计算。|
 | `prompts/` | 版本化系统提示词和用户模板。|
 | `schemas/` | 数学回答的 JSON Schema。|
@@ -69,6 +73,17 @@
 | `src/stage3_experiment.py` | 阶段三 dry-run、真实调用、恢复与脱敏报告。|
 | `data/audits/stage3_experiment_audit.jsonl` | 40 条核心结论和引用支持的逐条复核。|
 | `reports/STAGE3_SUMMARY.md` | 阶段三数据、评测、真实实验与限制总结。|
+| `STAGE4_PLAN.md` | 阶段四短答案、受控工具、冻结实验与验收边界。|
+| `data/stage4_tool_contracts.json` | 15 条固定任务的工具适用性和五个确定性工具参数。|
+| `data/stage4_freeze_manifest.json` | 语料、契约、提示词、矩阵、模型与代码的冻结指纹。|
+| `schemas/math_answer_v2.schema.json` | 阶段四短答案优先的独立回答契约。|
+| `src/controlled_math_tools.py` | 精确分数与受限 SymPy 白名单工具。|
+| `src/stage4_workflow.py` | 15 题、35 项顺序与确定性状态机。|
+| `src/stage4_experiment.py` | 阶段四冻结、dry-run、执行、恢复和报告入口。|
+| `src/stage4_evaluation.py` | 短答案、引用和工具一致性的分层自动评测。|
+| `app_stage4.py` | Streamlit 学习助手 v2：历史浏览、三变体对照和单题确认调用。|
+| `notebooks/stage4_controlled_tool_workflow.ipynb` | 只读取公开报告的阶段四已执行 Notebook。|
+| `reports/STAGE4_SUMMARY.md` | 阶段四真实结果、格式诊断和限制总结。|
 
 ## 运行当前内容
 
@@ -100,7 +115,19 @@
 .\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage3_notebook.py
 ```
 
-已经存在真实日志时，`--dry-run` 和报告脚本都不会重新调用模型。完整阶段三结果见 [`reports/STAGE3_SUMMARY.md`](reports/STAGE3_SUMMARY.md)。真实实验使用 20 条 development/calibration 任务，holdout 15 条仍未使用。
+已经存在真实日志时，`--dry-run` 和报告脚本都不会重新调用模型。完整阶段三结果见 [`reports/STAGE3_SUMMARY.md`](reports/STAGE3_SUMMARY.md)。阶段三保留的 15 条 holdout 已在阶段四规划和工具设计中被查看，所以现在称为“阶段四固定评测集”，不再作为严格盲测证据。
+
+阶段四离线复现与公开产物生成：
+
+```powershell
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage4_retrieval.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage4_experiment.py --dry-run
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\make_stage4_figures.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage4_notebook.py
+.\.venv\Scripts\python.exe -m unittest discover -s projects\math_llm_learning\tests -v
+```
+
+阶段四 dry-run 固定输出 15 条任务、35 个实验项、15/15/5 三种变体、5 条工具适用题、`gpt-5.6-terra` 和 `low`，但不会初始化真实调用。35 个初始项已经执行并写入报告，因此普通复现不运行 `--execute`；任何补充调用都需要重新确认。完整结果见 [`reports/STAGE4_SUMMARY.md`](reports/STAGE4_SUMMARY.md)。
 
 `--dry-run` 会校验任务、渲染提示词并显示脱敏配置摘要，但不会初始化 API 客户端。真实执行必须改用 `--execute`，并先在 `projects/math_llm_learning/.env` 中填写接口信息。调用层不会在 Responses 与 Chat Completions 之间自动切换，SDK 的默认网络重试也已关闭；如果服务失败，我会先保留失败记录，再明确决定是否重试。
 
@@ -179,6 +206,14 @@ $codexBin = 'C:\path\to\current\codex.exe'
 
 界面不会显示参考答案、required keywords、API key 或完整 base URL。实时模式只能选择现有 10 条任务，每次最多调用一条，必须先勾选费用确认，并显式选择 Codex CLI 或 OpenAI 兼容 SDK。
 
+阶段四学习助手 v2 同样支持无凭据离线浏览，并新增短答案/解释分离、三变体对照、BM25 Top-3、引用检查和工具证据：
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app_stage4.py
+```
+
+实时模式只允许阶段四已有任务和有效变体，每次最多发起一次 Codex CLI 调用；按钮必须先勾选确认。调用前不会显示参考答案、概念 rubric 或工具结果，完整实时日志仍只保存在 Git 忽略目录。
+
 ## 数据与公开边界
 
-任务来自我在阶段一编写的学习样例，不代表真实题库或通用数学基准。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料、脱敏结果、图表、notebook 和学习记录。
+任务来自我编写的学习样例，不代表真实题库或通用数学基准。阶段四固定集在设计时已经可见，不能声称是严格盲测。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志、浏览器验收截图和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料、脱敏结果、图表、notebook 和学习记录。
