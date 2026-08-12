@@ -1,6 +1,6 @@
 # 第三方教材片段说明
 
-我在阶段二只保存 10 条经过人工检查的短篇双语片段。程序运行时读取这些固定文件，不再访问教材网页。下面的许可只覆盖对应第三方内容，不改变我编写的应用代码和任务数据的权利边界。
+我在阶段四把语料扩展为 40 条经过检查的短篇双语片段，每个主题 8 条。程序运行时读取这些固定文件，不再访问教材网页。下面的许可只覆盖对应第三方内容，不改变我编写的应用代码和任务数据的权利边界。
 
 ## 权利边界
 
@@ -13,8 +13,8 @@
 ## OpenStax College Algebra 2e
 
 - 作者：Jay Abramson（Lead Author）及 OpenStax contributors
-- 片段：一元一次方程；实数平方的非负性
-- 章节：[2.2 Linear Equations in One Variable](https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable)、[1.1 Real Numbers: Algebra Essentials](https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials)
+- 片段：一元一次方程、平方非负、零乘积、除法的非零限制、判别式、恒等/矛盾方程、等价运算、根式与有理指数，共 8 条。
+- 章节：[1.1 Real Numbers](https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials)、[1.3 Radicals and Rational Exponents](https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents)、[1.5 Factoring Polynomials](https://openstax.org/books/college-algebra-2e/pages/1-5-factoring-polynomials)、[1.6 Rational Expressions](https://openstax.org/books/college-algebra-2e/pages/1-6-rational-expressions)、[2.2 Linear Equations](https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable)、[2.5 Quadratic Equations](https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations)
 - 许可：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - 许可出处：[College Algebra 2e Preface](https://openstax.org/books/college-algebra-2e/pages/preface)
 - 改动：短篇英文转写或摘录、中文翻译、压缩，并在中文片段中加入与学习任务同概念的最小示例。
@@ -22,8 +22,8 @@
 ## OpenStax Calculus Volume 1
 
 - 作者：Gilbert Strang、Edwin “Jed” Herman 及 OpenStax contributors
-- 片段：幂函数求导；拉格朗日中值定理条件
-- 章节：[3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules)、[4.4 The Mean Value Theorem](https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem)
+- 片段：导数定义、幂法则、绝对值尖点、可导与连续、临界点、罗尔定理、中值定理、有理幂求导，共 8 条。
+- 章节：[3.1 Defining the Derivative](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative)、[3.2 The Derivative as a Function](https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function)、[3.3 Differentiation Rules](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules)、[4.3 Maxima and Minima](https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima)、[4.4 The Mean Value Theorem](https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem)
 - 许可：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - 许可出处：[Calculus Volume 1 Preface](https://openstax.org/books/calculus-volume-1/pages/preface)
 - 改动：定理或规则的短篇英文摘录、中文翻译、压缩，并加入一个直接应用。
@@ -31,8 +31,9 @@
 ## OpenStax Introductory Statistics 2e
 
 - 作者：Barbara Illowsky、Susan Dean 及 OpenStax contributors
-- 片段：公平硬币与二项试验；独立事件乘法公式；算术平均数；显著性水平与第一类错误
-- 章节：[4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)、[3.2 Independent and Mutually Exclusive Events](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)、[2.5 Measures of the Center of the Data](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data)、[9.2 Outcomes and the Type I and Type II Errors](https://openstax.org/books/introductory-statistics-2e/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors)
+- 概率片段：有限样本空间、必然事件、条件概率、独立事件、互斥与独立、全概率、二项试验、连续分布单点概率，共 8 条。
+- 统计片段：算术平均数、中位数、加权平均数、p 值、第一类错误、第二类错误、置信区间覆盖、相关与因果，共 8 条。
+- 章节：[2.5 Measures of the Center](https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data)、[3.1 Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology)、[3.2 Independent and Mutually Exclusive Events](https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events)、[3.3 Two Basic Rules](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability)、[3.5 Tree and Venn Diagrams](https://openstax.org/books/introductory-statistics-2e/pages/3-5-tree-and-venn-diagrams)、[4.3 Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution)、[5.1 Continuous Probability Functions](https://openstax.org/books/introductory-statistics-2e/pages/5-1-continuous-probability-functions)、[8.1 Confidence Intervals](https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution)、[9.2 Type I and Type II Errors](https://openstax.org/books/introductory-statistics-2e/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors)、[9.4 Rare Events and Decisions](https://openstax.org/books/introductory-statistics-2e/pages/9-4-rare-events-the-sample-decision-and-conclusion)、[12.2 Scatter Plots](https://openstax.org/books/introductory-statistics-2e/pages/12-2-scatter-plots)
 - 许可：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - 许可出处：[Introductory Statistics 2e Preface](https://openstax.org/books/introductory-statistics-2e/pages/preface)
 - 改动：短篇英文摘录或忠实压缩、中文翻译，并加入与当前任务直接相关的最小公式或示例。
@@ -40,8 +41,8 @@
 ## Jim Hefferon, Linear Algebra
 
 - 作者：Jim Hefferon
-- 片段：矩阵的迹；含零向量的向量组线性相关
-- 源码位置：[trace definition](https://gitlab.com/jim.hefferon/linear-algebra/-/blob/master/src/map/magicsqs.tex)、[set containing zero vector](https://gitlab.com/jim.hefferon/linear-algebra/-/blob/master/src/vs/vs2.tex)
+- 片段：矩阵的迹、含零向量的线性相关、二阶行列式、基、标量倍数、标准内积、秩-零化度、可逆矩阵列向量，共 8 条。
+- 教材与源码入口：[Linear Algebra](https://hefferon.net/linearalgebra/)、[trace definition](https://gitlab.com/jim.hefferon/linear-algebra/-/blob/master/src/map/magicsqs.tex)、[set containing zero vector](https://gitlab.com/jim.hefferon/linear-algebra/-/blob/master/src/vs/vs2.tex)
 - 选择的许可：[CC BY-SA 3.0 United States](https://creativecommons.org/licenses/by-sa/3.0/us/)
 - 许可出处：[Free Math Texts: license and source](https://hefferon.net/source.html)
 - 改动：英文短摘、中文翻译、压缩，并加入与当前任务直接相关的最小示例或理由。

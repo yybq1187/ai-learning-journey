@@ -19,13 +19,13 @@ class CorpusTests(unittest.TestCase):
     def test_fixed_corpus_is_valid_balanced_and_license_separated(self) -> None:
         result = load_and_validate_corpus()
         self.assertEqual(result.errors, [])
-        self.assertEqual(len(result.records), 10)
+        self.assertEqual(len(result.records), 40)
         self.assertEqual(Counter(record["topic"] for record in result.records), {
-            "algebra": 2,
-            "calculus": 2,
-            "linear_algebra": 2,
-            "probability": 2,
-            "statistics": 2,
+            "algebra": 8,
+            "calculus": 8,
+            "linear_algebra": 8,
+            "probability": 8,
+            "statistics": 8,
         })
         self.assertEqual({record["license"] for record in result.records}, {
             "CC BY-NC-SA 4.0", "CC BY-SA 3.0"

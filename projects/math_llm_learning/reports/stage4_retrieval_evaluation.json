@@ -1,0 +1,2568 @@
+{
+  "title": "阶段四 40 条固定语料 BM25 冻结评估",
+  "query_boundary": "查询只使用 question；reference_answer、concept_groups、工具结果和 expected_source_ids 都不进入检索。",
+  "corpus_count": 40,
+  "corpus_sha256": "3664049fb163a1648c899e5c69e5f69310258ce5689f5411cfd8f2fd10706dfe",
+  "expectations_sha256": "48880c70b6dbece8e6c8cc87a4d0ed83061e4a407380a35e46a6d92a76c8193e",
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "development_calibration": {
+    "task_count": 45,
+    "expected_source_count": 51,
+    "recalled_source_count": 49,
+    "task_hit_count": 44,
+    "recall_at_k": 0.9607843137254902,
+    "task_hit_rate": 0.9777777777777777,
+    "details": [
+      {
+        "task_id": "s3-algebra-01",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "解方程 2x=6。",
+        "expected_source_ids": [
+          "openstax-algebra-linear-equation"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-linear-equation"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 13.960192,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 10.021383,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 8.878492,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-02",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "求满足 4x=12 的实数 x。",
+        "expected_source_ids": [
+          "openstax-algebra-linear-equation"
+        ],
+        "recalled_source_ids": [],
+        "hit": false,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 13.776447,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-square-nonnegative",
+            "title": "平方项非负且加正数仍为正",
+            "score": 12.51714,
+            "snippet": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_zh": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_en": "Multiplying a real number by itself gives its square; a square is never negative, and adding a positive constant makes the sum positive.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-calculus-rolle-theorem",
+            "title": "罗尔定理与相等端点值",
+            "score": 9.947101,
+            "snippet": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_zh": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_en": "Rolle's theorem adds equal endpoint values to continuity and differentiability assumptions, forcing a horizontal tangent inside.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-03",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "在实数范围内，方程 0x=1 有多少个解？",
+        "expected_source_ids": [
+          "openstax-algebra-zero-coefficient"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-zero-coefficient"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-zero-product",
+            "title": "零乘积性质",
+            "score": 42.00013,
+            "snippet": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_zh": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_en": "A product equals zero only when at least one of its real factors is zero.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 18.801814,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-rational-exponents",
+            "title": "根式与有理指数",
+            "score": 16.156867,
+            "snippet": "在实数定义域内，主平方根可写成 sqrt(x)=x^(1/2)。这种有理指数表示把根式与幂的运算联系起来，但偶次根要求被开方数非负。",
+            "text_zh": "在实数定义域内，主平方根可写成 sqrt(x)=x^(1/2)。这种有理指数表示把根式与幂的运算联系起来，但偶次根要求被开方数非负。",
+            "text_en": "A principal square root can be written with exponent one-half on its real domain.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-04",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "在实数范围内，方程 0x=0 的解集是什么？",
+        "expected_source_ids": [
+          "openstax-algebra-zero-coefficient"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-zero-coefficient"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-zero-product",
+            "title": "零乘积性质",
+            "score": 37.938981,
+            "snippet": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_zh": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_en": "A product equals zero only when at least one of its real factors is zero.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 19.907321,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 16.703878,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-05",
+        "topic": "algebra",
+        "task_type": "concept",
+        "question": "方程两边同除以一个量时，为什么要先确认这个量不为零？",
+        "expected_source_ids": [
+          "openstax-algebra-nonzero-division"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-nonzero-division"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 47.330091,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 33.747484,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-nonzero-division",
+            "title": "除以代数式前的非零条件",
+            "score": 30.25753,
+            "snippet": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_zh": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_en": "A rational expression is undefined wherever its denominator is zero, so excluded values must be recorded.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-06",
+        "topic": "algebra",
+        "task_type": "explanation",
+        "question": "说明为什么对任意实数 x，都有 x^2+4>0。",
+        "expected_source_ids": [
+          "openstax-algebra-square-nonnegative"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-square-nonnegative"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-square-nonnegative",
+            "title": "平方项非负且加正数仍为正",
+            "score": 31.725213,
+            "snippet": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_zh": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_en": "Multiplying a real number by itself gives its square; a square is never negative, and adding a positive constant makes the sum positive.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-nonzero-division",
+            "title": "除以代数式前的非零条件",
+            "score": 14.991052,
+            "snippet": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_zh": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_en": "A rational expression is undefined wherever its denominator is zero, so excluded values must be recorded.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 13.219999,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-07",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "解方程 3(x-1)=6。",
+        "expected_source_ids": [
+          "openstax-algebra-equivalent-operations",
+          "openstax-algebra-linear-equation"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-linear-equation"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 14.073959,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 10.021383,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-invertible-columns",
+            "title": "可逆方阵的列向量线性无关",
+            "score": 9.511372,
+            "snippet": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_zh": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_en": "An invertible matrix has a trivial null space, so its columns admit no nontrivial zero combination.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-08",
+        "topic": "algebra",
+        "task_type": "concept",
+        "question": "一元二次方程的判别式小于零时，实数根的情况是什么？",
+        "expected_source_ids": [
+          "openstax-algebra-quadratic-discriminant"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-quadratic-discriminant"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-quadratic-discriminant",
+            "title": "判别式与实根个数",
+            "score": 57.837344,
+            "snippet": "对实系数一元二次方程 ax²+bx+c=0，判别式 Δ=b²−4ac。Δ>0 时有两个不同实根，Δ=0 时有一个重实根，Δ<0 时没有实根。",
+            "text_zh": "对实系数一元二次方程 ax²+bx+c=0，判别式 Δ=b²−4ac。Δ>0 时有两个不同实根，Δ=0 时有一个重实根，Δ<0 时没有实根。",
+            "text_en": "For a real quadratic equation, the sign of the discriminant determines the number of real solutions.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 25.545906,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 20.499503,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-09",
+        "topic": "algebra",
+        "task_type": "explanation",
+        "question": "解释为什么任意实数的平方都不会是负数。",
+        "expected_source_ids": [
+          "openstax-algebra-square-nonnegative"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-square-nonnegative"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-square-nonnegative",
+            "title": "平方项非负且加正数仍为正",
+            "score": 37.698667,
+            "snippet": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_zh": "实数的平方来自这个数与自身相乘，因此平方项不可能为负而总是非负。对任意实数 x，x²≥0，常数 4 为正，所以 x²+4≥4>0，不可能等于或小于 0。",
+            "text_en": "Multiplying a real number by itself gives its square; a square is never negative, and adding a positive constant makes the sum positive.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-rational-exponents",
+            "title": "根式与有理指数",
+            "score": 14.048118,
+            "snippet": "在实数定义域内，主平方根可写成 sqrt(x)=x^(1/2)。这种有理指数表示把根式与幂的运算联系起来，但偶次根要求被开方数非负。",
+            "text_zh": "在实数定义域内，主平方根可写成 sqrt(x)=x^(1/2)。这种有理指数表示把根式与幂的运算联系起来，但偶次根要求被开方数非负。",
+            "text_en": "A principal square root can be written with exponent one-half on its real domain.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 12.447701,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-01",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "求 f(x)=x^2 的导数。",
+        "expected_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 17.057472,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-power-rule",
+            "title": "幂函数求导法则",
+            "score": 15.739423,
+            "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 15.073558,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-02",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "计算函数 y=x^3 的导函数。",
+        "expected_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 19.068145,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 17.63167,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-power-rule",
+            "title": "幂函数求导法则",
+            "score": 16.684395,
+            "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-03",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "函数 f(x)=|x| 在 x=0 处是否可导？",
+        "expected_source_ids": [
+          "openstax-calculus-absolute-value-corner"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-absolute-value-corner"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-absolute-value-corner",
+            "title": "尖点处左右导数不一致",
+            "score": 23.147607,
+            "snippet": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_zh": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_en": "A function is not differentiable at a corner when its one-sided slopes approach different values.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-differentiable-continuous",
+            "title": "可导必连续但逆命题不成立",
+            "score": 20.725094,
+            "snippet": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_zh": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_en": "Differentiability at a point implies continuity there, while continuity alone does not guarantee differentiability.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 20.409456,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-04",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "函数 f(x)=x^(1/3) 在 x=0 处的有限导数是否存在？",
+        "expected_source_ids": [
+          "openstax-calculus-rational-power-rule",
+          "openstax-calculus-derivative-definition"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-derivative-definition",
+          "openstax-calculus-rational-power-rule"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 30.659537,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-absolute-value-corner",
+            "title": "尖点处左右导数不一致",
+            "score": 26.796973,
+            "snippet": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_zh": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_en": "A function is not differentiable at a corner when its one-sided slopes approach different values.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 25.173657,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-05",
+        "topic": "calculus",
+        "task_type": "concept",
+        "question": "导数定义中的差商极限描述了什么局部变化？",
+        "expected_source_ids": [
+          "openstax-calculus-derivative-definition"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-derivative-definition"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 51.822204,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-differentiable-continuous",
+            "title": "可导必连续但逆命题不成立",
+            "score": 21.468668,
+            "snippet": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_zh": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_en": "Differentiability at a point implies continuity there, while continuity alone does not guarantee differentiability.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-critical-points",
+            "title": "临界点只是极值候选点",
+            "score": 18.315082,
+            "snippet": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_zh": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_en": "A zero or undefined derivative identifies a critical point, but further analysis is needed to confirm an extremum.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-06",
+        "topic": "calculus",
+        "task_type": "explanation",
+        "question": "使用拉格朗日中值定理前，需要核对哪些条件？",
+        "expected_source_ids": [
+          "openstax-calculus-mvt-conditions"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-mvt-conditions"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-mvt-conditions",
+            "title": "拉格朗日中值定理的条件",
+            "score": 70.578678,
+            "snippet": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+            "text_zh": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+            "text_en": "Let f be continuous on the closed interval [a,b] and differentiable on the open interval (a,b).",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-rolle-theorem",
+            "title": "罗尔定理与相等端点值",
+            "score": 23.190803,
+            "snippet": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_zh": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_en": "Rolle's theorem adds equal endpoint values to continuity and differentiability assumptions, forcing a horizontal tangent inside.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 13.231424,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-07",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "求 f(x)=3x^4-2x 的导数。",
+        "expected_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-power-rule"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 19.461106,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-power-rule",
+            "title": "幂函数求导法则",
+            "score": 18.233587,
+            "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 16.314215,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-08",
+        "topic": "calculus",
+        "task_type": "concept",
+        "question": "可导与连续之间的正确蕴含关系是什么？",
+        "expected_source_ids": [
+          "openstax-calculus-differentiable-continuous"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-differentiable-continuous"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-differentiable-continuous",
+            "title": "可导必连续但逆命题不成立",
+            "score": 16.836039,
+            "snippet": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_zh": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_en": "Differentiability at a point implies continuity there, while continuity alone does not guarantee differentiability.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-rank-nullity",
+            "title": "秩与零化度的维数关系",
+            "score": 14.335303,
+            "snippet": "有限维线性映射 T:V→W 满足 dim(V)=rank(T)+nullity(T)，其中 nullity 是核的维数，rank 是像空间的维数。",
+            "text_zh": "有限维线性映射 T:V→W 满足 dim(V)=rank(T)+nullity(T)，其中 nullity 是核的维数，rank 是像空间的维数。",
+            "text_en": "For a linear map on a finite-dimensional domain, rank plus nullity equals the dimension of that domain.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-calculus-rolle-theorem",
+            "title": "罗尔定理与相等端点值",
+            "score": 13.007573,
+            "snippet": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_zh": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_en": "Rolle's theorem adds equal endpoint values to continuity and differentiability assumptions, forcing a horizontal tangent inside.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-09",
+        "topic": "calculus",
+        "task_type": "explanation",
+        "question": "用差商说明为什么函数在某点可导会推出它在该点连续。",
+        "expected_source_ids": [
+          "openstax-calculus-differentiable-continuous",
+          "openstax-calculus-derivative-definition"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-derivative-definition",
+          "openstax-calculus-differentiable-continuous"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-differentiable-continuous",
+            "title": "可导必连续但逆命题不成立",
+            "score": 72.17634,
+            "snippet": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_zh": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_en": "Differentiability at a point implies continuity there, while continuity alone does not guarantee differentiability.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 38.420724,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-absolute-value-corner",
+            "title": "尖点处左右导数不一致",
+            "score": 26.430919,
+            "snippet": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_zh": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_en": "A function is not differentiable at a corner when its one-sided slopes approach different values.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-01",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "对角矩阵 diag(2,3,-1) 的迹是多少？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 48.298781,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 16.139196,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-dot-product",
+            "title": "向量内积的坐标计算",
+            "score": 9.833583,
+            "snippet": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_zh": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_en": "The standard dot product multiplies corresponding coordinates and adds the resulting products.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-02",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "计算 diag(5,0,-2) 的迹。",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 17.869453,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-dot-product",
+            "title": "向量内积的坐标计算",
+            "score": 11.002242,
+            "snippet": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_zh": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_en": "The standard dot product multiplies corresponding coordinates and adds the resulting products.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 9.000182,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-03",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "矩阵 [[1,0],[0,0]] 的行列式是多少？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 44.884762,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 15.013138,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-invertible-columns",
+            "title": "可逆方阵的列向量线性无关",
+            "score": 13.381669,
+            "snippet": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_zh": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_en": "An invertible matrix has a trivial null space, so its columns admit no nontrivial zero combination.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-04",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "矩阵 [[1,2],[2,4]] 的行列式是多少？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 44.884762,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 20.815128,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 9.650542,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-05",
+        "topic": "linear_algebra",
+        "task_type": "concept",
+        "question": "方阵的迹由哪些元素相加得到？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-trace"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 32.869479,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-invertible-columns",
+            "title": "可逆方阵的列向量线性无关",
+            "score": 14.552293,
+            "snippet": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_zh": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_en": "An invertible matrix has a trivial null space, so its columns admit no nontrivial zero combination.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 12.75697,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-06",
+        "topic": "linear_algebra",
+        "task_type": "explanation",
+        "question": "为什么一个包含零向量的向量组一定线性相关？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-zero-dependent"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-zero-dependent"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-zero-dependent",
+            "title": "含零向量的向量组线性相关",
+            "score": 74.878176,
+            "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-scalar-multiple-dependent",
+            "title": "标量倍数与线性相关",
+            "score": 42.532105,
+            "snippet": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_zh": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_en": "Two nonzero vectors are dependent when one is a scalar multiple of the other.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-basis",
+            "title": "基的两个条件",
+            "score": 34.347348,
+            "snippet": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_zh": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_en": "A basis is a linearly independent set that also spans the entire vector space.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-07",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "计算矩阵 [[1,2],[3,4]] 的行列式。",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-determinant-two-by-two"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 40.096284,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 21.836444,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-dot-product",
+            "title": "向量内积的坐标计算",
+            "score": 16.597161,
+            "snippet": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_zh": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_en": "The standard dot product multiplies corresponding coordinates and adds the resulting products.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-08",
+        "topic": "linear_algebra",
+        "task_type": "concept",
+        "question": "一个向量组成为向量空间的基，需要同时满足哪两个性质？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-basis"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-basis"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-basis",
+            "title": "基的两个条件",
+            "score": 68.451288,
+            "snippet": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_zh": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_en": "A basis is a linearly independent set that also spans the entire vector space.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-zero-dependent",
+            "title": "含零向量的向量组线性相关",
+            "score": 36.61564,
+            "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-algebra-zero-product",
+            "title": "零乘积性质",
+            "score": 26.907099,
+            "snippet": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_zh": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_en": "A product equals zero only when at least one of its real factors is zero.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-09",
+        "topic": "linear_algebra",
+        "task_type": "explanation",
+        "question": "为什么两个非零向量互为标量倍数时线性相关？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-scalar-multiple-dependent"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-scalar-multiple-dependent"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-scalar-multiple-dependent",
+            "title": "标量倍数与线性相关",
+            "score": 59.209478,
+            "snippet": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_zh": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_en": "Two nonzero vectors are dependent when one is a scalar multiple of the other.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-zero-dependent",
+            "title": "含零向量的向量组线性相关",
+            "score": 47.015834,
+            "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-basis",
+            "title": "基的两个条件",
+            "score": 28.486263,
+            "snippet": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_zh": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_en": "A basis is a linearly independent set that also spans the entire vector space.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-01",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "独立抛掷两枚公平硬币，两枚都为正面的概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-binomial-coin",
+          "openstax-probability-independent-product"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-binomial-coin",
+          "openstax-probability-independent-product"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 67.0993,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-mutually-exclusive-independent",
+            "title": "互斥与独立不是同一概念",
+            "score": 23.4699,
+            "snippet": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_zh": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_en": "Positive-probability mutually exclusive events cannot be independent because their intersection has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 19.323953,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-02",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "连续抛一枚公平硬币 3 次，全部出现正面的概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 58.491139,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-continuous-point",
+            "title": "连续分布中的单点概率",
+            "score": 18.662594,
+            "snippet": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_zh": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_en": "For a continuous variable, probability is area over an interval, while any single point has zero area.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 16.638702,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-03",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "抛两次硬币，恰好出现 3 次正面的概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 52.170026,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-continuous-point",
+            "title": "连续分布中的单点概率",
+            "score": 11.274848,
+            "snippet": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_zh": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_en": "For a continuous variable, probability is area over an interval, while any single point has zero area.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-p-value",
+            "title": "p 值不是原假设为真的概率",
+            "score": 11.051197,
+            "snippet": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_zh": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_en": "A p-value measures how unusual the observed statistic is under the null model, not the probability that the null is true.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-04",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "从样本空间中必然发生的事件，其概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-certain-event"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-certain-event"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-certain-event",
+            "title": "必然事件的概率",
+            "score": 66.285119,
+            "snippet": "整个样本空间表示必然发生的事件，其概率为 1；空事件不包含任何可能结果，其概率为 0。",
+            "text_zh": "整个样本空间表示必然发生的事件，其概率为 1；空事件不包含任何可能结果，其概率为 0。",
+            "text_en": "The whole sample space is certain and therefore has probability one; the empty event has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-total-probability",
+            "title": "按完备互斥分支分解概率",
+            "score": 28.702756,
+            "snippet": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_zh": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_en": "A partition separates the sample space into disjoint branches whose conditional contributions can be added.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 27.816466,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-05",
+        "topic": "probability",
+        "task_type": "concept",
+        "question": "两个独立事件 A、B 的交事件概率如何计算？",
+        "expected_source_ids": [
+          "openstax-probability-independent-product"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-independent-product"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 54.636515,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-certain-event",
+            "title": "必然事件的概率",
+            "score": 29.4951,
+            "snippet": "整个样本空间表示必然发生的事件，其概率为 1；空事件不包含任何可能结果，其概率为 0。",
+            "text_zh": "整个样本空间表示必然发生的事件，其概率为 1；空事件不包含任何可能结果，其概率为 0。",
+            "text_en": "The whole sample space is certain and therefore has probability one; the empty event has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-mutually-exclusive-independent",
+            "title": "互斥与独立不是同一概念",
+            "score": 26.433067,
+            "snippet": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_zh": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_en": "Positive-probability mutually exclusive events cannot be independent because their intersection has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-06",
+        "topic": "probability",
+        "task_type": "explanation",
+        "question": "说明为什么两次公平且独立的抛硬币共有四个等可能结果。",
+        "expected_source_ids": [
+          "openstax-probability-binomial-coin",
+          "openstax-probability-sample-space"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-binomial-coin",
+          "openstax-probability-sample-space"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 44.543257,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 35.276938,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-correlation-causation",
+            "title": "相关关系不能单独识别因果",
+            "score": 17.308074,
+            "snippet": "散点图或相关系数描述变量共同变化，但不能单独证明因果。混杂变量、反向因果或共同趋势都可能产生相关，需要额外设计与证据识别因果关系。",
+            "text_zh": "散点图或相关系数描述变量共同变化，但不能单独证明因果。混杂变量、反向因果或共同趋势都可能产生相关，需要额外设计与证据识别因果关系。",
+            "text_en": "Association in a scatter plot does not by itself establish causation because other explanations may produce the pattern.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-07",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "公平硬币独立抛掷 3 次，恰好 2 次正面的概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-binomial-coin"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 67.73628,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 19.323953,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 17.675421,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-08",
+        "topic": "probability",
+        "task_type": "concept",
+        "question": "两个概率都为正的互斥事件能否独立？",
+        "expected_source_ids": [
+          "openstax-probability-mutually-exclusive-independent"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-mutually-exclusive-independent"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-mutually-exclusive-independent",
+            "title": "互斥与独立不是同一概念",
+            "score": 47.202452,
+            "snippet": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_zh": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_en": "Positive-probability mutually exclusive events cannot be independent because their intersection has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 27.506718,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-total-probability",
+            "title": "按完备互斥分支分解概率",
+            "score": 25.408289,
+            "snippet": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_zh": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_en": "A partition separates the sample space into disjoint branches whose conditional contributions can be added.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-09",
+        "topic": "probability",
+        "task_type": "explanation",
+        "question": "解释条件概率公式 P(A|B)=P(A∩B)/P(B) 为什么要求 P(B)>0。",
+        "expected_source_ids": [
+          "openstax-probability-conditional-positive"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-conditional-positive"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-conditional-positive",
+            "title": "条件概率的正分母条件",
+            "score": 62.268289,
+            "snippet": "条件概率 P(A|B)=P(A∩B)/P(B) 只在 P(B)>0 时按该公式定义。若 P(B)=0，分母为零，有限概率公式不能给出有效数值。",
+            "text_zh": "条件概率 P(A|B)=P(A∩B)/P(B) 只在 P(B)>0 时按该公式定义。若 P(B)=0，分母为零，有限概率公式不能给出有效数值。",
+            "text_en": "Conditional probability divides the joint probability by P(B), so the conditioning event must have positive probability.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 45.886214,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-mutually-exclusive-independent",
+            "title": "互斥与独立不是同一概念",
+            "score": 34.8639,
+            "snippet": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_zh": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_en": "Positive-probability mutually exclusive events cannot be independent because their intersection has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-01",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "样本 2、3、5 的算术平均数是多少？",
+        "expected_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 46.733383,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 28.595635,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 20.042557,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-02",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "计算数据 1、4、7 的均值。",
+        "expected_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 17.922739,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 15.383408,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 14.682844,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-03",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "数据 1、2、100 的中位数是多少？",
+        "expected_source_ids": [
+          "openstax-statistics-median"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-median"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 35.550543,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 16.53997,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 6.07949,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-04",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "数据 0、0、9 的算术平均数是多少？",
+        "expected_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 46.013604,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 36.943269,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 15.347281,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-05",
+        "topic": "statistics",
+        "task_type": "concept",
+        "question": "算术平均数怎样由一组观测值计算？",
+        "expected_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-arithmetic-mean"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 36.321786,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 23.150403,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 16.031112,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-06",
+        "topic": "statistics",
+        "task_type": "explanation",
+        "question": "为什么显著性水平可以看作第一类错误概率的控制上限？",
+        "expected_source_ids": [
+          "openstax-statistics-type-one-error"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-type-one-error"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-type-one-error",
+            "title": "显著性水平与第一类错误",
+            "score": 84.457682,
+            "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-type-two-error",
+            "title": "第二类错误",
+            "score": 38.601307,
+            "snippet": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_zh": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_en": "A Type II error occurs when a false null hypothesis is not rejected; its probability is commonly denoted beta.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-confidence-coverage",
+            "title": "置信水平的重复抽样覆盖率",
+            "score": 13.893677,
+            "snippet": "95% 置信水平描述重复抽样：若反复使用同一构造方法，长期约 95% 的区间会覆盖真实参数。它不是对已经算出的某个固定区间赋予 95% 的参数概率。",
+            "text_zh": "95% 置信水平描述重复抽样：若反复使用同一构造方法，长期约 95% 的区间会覆盖真实参数。它不是对已经算出的某个固定区间赋予 95% 的参数概率。",
+            "text_en": "A confidence level describes the long-run proportion of intervals from the same procedure that contain the parameter.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-07",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "数据 1、2、2、9 的中位数是多少？",
+        "expected_source_ids": [
+          "openstax-statistics-median"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-median"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 35.550543,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 18.406372,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 8.199935,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-08",
+        "topic": "statistics",
+        "task_type": "concept",
+        "question": "p 值是否表示原假设为真的概率？",
+        "expected_source_ids": [
+          "openstax-statistics-p-value"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-p-value"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-p-value",
+            "title": "p 值不是原假设为真的概率",
+            "score": 52.925055,
+            "snippet": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_zh": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_en": "A p-value measures how unusual the observed statistic is under the null model, not the probability that the null is true.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-type-two-error",
+            "title": "第二类错误",
+            "score": 36.373721,
+            "snippet": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_zh": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_en": "A Type II error occurs when a false null hypothesis is not rejected; its probability is commonly denoted beta.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-type-one-error",
+            "title": "显著性水平与第一类错误",
+            "score": 35.320484,
+            "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-09",
+        "topic": "statistics",
+        "task_type": "explanation",
+        "question": "解释假设检验中的第一类错误与第二类错误分别是什么。",
+        "expected_source_ids": [
+          "openstax-statistics-type-one-error",
+          "openstax-statistics-type-two-error"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-type-one-error",
+          "openstax-statistics-type-two-error"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-type-two-error",
+            "title": "第二类错误",
+            "score": 92.29479,
+            "snippet": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_zh": "第二类错误是在原假设实际为假时没有拒绝原假设，通常用 β 表示其概率。它与“原假设为真却被拒绝”的第一类错误不同。",
+            "text_en": "A Type II error occurs when a false null hypothesis is not rejected; its probability is commonly denoted beta.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-type-one-error",
+            "title": "显著性水平与第一类错误",
+            "score": 91.690856,
+            "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-p-value",
+            "title": "p 值不是原假设为真的概率",
+            "score": 13.75238,
+            "snippet": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_zh": "p 值是在原假设及其概率模型成立的前提下，得到当前或更极端样本统计量的概率。它不是“原假设为真的概率”。",
+            "text_en": "A p-value measures how unusual the observed statistic is under the null model, not the probability that the null is true.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_evaluation": {
+    "task_count": 15,
+    "expected_source_count": 18,
+    "recalled_source_count": 17,
+    "task_hit_count": 15,
+    "recall_at_k": 0.9444444444444444,
+    "task_hit_rate": 1.0,
+    "details": [
+      {
+        "task_id": "s3-algebra-10",
+        "topic": "algebra",
+        "task_type": "deterministic",
+        "question": "求方程 5x-10=0 的解。",
+        "expected_source_ids": [
+          "openstax-algebra-linear-equation",
+          "openstax-algebra-equivalent-operations"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-linear-equation"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-nonzero-division",
+            "title": "除以代数式前的非零条件",
+            "score": 12.585024,
+            "snippet": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_zh": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_en": "A rational expression is undefined wherever its denominator is zero, so excluded values must be recorded.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 12.387795,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-linear-equation",
+            "title": "一元一次方程的等价变形",
+            "score": 11.43462,
+            "snippet": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_zh": "一元一次方程可以通过在等号两边执行相同的等价运算，把未知量单独留下来求解。例如 2x=6 的两边同除以 2，得到 x=3。",
+            "text_en": "A linear equation in one variable can be solved by isolating the variable with equivalent operations on both sides.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-11",
+        "topic": "algebra",
+        "task_type": "concept",
+        "question": "若实数 a、b 满足 ab=0，可以得到什么结论？",
+        "expected_source_ids": [
+          "openstax-algebra-zero-product"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-zero-product"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 18.15947,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 14.492573,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-product",
+            "title": "零乘积性质",
+            "score": 12.651005,
+            "snippet": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_zh": "在实数范围内，若两个因子的乘积 ab=0，则至少有一个因子等于零，即 a=0 或 b=0。这个性质把已分解的方程转成若干较简单的方程。",
+            "text_en": "A product equals zero only when at least one of its real factors is zero.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-algebra-12",
+        "topic": "algebra",
+        "task_type": "explanation",
+        "question": "解含参数或变量的方程时，为什么不能不加说明地直接除以 x？",
+        "expected_source_ids": [
+          "openstax-algebra-nonzero-division"
+        ],
+        "recalled_source_ids": [
+          "openstax-algebra-nonzero-division"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-algebra-nonzero-division",
+            "title": "除以代数式前的非零条件",
+            "score": 48.603881,
+            "snippet": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_zh": "含变量的式子作为除数时，必须先说明它不为零。若直接同除以 x，会排除 x=0；这既可能执行未定义运算，也可能丢掉原方程在 x=0 时的解。",
+            "text_en": "A rational expression is undefined wherever its denominator is zero, so excluded values must be recorded.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-equivalent-operations",
+            "title": "保持解集的等价运算",
+            "score": 24.002655,
+            "snippet": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_zh": "在等式两边加减同一个量，或同乘同除一个非零量，可以得到与原方程同解的方程。除法步骤需要额外核对除数不为零。",
+            "text_en": "Applying the same reversible operation to both sides preserves the solution set of an equation.",
+            "source_title": "College Algebra 2e"
+          },
+          {
+            "source_id": "openstax-algebra-zero-coefficient",
+            "title": "变量系数为零时的特殊方程",
+            "score": 23.668285,
+            "snippet": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_zh": "方程 ax=b 在 a=0 时不能按 x=b/a 处理。若 b≠0，等式成为 0=b 而无解；若 b=0，等式成为 0=0，所有实数都满足。",
+            "text_en": "When the variable term vanishes, a linear-looking equation can become a contradiction or an identity.",
+            "source_title": "College Algebra 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-10",
+        "topic": "calculus",
+        "task_type": "deterministic",
+        "question": "在 x>0 时，求 f(x)=sqrt(x) 的导数。",
+        "expected_source_ids": [
+          "openstax-calculus-rational-power-rule",
+          "openstax-calculus-power-rule"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-power-rule",
+          "openstax-calculus-rational-power-rule"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-rational-power-rule",
+            "title": "有理幂函数的求导",
+            "score": 24.74305,
+            "snippet": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_zh": "在相应实函数定义且可导的区间上，幂法则可用于有理指数：d(x^r)/dx=r·x^(r−1)。因此 x>0 时，sqrt(x)=x^(1/2) 的导数为 1/(2sqrt(x))。",
+            "text_en": "The power rule extends to rational exponents wherever the corresponding real-valued function is defined.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-derivative-definition",
+            "title": "导数与差商极限",
+            "score": 20.199907,
+            "snippet": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_zh": "函数在 x=a 处的导数由差商 [f(a+h)−f(a)]/h 在 h→0 时的极限定义。它描述函数在该点的瞬时变化率和切线斜率。",
+            "text_en": "The derivative is the limit of average change over a shrinking increment, when that limit exists.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-power-rule",
+            "title": "幂函数求导法则",
+            "score": 17.556528,
+            "snippet": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_zh": "幂函数求导时，原指数成为系数，指数减 1。即正整数 n 下，(xⁿ)'=n·xⁿ⁻¹，所以 (x²)'=2x。",
+            "text_en": "If f(x)=x^n for a positive integer n, then f'(x)=n x^(n-1).",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-11",
+        "topic": "calculus",
+        "task_type": "concept",
+        "question": "某点导数为零是否足以说明该点是极值点？",
+        "expected_source_ids": [
+          "openstax-calculus-critical-points"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-critical-points"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-critical-points",
+            "title": "临界点只是极值候选点",
+            "score": 45.657955,
+            "snippet": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_zh": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_en": "A zero or undefined derivative identifies a critical point, but further analysis is needed to confirm an extremum.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-differentiable-continuous",
+            "title": "可导必连续但逆命题不成立",
+            "score": 21.963406,
+            "snippet": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_zh": "若函数在某点可导，则差商极限存在，可推出函数在该点连续。反过来不成立，例如 |x| 在 0 处连续却不可导。",
+            "text_en": "Differentiability at a point implies continuity there, while continuity alone does not guarantee differentiability.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-rolle-theorem",
+            "title": "罗尔定理与相等端点值",
+            "score": 20.780374,
+            "snippet": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_zh": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_en": "Rolle's theorem adds equal endpoint values to continuity and differentiability assumptions, forcing a horizontal tangent inside.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-calculus-12",
+        "topic": "calculus",
+        "task_type": "explanation",
+        "question": "说明罗尔定理为什么还需要端点函数值相等这一条件。",
+        "expected_source_ids": [
+          "openstax-calculus-rolle-theorem",
+          "openstax-calculus-mvt-conditions"
+        ],
+        "recalled_source_ids": [
+          "openstax-calculus-mvt-conditions",
+          "openstax-calculus-rolle-theorem"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-calculus-rolle-theorem",
+            "title": "罗尔定理与相等端点值",
+            "score": 56.462476,
+            "snippet": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_zh": "罗尔定理要求函数在闭区间连续、开区间可导，并满足 f(a)=f(b)。端点值相等使割线斜率为零，中值定理于是给出某个内部点 c 满足 f'(c)=0。",
+            "text_en": "Rolle's theorem adds equal endpoint values to continuity and differentiability assumptions, forcing a horizontal tangent inside.",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-mvt-conditions",
+            "title": "拉格朗日中值定理的条件",
+            "score": 32.090114,
+            "snippet": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+            "text_zh": "拉格朗日中值定理要求函数在闭区间 [a,b] 上连续，并在开区间 (a,b) 内可导。满足这些条件后，区间内存在点的切线斜率等于端点割线斜率。",
+            "text_en": "Let f be continuous on the closed interval [a,b] and differentiable on the open interval (a,b).",
+            "source_title": "Calculus Volume 1"
+          },
+          {
+            "source_id": "openstax-calculus-critical-points",
+            "title": "临界点只是极值候选点",
+            "score": 25.281405,
+            "snippet": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_zh": "内部点处导数为零或不存在会产生临界点，但临界点不一定是极值点。还需要比较邻域函数值，或检查导数符号是否发生变化。",
+            "text_en": "A zero or undefined derivative identifies a critical point, but further analysis is needed to confirm an extremum.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-10",
+        "topic": "linear_algebra",
+        "task_type": "deterministic",
+        "question": "计算向量 (1,2) 与 (3,-1) 的内积。",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-dot-product"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-dot-product"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-dot-product",
+            "title": "向量内积的坐标计算",
+            "score": 37.169728,
+            "snippet": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_zh": "标准内积把对应坐标相乘后求和：u·v=Σu_i v_i。例如 (1,2)·(3,−1)=1×3+2×(−1)=1。",
+            "text_en": "The standard dot product multiplies corresponding coordinates and adds the resulting products.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 10.21066,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-trace",
+            "title": "矩阵的迹与对角线",
+            "score": 10.116087,
+            "snippet": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_zh": "矩阵的迹等于从左上到右下主对角线元素的和。因此 diag(2,3,-1) 的迹为 2+3-1=4。",
+            "text_en": "The trace of a matrix is the sum down its upper-left to lower-right diagonal.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-11",
+        "topic": "linear_algebra",
+        "task_type": "concept",
+        "question": "有限维线性映射的秩-零化度定理表达了什么维数关系？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-rank-nullity"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-rank-nullity"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-rank-nullity",
+            "title": "秩与零化度的维数关系",
+            "score": 78.556485,
+            "snippet": "有限维线性映射 T:V→W 满足 dim(V)=rank(T)+nullity(T)，其中 nullity 是核的维数，rank 是像空间的维数。",
+            "text_zh": "有限维线性映射 T:V→W 满足 dim(V)=rank(T)+nullity(T)，其中 nullity 是核的维数，rank 是像空间的维数。",
+            "text_en": "For a linear map on a finite-dimensional domain, rank plus nullity equals the dimension of that domain.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 21.299769,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-zero-dependent",
+            "title": "含零向量的向量组线性相关",
+            "score": 18.19044,
+            "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-linear-algebra-12",
+        "topic": "linear_algebra",
+        "task_type": "explanation",
+        "question": "为什么可逆方阵的列向量一定线性无关？",
+        "expected_source_ids": [
+          "hefferon-linear-algebra-invertible-columns"
+        ],
+        "recalled_source_ids": [
+          "hefferon-linear-algebra-invertible-columns"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "hefferon-linear-algebra-invertible-columns",
+            "title": "可逆方阵的列向量线性无关",
+            "score": 66.916993,
+            "snippet": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_zh": "若方阵 A 可逆且 Ax=0，左乘 A⁻¹ 得 x=0。因此齐次方程只有零解，A 的列向量不存在非平凡线性组合为零，必然线性无关。",
+            "text_en": "An invertible matrix has a trivial null space, so its columns admit no nontrivial zero combination.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-basis",
+            "title": "基的两个条件",
+            "score": 29.912892,
+            "snippet": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_zh": "向量组成为空间的一组基，需要同时线性无关并张成整个空间。线性无关保证表示的唯一性，张成保证每个空间向量都能被表示。",
+            "text_en": "A basis is a linearly independent set that also spans the entire vector space.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-determinant-two-by-two",
+            "title": "二阶行列式",
+            "score": 26.087508,
+            "snippet": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_zh": "二阶矩阵 [[a,b],[c,d]] 的行列式是 ad−bc。行列式为零表示该矩阵对应的线性变换压缩了维数，方阵不可逆。",
+            "text_en": "The determinant of a two-by-two matrix combines diagonal products with opposite signs.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-10",
+        "topic": "probability",
+        "task_type": "deterministic",
+        "question": "掷一枚公平六面骰子，点数大于 4 的概率是多少？",
+        "expected_source_ids": [
+          "openstax-probability-sample-space"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-sample-space"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 57.416957,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 24.263823,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-continuous-point",
+            "title": "连续分布中的单点概率",
+            "score": 11.549277,
+            "snippet": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_zh": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_en": "For a continuous variable, probability is area over an interval, while any single point has zero area.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-11",
+        "topic": "probability",
+        "task_type": "concept",
+        "question": "全概率公式使用一组互斥且完备的事件做什么？",
+        "expected_source_ids": [
+          "openstax-probability-total-probability"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-total-probability"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-total-probability",
+            "title": "按完备互斥分支分解概率",
+            "score": 62.985969,
+            "snippet": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_zh": "一组互斥且完备的事件 B_i 把样本空间划分成不重叠分支。目标事件的概率可写为各分支 P(A|B_i)P(B_i) 的总和。",
+            "text_en": "A partition separates the sample space into disjoint branches whose conditional contributions can be added.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-independent-product",
+            "title": "独立事件的乘法公式",
+            "score": 24.838101,
+            "snippet": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_zh": "若事件 A 与 B 独立，一个事件发生不会改变另一个事件的概率，此时交事件概率满足 P(A∩B)=P(A)P(B)。",
+            "text_en": "For independent events A and B, P(A AND B)=P(A)P(B).",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-mutually-exclusive-independent",
+            "title": "互斥与独立不是同一概念",
+            "score": 22.24855,
+            "snippet": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_zh": "互斥表示 A∩B 为空，而独立要求 P(A∩B)=P(A)P(B)。若 P(A) 和 P(B) 都为正，乘积大于零，所以互斥事件不可能同时独立。",
+            "text_en": "Positive-probability mutually exclusive events cannot be independent because their intersection has probability zero.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-probability-12",
+        "topic": "probability",
+        "task_type": "explanation",
+        "question": "连续型分布中，为什么单点概率为零不等于该点不可能取到？",
+        "expected_source_ids": [
+          "openstax-probability-continuous-point"
+        ],
+        "recalled_source_ids": [
+          "openstax-probability-continuous-point"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-probability-continuous-point",
+            "title": "连续分布中的单点概率",
+            "score": 57.06357,
+            "snippet": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_zh": "连续型随机变量的概率由密度曲线在区间上的面积给出。单点区间长度为零，因此其概率为零；这不表示该取值在样本空间中被排除。",
+            "text_en": "For a continuous variable, probability is area over an interval, while any single point has zero area.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-sample-space",
+            "title": "有限等可能样本空间与公平骰子",
+            "score": 26.594013,
+            "snippet": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_zh": "有限等可能模型中，事件概率等于有利结果数除以样本空间结果总数。公平六面骰子的六个点数等可能，点数大于 4 有 5、6 两种，因此概率为 2/6=1/3。",
+            "text_en": "In a finite equally likely sample space, probability is the favorable outcome count divided by the total count.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-calculus-absolute-value-corner",
+            "title": "尖点处左右导数不一致",
+            "score": 26.477135,
+            "snippet": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_zh": "函数 f(x)=|x| 在 x=0 处连续，但左侧斜率趋于 −1，右侧斜率趋于 1。左右导数不同，因此该点不可导。",
+            "text_en": "A function is not differentiable at a corner when its one-sided slopes approach different values.",
+            "source_title": "Calculus Volume 1"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-10",
+        "topic": "statistics",
+        "task_type": "deterministic",
+        "question": "数值 2 和 4 的权重分别为 1 和 3，它们的加权平均数是多少？",
+        "expected_source_ids": [
+          "openstax-statistics-weighted-mean"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-weighted-mean"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-weighted-mean",
+            "title": "加权平均数",
+            "score": 74.2753,
+            "snippet": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_zh": "加权平均数为 Σw_i x_i / Σw_i，要求权重和不为零。数值 2、4 的权重为 1、3 时，结果为 (1×2+3×4)/(1+3)=7/2。",
+            "text_en": "A weighted mean multiplies each value by its weight and divides their sum by the total weight.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-arithmetic-mean",
+            "title": "算术平均数",
+            "score": 33.347759,
+            "snippet": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_zh": "算术平均数等于所有数据值之和除以数据个数。例如 2、3、5 的平均数是 (2+3+5)/3=10/3。",
+            "text_en": "To calculate a mean, add the data values and divide by the number of values.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-median",
+            "title": "中位数与排序位置",
+            "score": 19.161385,
+            "snippet": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_zh": "先将数据从小到大排序。数据个数为奇数时，中位数是中央值；为偶数时，中位数是两个中央值的算术平均数。",
+            "text_en": "The median is the central ordered value, or the mean of the two central values when the count is even.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-11",
+        "topic": "statistics",
+        "task_type": "concept",
+        "question": "频率学派中，95% 置信水平的重复抽样含义是什么？",
+        "expected_source_ids": [
+          "openstax-statistics-confidence-coverage"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-confidence-coverage"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-confidence-coverage",
+            "title": "置信水平的重复抽样覆盖率",
+            "score": 65.533471,
+            "snippet": "95% 置信水平描述重复抽样：若反复使用同一构造方法，长期约 95% 的区间会覆盖真实参数。它不是对已经算出的某个固定区间赋予 95% 的参数概率。",
+            "text_zh": "95% 置信水平描述重复抽样：若反复使用同一构造方法，长期约 95% 的区间会覆盖真实参数。它不是对已经算出的某个固定区间赋予 95% 的参数概率。",
+            "text_en": "A confidence level describes the long-run proportion of intervals from the same procedure that contain the parameter.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-statistics-type-one-error",
+            "title": "显著性水平与第一类错误",
+            "score": 12.352305,
+            "snippet": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_zh": "第一类错误是在原假设为真时错误地拒绝原假设。α 表示第一类错误的概率，检验的显著性水平用来限制这个概率。",
+            "text_en": "Alpha is the probability of a Type I error: rejecting the null hypothesis when it is true.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "openstax-probability-binomial-coin",
+            "title": "公平硬币与二项试验",
+            "score": 11.34842,
+            "snippet": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_zh": "二项试验有固定次数的独立重复试验，每次只有成功或失败两种结果。公平硬币每次正面概率为 1/2，连续两次都为正面的概率是 (1/2)²=1/4。",
+            "text_en": "A binomial experiment has a fixed number of independent trials and two outcomes, success or failure, on each trial.",
+            "source_title": "Introductory Statistics 2e"
+          }
+        ]
+      },
+      {
+        "task_id": "s3-statistics-12",
+        "topic": "statistics",
+        "task_type": "explanation",
+        "question": "为什么观察到相关性不能直接推出因果关系？",
+        "expected_source_ids": [
+          "openstax-statistics-correlation-causation"
+        ],
+        "recalled_source_ids": [
+          "openstax-statistics-correlation-causation"
+        ],
+        "hit": true,
+        "top_results": [
+          {
+            "source_id": "openstax-statistics-correlation-causation",
+            "title": "相关关系不能单独识别因果",
+            "score": 39.506636,
+            "snippet": "散点图或相关系数描述变量共同变化，但不能单独证明因果。混杂变量、反向因果或共同趋势都可能产生相关，需要额外设计与证据识别因果关系。",
+            "text_zh": "散点图或相关系数描述变量共同变化，但不能单独证明因果。混杂变量、反向因果或共同趋势都可能产生相关，需要额外设计与证据识别因果关系。",
+            "text_en": "Association in a scatter plot does not by itself establish causation because other explanations may produce the pattern.",
+            "source_title": "Introductory Statistics 2e"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-scalar-multiple-dependent",
+            "title": "标量倍数与线性相关",
+            "score": 21.631892,
+            "snippet": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_zh": "若非零向量 v=cu，则 v−cu=0 给出系数不全为零的线性组合，因此 u、v 线性相关。",
+            "text_en": "Two nonzero vectors are dependent when one is a scalar multiple of the other.",
+            "source_title": "Linear Algebra"
+          },
+          {
+            "source_id": "hefferon-linear-algebra-zero-dependent",
+            "title": "含零向量的向量组线性相关",
+            "score": 21.368339,
+            "snippet": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_zh": "任何含零向量的向量组都线性相关：给零向量取一个非零系数，其余向量系数取零，就得到一个系数不全为零但线性组合仍为零的关系。",
+            "text_en": "In any vector space, any subset containing the zero vector is linearly dependent.",
+            "source_title": "Linear Algebra"
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_evaluation_positioning": "这 15 条任务在阶段四设计期间已经可见，因此称为固定评测集，不作为严格盲测泛化证据。",
+  "scope_note": "Recall@3 只衡量预登记 source_id 是否被词项检索命中，不表示资料能证明回答或模型数学正确。"
+}
