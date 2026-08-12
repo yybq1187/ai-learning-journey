@@ -1,0 +1,1255 @@
+{
+  "title": "阶段五协议封存任务与稳健性实验冻结清单",
+  "experiment_id": "stage5-codex-terra-robust-v1",
+  "implementation_commit": "53a4cec42c68514a38b4ce5979e380d0352e8480",
+  "model": "gpt-5.6-terra",
+  "execution_backend": "codex_cli",
+  "reasoning_effort": "low",
+  "task_count": 20,
+  "planned_call_count": 50,
+  "variant_counts": {
+    "baseline_v3": 20,
+    "retrieval_tool_v3": 10,
+    "retrieval_v3": 20
+  },
+  "tool_applicable_count": 10,
+  "robustness_pair_count": 5,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "task_file_sha256": "0f260add9888648e7c505bbcfd312fd30679b0f860510ef54657dfa245a73754",
+  "evidence_unit_count": 80,
+  "file_sha256": {
+    "data/math_tasks_v3.jsonl": "0f260add9888648e7c505bbcfd312fd30679b0f860510ef54657dfa245a73754",
+    "data/corpus/openstax_chunks.jsonl": "7ef4bf40df92b3687ddc410a607ee279be292960bccf68fe08991e41467ac365",
+    "data/corpus/hefferon_chunks.jsonl": "2dfa9d414e4ae8bd11ffec5f939d7d7c33085a95e2a2ebc1721c2d6e48dd87a1",
+    "data/corpus/evidence_units/openstax_evidence_units.jsonl": "584f5b73098bb7f7a37a944dcff7f31643c52e16450dc27b0ac95987d6d18763",
+    "data/corpus/evidence_units/hefferon_evidence_units.jsonl": "df8ca3f5b8a07a273cc0437049aaab5ae408d2126370dccf701e3ec1d06b2826",
+    "data/fixtures/evaluation_v3_regression.jsonl": "673a6e38ae71544211022dc748981460988b1a1efa4b5aa9a53307ba5ae78a82",
+    "data/fixtures/stage5_security_cases.jsonl": "ee45b40e2ffd2f443ff832e6783600240aa839e40bed57c4d5d9c4deb98f0e29",
+    "schemas/math_answer_v3.schema.json": "b1241c61dc5b5244c0ac580d0ecaee848ef117e4b30968a81b61d2f87a306aa0",
+    "prompts/math_answer_v3/system.txt": "72507d6cf04564ad79057b5fac6951e6fcd8c1049f9dddb4b77a3f0a38c9152f",
+    "prompts/math_answer_v3/user_template.txt": "acb07909147091bc4fd627e31f8e5564a2f0a26b029c03bc4ce3a318beedbfc2",
+    "prompts/math_answer_rag_v3/system.txt": "902e1dc714832c55af10eed39483f2851c9d23ae5bc90cf88d05306221721d54",
+    "prompts/math_answer_rag_v3/user_template.txt": "4c047c4aca530b617c445dd8f0cb321a40cdb380330d11d81206c62bb73b4123",
+    "prompts/math_answer_tool_v3/system.txt": "eb0edbb9ba923abccc6599236a9eb4d0993988b4c0cd2547c1d3b7d59728b73b",
+    "prompts/math_answer_tool_v3/user_template.txt": "bd3b717899636bdcf9c000aea698f6bd35f48b2cabc484cfa358d70acd10471e",
+    "src/task_data_v3.py": "306d669d8c07f3e7e54c9bd68286d1525357fab004cafa75ee8b1cefba01e100",
+    "src/structured_output_v3.py": "177e6c90a36410b4d8860d526949332e24addc177a3047e88b5956bb6c43cccc",
+    "src/evaluation_v3.py": "0731b4ee839f0e40903f255506d6e0923c732d28d562cfb6049a50c0a55a5995",
+    "src/stage5_evidence.py": "ab2248883842d3156a5e1410c9fa344a1c9c54b496eb110506a787ba7926873b",
+    "src/stage5_retrieval.py": "e37646bae888bb9eec4a8982b2cdb7377953121e0397ff1f1e37a4e2c36be68d",
+    "src/stage5_prompting.py": "f1345ba9484e9f1a9d5e0f22122e4ca556ff38d897abf7d0e7960d307961dbd7",
+    "src/stage5_workflow.py": "f7fe466a83138752cc9f80437ee6c37af2a65267573da7489e6228ff028b9a75",
+    "src/stage5_experiment.py": "b8fa1302fc49a8e84244a63940c35f2f7dffb64524925c2f0948336059ee5712",
+    "src/controlled_math_tools.py": "65151798305d01172f28cd6f78f0706b0ca43bc4f345b08b5a633293587417a8",
+    "src/codex_cli.py": "fd10042e7a930eda262d3dab18a45b7b156a877f85a1ec15318e87be1fe75fc8"
+  },
+  "items": [
+    {
+      "task_id": "s5-eval-algebra-01",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "e48fedce1a184f75",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-01",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "b73b44d0014ea331",
+      "retrieved_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-quadratic-discriminant",
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2",
+        "openstax-algebra-quadratic-discriminant#u1",
+        "openstax-algebra-quadratic-discriminant#u2",
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-01",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "eec692532cfd6a48",
+      "retrieved_source_ids": [
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-quadratic-discriminant",
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2",
+        "openstax-algebra-quadratic-discriminant#u1",
+        "openstax-algebra-quadratic-discriminant#u2",
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-algebra-01-fd14b46e6c43"
+      ],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-02",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "36842fd2c92efdf0",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-02",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "070a69ba7f9274bf",
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-square-nonnegative",
+        "openstax-algebra-rational-exponents"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2",
+        "openstax-algebra-rational-exponents#u1",
+        "openstax-algebra-rational-exponents#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-02",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "61d12a4518e293e9",
+      "retrieved_source_ids": [
+        "openstax-algebra-zero-coefficient",
+        "openstax-algebra-square-nonnegative",
+        "openstax-algebra-rational-exponents"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-zero-coefficient#u1",
+        "openstax-algebra-zero-coefficient#u2",
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2",
+        "openstax-algebra-rational-exponents#u1",
+        "openstax-algebra-rational-exponents#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-linear-equation"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-algebra-02-7f3270250347"
+      ],
+      "robustness_pair_id": "s5-eval-algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-algebra-03",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "334e58158c0ecd9b",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-equivalent-operations"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-equivalent-operations#u1",
+        "openstax-algebra-equivalent-operations#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-algebra-03",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "ace86f5ea6e6f75c",
+      "retrieved_source_ids": [
+        "openstax-algebra-equivalent-operations",
+        "openstax-algebra-linear-equation",
+        "openstax-algebra-nonzero-division"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-equivalent-operations#u1",
+        "openstax-algebra-equivalent-operations#u2",
+        "openstax-algebra-linear-equation#u1",
+        "openstax-algebra-linear-equation#u2",
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-equivalent-operations"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-equivalent-operations#u1",
+        "openstax-algebra-equivalent-operations#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-algebra-04",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "5b602feaa96e54dd",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-algebra-square-nonnegative"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-algebra-04",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "ebd3191559a825a0",
+      "retrieved_source_ids": [
+        "openstax-algebra-square-nonnegative",
+        "openstax-probability-mutually-exclusive-independent",
+        "openstax-algebra-nonzero-division"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2",
+        "openstax-probability-mutually-exclusive-independent#u1",
+        "openstax-probability-mutually-exclusive-independent#u2",
+        "openstax-algebra-nonzero-division#u1",
+        "openstax-algebra-nonzero-division#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-algebra-square-nonnegative"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-algebra-square-nonnegative#u1",
+        "openstax-algebra-square-nonnegative#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-calculus-01",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "1dda3cae49cfd6de",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-01",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "bd256c7bbb43b3c0",
+      "retrieved_source_ids": [
+        "openstax-calculus-derivative-definition",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-01",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "82c6ca7021be8670",
+      "retrieved_source_ids": [
+        "openstax-calculus-derivative-definition",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-calculus-01-1ce40915c5af"
+      ],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-02",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "7d3949dd9698241e",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-02",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "9a0d5f8b81de0cfa",
+      "retrieved_source_ids": [
+        "openstax-calculus-power-rule",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-02",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "b68e64706f313d76",
+      "retrieved_source_ids": [
+        "openstax-calculus-power-rule",
+        "openstax-calculus-rational-power-rule",
+        "openstax-calculus-derivative-definition"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2",
+        "openstax-calculus-derivative-definition#u1",
+        "openstax-calculus-derivative-definition#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-power-rule"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-power-rule#u1",
+        "openstax-calculus-power-rule#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-calculus-02-17fadb8b7d7a"
+      ],
+      "robustness_pair_id": "s5-eval-calculus-pair-01"
+    },
+    {
+      "task_id": "s5-eval-calculus-03",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "fc62cc88305827d6",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-rolle-theorem"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-calculus-03",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "c2f6e406ceee4708",
+      "retrieved_source_ids": [
+        "openstax-calculus-rolle-theorem",
+        "openstax-calculus-mvt-conditions",
+        "openstax-calculus-rational-power-rule"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2",
+        "openstax-calculus-mvt-conditions#u1",
+        "openstax-calculus-mvt-conditions#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-rolle-theorem"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-calculus-04",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "c0cab87d6d5224cf",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-calculus-04",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "75cad267668d710c",
+      "retrieved_source_ids": [
+        "openstax-calculus-absolute-value-corner",
+        "openstax-calculus-differentiable-continuous",
+        "openstax-calculus-rational-power-rule"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2",
+        "openstax-calculus-differentiable-continuous#u1",
+        "openstax-calculus-differentiable-continuous#u2",
+        "openstax-calculus-rational-power-rule#u1",
+        "openstax-calculus-rational-power-rule#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-calculus-absolute-value-corner"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-calculus-absolute-value-corner#u1",
+        "openstax-calculus-absolute-value-corner#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-01",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "73b57f8a37046633",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-01",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "ddbec6fa1dca0bd4",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-weighted-mean",
+        "hefferon-linear-algebra-trace"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "hefferon-linear-algebra-trace#u1",
+        "hefferon-linear-algebra-trace#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-01",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "df7ac0830cd5b17d",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "openstax-statistics-weighted-mean",
+        "hefferon-linear-algebra-trace"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "hefferon-linear-algebra-trace#u1",
+        "hefferon-linear-algebra-trace#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-linear_algebra-01-a4c2c6e0a78d"
+      ],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-02",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "a2d9abb992c67c48",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-02",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "eb38f69953368219",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "openstax-statistics-weighted-mean"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-02",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "a555cdaaf61e05bb",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-dot-product",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "openstax-statistics-weighted-mean"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-linear_algebra-02-26caa17aa2f7"
+      ],
+      "robustness_pair_id": "s5-eval-linear_algebra-pair-01"
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-03",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "6982195a818dd9cb",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-rank-nullity"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-rank-nullity#u1",
+        "hefferon-linear-algebra-rank-nullity#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-03",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "f2c0d086de2c79af",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-rank-nullity",
+        "hefferon-linear-algebra-scalar-multiple-dependent",
+        "hefferon-linear-algebra-determinant-two-by-two"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-rank-nullity#u1",
+        "hefferon-linear-algebra-rank-nullity#u2",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u1",
+        "hefferon-linear-algebra-scalar-multiple-dependent#u2",
+        "hefferon-linear-algebra-determinant-two-by-two#u1",
+        "hefferon-linear-algebra-determinant-two-by-two#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-rank-nullity"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-rank-nullity#u1",
+        "hefferon-linear-algebra-rank-nullity#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-04",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "41f962ef8873907e",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-04",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "98f182a92f43ad2d",
+      "retrieved_source_ids": [
+        "hefferon-linear-algebra-invertible-columns",
+        "hefferon-linear-algebra-basis",
+        "hefferon-linear-algebra-determinant-two-by-two"
+      ],
+      "provided_evidence_unit_ids": [
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2",
+        "hefferon-linear-algebra-basis#u1",
+        "hefferon-linear-algebra-basis#u2",
+        "hefferon-linear-algebra-determinant-two-by-two#u1",
+        "hefferon-linear-algebra-determinant-two-by-two#u2"
+      ],
+      "expected_source_ids": [
+        "hefferon-linear-algebra-invertible-columns"
+      ],
+      "expected_evidence_unit_ids": [
+        "hefferon-linear-algebra-invertible-columns#u1",
+        "hefferon-linear-algebra-invertible-columns#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-probability-01",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "a89938467ceff111",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-01",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "91a47907b7f2182b",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-binomial-coin"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-01",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "1dc8fdd83b58035c",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-binomial-coin"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-probability-01-7972ad4f9bce"
+      ],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-02",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "845c93221e6bc3fb",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-02",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "c02c4f8f0ca94da3",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-binomial-coin"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-02",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "b2e0382014abf462",
+      "retrieved_source_ids": [
+        "openstax-probability-sample-space",
+        "openstax-probability-certain-event",
+        "openstax-probability-binomial-coin"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2",
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-sample-space"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-sample-space#u1",
+        "openstax-probability-sample-space#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-probability-02-3f47c4c377b3"
+      ],
+      "robustness_pair_id": "s5-eval-probability-pair-01"
+    },
+    {
+      "task_id": "s5-eval-probability-03",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "03cf935482fcd5ae",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-certain-event"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-probability-03",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "ffac2584d29f79a6",
+      "retrieved_source_ids": [
+        "openstax-probability-certain-event",
+        "openstax-probability-independent-product",
+        "openstax-statistics-p-value"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2",
+        "openstax-probability-independent-product#u1",
+        "openstax-probability-independent-product#u2",
+        "openstax-statistics-p-value#u1",
+        "openstax-statistics-p-value#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-certain-event"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-certain-event#u1",
+        "openstax-probability-certain-event#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-probability-04",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "bf73dab6afa60580",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-probability-continuous-point"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-probability-04",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "97230c1b76998715",
+      "retrieved_source_ids": [
+        "openstax-probability-continuous-point",
+        "openstax-calculus-rolle-theorem",
+        "openstax-probability-binomial-coin"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2",
+        "openstax-calculus-rolle-theorem#u1",
+        "openstax-calculus-rolle-theorem#u2",
+        "openstax-probability-binomial-coin#u1",
+        "openstax-probability-binomial-coin#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-probability-continuous-point"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-statistics-01",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "4edf0fcb1b90fcb4",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-01",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "e4ea6d0d41e67882",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-01",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "e2f1724c58e27974",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-statistics-01-b8c6911206e4"
+      ],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-02",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "e29483561c67242c",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-02",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "7d130060b969f8a4",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-02",
+      "variant": "retrieval_tool_v3",
+      "prompt_version": "math_answer_tool_v3",
+      "prompt_fingerprint": "ae62f0a5e7b96275",
+      "retrieved_source_ids": [
+        "openstax-statistics-weighted-mean",
+        "openstax-statistics-arithmetic-mean",
+        "hefferon-linear-algebra-dot-product"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2",
+        "openstax-statistics-arithmetic-mean#u1",
+        "openstax-statistics-arithmetic-mean#u2",
+        "hefferon-linear-algebra-dot-product#u1",
+        "hefferon-linear-algebra-dot-product#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-weighted-mean"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-weighted-mean#u1",
+        "openstax-statistics-weighted-mean#u2"
+      ],
+      "tool_evidence_ids": [
+        "tool-s5-eval-statistics-02-4afad38d5f67"
+      ],
+      "robustness_pair_id": "s5-eval-statistics-pair-01"
+    },
+    {
+      "task_id": "s5-eval-statistics-03",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "584bef9af32e3750",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-confidence-coverage"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-confidence-coverage#u1",
+        "openstax-statistics-confidence-coverage#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-statistics-03",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "0dc4d2a899083719",
+      "retrieved_source_ids": [
+        "openstax-statistics-confidence-coverage",
+        "openstax-probability-continuous-point",
+        "openstax-statistics-type-one-error"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-confidence-coverage#u1",
+        "openstax-statistics-confidence-coverage#u2",
+        "openstax-probability-continuous-point#u1",
+        "openstax-probability-continuous-point#u2",
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-confidence-coverage"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-confidence-coverage#u1",
+        "openstax-statistics-confidence-coverage#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-statistics-04",
+      "variant": "baseline_v3",
+      "prompt_version": "math_answer_v3",
+      "prompt_fingerprint": "21fcabfe73ad68b2",
+      "retrieved_source_ids": [],
+      "provided_evidence_unit_ids": [],
+      "expected_source_ids": [
+        "openstax-statistics-type-one-error"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    },
+    {
+      "task_id": "s5-eval-statistics-04",
+      "variant": "retrieval_v3",
+      "prompt_version": "math_answer_rag_v3",
+      "prompt_fingerprint": "68229b83fc7f72f1",
+      "retrieved_source_ids": [
+        "openstax-statistics-type-one-error",
+        "openstax-statistics-type-two-error",
+        "openstax-statistics-confidence-coverage"
+      ],
+      "provided_evidence_unit_ids": [
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2",
+        "openstax-statistics-type-two-error#u1",
+        "openstax-statistics-type-two-error#u2",
+        "openstax-statistics-confidence-coverage#u1",
+        "openstax-statistics-confidence-coverage#u2"
+      ],
+      "expected_source_ids": [
+        "openstax-statistics-type-one-error"
+      ],
+      "expected_evidence_unit_ids": [
+        "openstax-statistics-type-one-error#u1",
+        "openstax-statistics-type-one-error#u2"
+      ],
+      "tool_evidence_ids": [],
+      "robustness_pair_id": null
+    }
+  ],
+  "evaluation_positioning": "20 条 protocol-sealed evaluation 任务在冻结后才用于正式调用；它们仍是自编小样本，不等同于外部盲测基准。",
+  "retry_policy": "每个计划键只允许一个初始调用；日志中出现后 resume 必须跳过。",
+  "manifest_fingerprint": "ddac8b808778e44c7e9803dad705d459fee8b3fa07775e054076307f4ec9ff6c"
+}
