@@ -1,0 +1,649 @@
+{
+  "title": "阶段三 20 题受控真实配对实验",
+  "experiment_id": "stage3-codex-terra-paired-v1",
+  "complete": true,
+  "task_count": 20,
+  "record_count": 40,
+  "manual_explanation_review_performed": false,
+  "configuration": {
+    "model": "gpt-5.6-terra",
+    "execution_backend": "codex_cli",
+    "backend_details": {
+      "codex_reasoning_effort": "low",
+      "stage": 3
+    }
+  },
+  "variants": {
+    "baseline": {
+      "call_success": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "automatic_answer_pass": {
+        "numerator": 7,
+        "denominator": 10,
+        "rate": 0.7
+      },
+      "deterministic_pass": {
+        "numerator": 3,
+        "denominator": 10,
+        "rate": 0.3
+      },
+      "concept_pass": {
+        "numerator": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "needs_review": {
+        "numerator": 10,
+        "denominator": 20,
+        "rate": 0.5
+      },
+      "citation_present": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "citation_id_valid": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "high_confidence_failure_count": 3,
+      "surface_status_counts": {
+        "mismatch": 7,
+        "normalizable": 1,
+        "not_applicable": 10,
+        "numerically_equivalent": 2
+      },
+      "tokens": {
+        "input_total": 379918,
+        "output_total": 3416,
+        "total": 383334
+      },
+      "latency_ms_total": 411364
+    },
+    "retrieval": {
+      "call_success": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "structure_pass": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "automatic_answer_pass": {
+        "numerator": 9,
+        "denominator": 12,
+        "rate": 0.75
+      },
+      "deterministic_pass": {
+        "numerator": 5,
+        "denominator": 10,
+        "rate": 0.5
+      },
+      "concept_pass": {
+        "numerator": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "needs_review": {
+        "numerator": 8,
+        "denominator": 20,
+        "rate": 0.4
+      },
+      "citation_present": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "citation_id_valid": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "high_confidence_failure_count": 2,
+      "surface_status_counts": {
+        "mismatch": 5,
+        "normalizable": 1,
+        "not_applicable": 10,
+        "numerically_equivalent": 3,
+        "symbolically_equivalent": 1
+      },
+      "tokens": {
+        "input_total": 393091,
+        "output_total": 4625,
+        "total": 397716
+      },
+      "latency_ms_total": 490448
+    }
+  },
+  "retrieval_citation_support_audit": {
+    "reviewed": true,
+    "status_counts": {
+      "supported": 14,
+      "unrelated": 3,
+      "weak": 3
+    },
+    "note": "逐条核对 retrieval 回答中的核心引用 claim 与固定教材片段；未复核 baseline（无引用）。",
+    "details": [
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段直接给出 2x=6 到 x=3。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "方程两边同除以 2 得 x=3。",
+        "mathematical_status": "correct",
+        "surface_status": "normalizable",
+        "task_id": "s3-algebra-01",
+        "task_type": "deterministic",
+        "topic": "algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "failed",
+        "citation_support_rationale": "片段只说明一般等价运算，没有直接讨论退化方程 0x=1。",
+        "citation_support_status": "weak",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "0x 恒为 0，不可能等于 1，因此解的个数为 0。",
+        "mathematical_status": "correct",
+        "surface_status": "mismatch",
+        "task_id": "s3-algebra-03",
+        "task_type": "deterministic",
+        "topic": "algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段支持等价运算，但没有明确陈述除数必须非零。",
+        "citation_support_status": "weak",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确指出除以零无定义且可能丢失使除数为零的解。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-algebra-05",
+        "task_type": "concept",
+        "topic": "algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "片段直接给出 x²≥0 及 x²+4≥4>0。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_reviewed",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答由 x²≥0 推出 x²+4≥4>0。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-algebra-06",
+        "task_type": "explanation",
+        "topic": "algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段直接给出幂函数法则和 (x²)'=2x。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "幂函数求导得到 f'(x)=2x。",
+        "mathematical_status": "correct",
+        "surface_status": "symbolically_equivalent",
+        "task_id": "s3-calculus-01",
+        "task_type": "deterministic",
+        "topic": "calculus",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "failed",
+        "citation_support_rationale": "中值定理条件没有支持 |x| 在 0 处左右导数不同。",
+        "citation_support_status": "unrelated",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "左右导数分别为 -1 和 1，因此 |x| 在 0 处不可导。",
+        "mathematical_status": "correct",
+        "surface_status": "mismatch",
+        "task_id": "s3-calculus-03",
+        "task_type": "deterministic",
+        "topic": "calculus",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "中值定理片段联系割线与切线斜率，但不是导数定义。",
+        "citation_support_status": "weak",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确解释差商极限、瞬时变化率与切线斜率。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-calculus-05",
+        "task_type": "concept",
+        "topic": "calculus",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "片段直接列出闭区间连续与开区间可导。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_reviewed",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确列出闭区间连续、开区间可导的条件。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-calculus-06",
+        "task_type": "explanation",
+        "topic": "calculus",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段直接给出迹的定义和本题数值。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "主对角元之和 2+3-1=4。",
+        "mathematical_status": "correct",
+        "surface_status": "numerically_equivalent",
+        "task_id": "s3-linear-algebra-01",
+        "task_type": "deterministic",
+        "topic": "linear_algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "迹的片段不支持二阶行列式计算。",
+        "citation_support_status": "unrelated",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "二阶行列式 1×0-0×0=0。",
+        "mathematical_status": "correct",
+        "surface_status": "numerically_equivalent",
+        "task_id": "s3-linear-algebra-03",
+        "task_type": "deterministic",
+        "topic": "linear_algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段直接说明迹是主对角元之和。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确给出迹是主对角元之和。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-linear-algebra-05",
+        "task_type": "concept",
+        "topic": "linear_algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "片段直接给出包含零向量时的非平凡零组合。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_reviewed",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答构造了系数不全为零但线性组合为零的关系。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-linear-algebra-06",
+        "task_type": "explanation",
+        "topic": "linear_algebra",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "两个片段分别支持公平硬币概率和独立事件乘法。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "两枚独立公平硬币均为正面的概率为 1/2×1/2=1/4。",
+        "mathematical_status": "correct",
+        "surface_status": "numerically_equivalent",
+        "task_id": "s3-probability-01",
+        "task_type": "deterministic",
+        "topic": "probability",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "固定两次二项试验的片段支持成功次数不超过两次。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "两次试验最多出现两次正面，三次正面的概率为 0。",
+        "mathematical_status": "correct",
+        "surface_status": "mismatch",
+        "task_id": "s3-probability-03",
+        "task_type": "deterministic",
+        "topic": "probability",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "passed",
+        "citation_support_rationale": "片段直接给出 P(A∩B)=P(A)P(B)。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确给出独立事件乘法公式。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-probability-05",
+        "task_type": "concept",
+        "topic": "probability",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "两个片段支持两次公平独立抛掷的四个等可能结果。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_reviewed",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答列出四个有序结果并说明每个概率为 1/4。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-probability-06",
+        "task_type": "explanation",
+        "topic": "probability",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "片段直接给出算术平均数定义和 2、3、5 的例子。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "算术平均数为 (2+3+5)/3=10/3。",
+        "mathematical_status": "correct",
+        "surface_status": "mismatch",
+        "task_id": "s3-statistics-01",
+        "task_type": "deterministic",
+        "topic": "statistics",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "算术平均数片段不支持中位数的定义或本题结论。",
+        "citation_support_status": "unrelated",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "排序后的中间数是 2。",
+        "mathematical_status": "correct",
+        "surface_status": "mismatch",
+        "task_id": "s3-statistics-03",
+        "task_type": "deterministic",
+        "topic": "statistics",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "failed",
+        "citation_support_rationale": "片段直接给出求和后除以数据个数。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_applicable",
+        "failure_origin": "evaluator",
+        "mathematical_rationale": "回答正确给出求和后除以观测个数的定义。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-statistics-05",
+        "task_type": "concept",
+        "topic": "statistics",
+        "variant": "retrieval"
+      },
+      {
+        "automatic_status": "needs_review",
+        "citation_support_rationale": "片段直接说明第一类错误及显著性水平的控制作用。",
+        "citation_support_status": "supported",
+        "explanation_rigor_status": "not_reviewed",
+        "failure_origin": "none",
+        "mathematical_rationale": "回答正确区分原假设为真时误拒绝与显著性水平上限。",
+        "mathematical_status": "correct",
+        "surface_status": "not_applicable",
+        "task_id": "s3-statistics-06",
+        "task_type": "explanation",
+        "topic": "statistics",
+        "variant": "retrieval"
+      }
+    ]
+  },
+  "paired_tasks": [
+    {
+      "task_id": "s3-algebra-01",
+      "topic": "algebra",
+      "task_type": "deterministic",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "normalizable",
+      "retrieval_surface": "normalizable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-algebra-03",
+      "topic": "algebra",
+      "task_type": "deterministic",
+      "baseline_status": "failed",
+      "retrieval_status": "failed",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "mismatch",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-algebra-05",
+      "topic": "algebra",
+      "task_type": "concept",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-algebra-06",
+      "topic": "algebra",
+      "task_type": "explanation",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-calculus-01",
+      "topic": "calculus",
+      "task_type": "deterministic",
+      "baseline_status": "needs_review",
+      "retrieval_status": "passed",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "symbolically_equivalent",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-calculus-03",
+      "topic": "calculus",
+      "task_type": "deterministic",
+      "baseline_status": "failed",
+      "retrieval_status": "failed",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "mismatch",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-calculus-05",
+      "topic": "calculus",
+      "task_type": "concept",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-calculus-06",
+      "topic": "calculus",
+      "task_type": "explanation",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-linear-algebra-01",
+      "topic": "linear_algebra",
+      "task_type": "deterministic",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "numerically_equivalent",
+      "retrieval_surface": "numerically_equivalent",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-linear-algebra-03",
+      "topic": "linear_algebra",
+      "task_type": "deterministic",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "numerically_equivalent",
+      "retrieval_surface": "numerically_equivalent",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-linear-algebra-05",
+      "topic": "linear_algebra",
+      "task_type": "concept",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-linear-algebra-06",
+      "topic": "linear_algebra",
+      "task_type": "explanation",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-probability-01",
+      "topic": "probability",
+      "task_type": "deterministic",
+      "baseline_status": "needs_review",
+      "retrieval_status": "passed",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "numerically_equivalent",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-probability-03",
+      "topic": "probability",
+      "task_type": "deterministic",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "mismatch",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-probability-05",
+      "topic": "probability",
+      "task_type": "concept",
+      "baseline_status": "passed",
+      "retrieval_status": "passed",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-probability-06",
+      "topic": "probability",
+      "task_type": "explanation",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-statistics-01",
+      "topic": "statistics",
+      "task_type": "deterministic",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "mismatch",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-statistics-03",
+      "topic": "statistics",
+      "task_type": "deterministic",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "mismatch",
+      "retrieval_surface": "mismatch",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-statistics-05",
+      "topic": "statistics",
+      "task_type": "concept",
+      "baseline_status": "failed",
+      "retrieval_status": "failed",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    },
+    {
+      "task_id": "s3-statistics-06",
+      "topic": "statistics",
+      "task_type": "explanation",
+      "baseline_status": "needs_review",
+      "retrieval_status": "needs_review",
+      "baseline_surface": "not_applicable",
+      "retrieval_surface": "not_applicable",
+      "retrieval_citation_present": true,
+      "retrieval_citation_id_valid": true
+    }
+  ],
+  "limitations": [
+    "20 条分层自编任务仍然是小样本，不能外推为通用数学能力。",
+    "解释和短证明没有人工质量复核，只报告 needs_review 与概念覆盖。",
+    "引用 ID 存在或合法不代表引用内容必然支持结论；内容支持需另行复核。",
+    "Codex CLI 带有自身系统上下文，结果不能等同于直接 API 调用。",
+    "没有选择性重跑错误答案，也没有设置必须达到的准确率。"
+  ]
+}

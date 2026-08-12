@@ -67,7 +67,18 @@ def render_prompt(
 ) -> RenderedPrompt:
     """把隔离后的任务输入、可选检索上下文和 JSON Schema 填入模板。"""
     schema_text = json.dumps(template.output_schema, ensure_ascii=False, indent=2)
-    task_text = json.dumps(build_prompt_input(record), ensure_ascii=False, indent=2)
+    # 阶段二记录使用 difficulty，阶段三 v2 使用 basic/advanced/confusable；两者都只
+    # 暴露题目元数据，verification、参考答案和预期来源不会进入模型输入。
+    if {"id", "topic", "difficulty", "question"}.issubset(record):
+        safe_task_input = {
+            "task_id": record["id"],
+            "topic": record["topic"],
+            "difficulty": record["difficulty"],
+            "question": record["question"],
+        }
+    else:
+        safe_task_input = build_prompt_input(record)
+    task_text = json.dumps(safe_task_input, ensure_ascii=False, indent=2)
     if "{{OUTPUT_SCHEMA}}" not in template.system_template:
         raise ValueError("system.txt 缺少 {{OUTPUT_SCHEMA}} 占位符。")
     if "{{TASK_INPUT}}" not in template.user_template:

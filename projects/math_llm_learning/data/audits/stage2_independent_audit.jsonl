@@ -1,0 +1,20 @@
+{"task_id":"s2-task-001","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"x=3 正确，原评测器只因句末中文标点判错。"}}
+{"task_id":"s2-task-001","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"x=3 正确，所引方程片段直接支持求解过程。"}}
+{"task_id":"s2-task-002","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"回答给出 x²≥0 与 x²+4≥4>0，数学结论完整；旧关键词没有覆盖符号表达。"}}
+{"task_id":"s2-task-002","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"回答与教材片段都直接给出平方非负和严格为正的结论。"}}
+{"task_id":"s2-task-003","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"f'(x)=2x 正确，旧评测器没有去除函数标签和句末标点。"}}
+{"task_id":"s2-task-003","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"幂函数求导片段直接支持 f'(x)=2x。"}}
+{"task_id":"s2-task-004","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"none","citation_support_status":"not_reviewed","rationale":"回答正确列出闭区间连续、开区间可导及非退化区间。"}}
+{"task_id":"s2-task-004","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"none","citation_support_status":"supported","rationale":"引用片段明确支持中值定理条件。"}}
+{"task_id":"s2-task-005","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"2+3-1=4 的计算正确；旧评测器要求答案必须只有 4。"}}
+{"task_id":"s2-task-005","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"迹的定义片段直接支持对角元求和。"}}
+{"task_id":"s2-task-006","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"明确构造了系数不全为零且线性组合为零的关系；旧关键词未接受非平凡等同义表达。"}}
+{"task_id":"s2-task-006","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"引用片段直接支持包含零向量导致线性相关的构造。"}}
+{"task_id":"s2-task-007","variant":"baseline","audit_pass_2":{"mathematical_status":"incorrect","failure_origin":"model","citation_support_status":"not_reviewed","rationale":"题目只抛掷两枚硬币一次，回答又额外重复两次并给出 1/16，误读了实验。"}}
+{"task_id":"s2-task-007","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"回答给出 1/4；旧评测器因解释文本多于短参考答案而失败。"}}
+{"task_id":"s2-task-008","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"用独立性和条件概率正确推出乘法公式；旧关键词只做表面覆盖。"}}
+{"task_id":"s2-task-008","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"主要引用直接支持独立事件乘法公式；硬币例子是辅助证据。"}}
+{"task_id":"s2-task-009","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"not_reviewed","rationale":"10/3 计算正确；旧评测器无法从推导式中识别最终数值。"}}
+{"task_id":"s2-task-009","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"evaluator","citation_support_status":"supported","rationale":"教材片段直接支持平均数定义与本题计算。"}}
+{"task_id":"s2-task-010","variant":"baseline","audit_pass_2":{"mathematical_status":"correct","failure_origin":"none","citation_support_status":"not_reviewed","rationale":"正确区分了显著性水平、长期误拒率与原假设为真概率。"}}
+{"task_id":"s2-task-010","variant":"retrieval","audit_pass_2":{"mathematical_status":"correct","failure_origin":"none","citation_support_status":"supported","rationale":"引用片段直接支持第一类错误和显著性水平的关系。"}}
