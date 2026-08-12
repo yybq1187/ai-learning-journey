@@ -47,7 +47,6 @@
     },
     "citations": {
       "type": "array",
-      "uniqueItems": true,
       "items": {
         "type": "string",
         "minLength": 1
@@ -56,7 +55,6 @@
     "tool_evidence_ids": {
       "type": "array",
       "maxItems": 1,
-      "uniqueItems": true,
       "items": {
         "type": "string",
         "minLength": 1

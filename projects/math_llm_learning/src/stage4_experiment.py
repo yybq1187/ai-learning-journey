@@ -161,6 +161,7 @@ def build_freeze_manifest(
         PROJECT_ROOT / "src" / "stage4_experiment.py",
         PROJECT_ROOT / "src" / "stage4_prompting.py",
         PROJECT_ROOT / "src" / "controlled_math_tools.py",
+        PROJECT_ROOT / "src" / "codex_cli.py",
     ]
     file_hashes = {
         path.relative_to(PROJECT_ROOT).as_posix(): _sha256(path) for path in tracked_paths
