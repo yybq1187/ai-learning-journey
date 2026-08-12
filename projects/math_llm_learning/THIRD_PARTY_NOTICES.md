@@ -46,3 +46,11 @@
 - 选择的许可：[CC BY-SA 3.0 United States](https://creativecommons.org/licenses/by-sa/3.0/us/)
 - 许可出处：[Free Math Texts: license and source](https://hefferon.net/source.html)
 - 改动：英文短摘、中文翻译、压缩，并加入与当前任务直接相关的最小示例或理由。
+
+## 阶段五 evidence-unit 侧车说明
+
+在阶段五中，我没有改写或替换前述 40 条固定教材片段。我为每个 `source_id` 建立了
+两个双语 `evidence_unit_id`，每个单元都是对应 `text_zh` 与 `text_en` 的连续子串，
+用途是把“引用了哪个来源”进一步细化为“引用了来源中的哪一小段”。OpenStax 与
+Hefferon 的侧车数据仍分文件保存，并分别继承原片段的许可证；这种细分不改变版权、
+作者、官方链接、章节定位或改写说明。运行时不会重新抓取网页。
