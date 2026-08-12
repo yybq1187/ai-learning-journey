@@ -1,7 +1,7 @@
 {
   "title": "阶段四固定评测实验冻结清单",
   "experiment_id": "stage4-codex-terra-fixed-v1",
-  "implementation_commit": "c30cb00666e08754bbd7f1cea3310b328822f8a2",
+  "implementation_commit": "cdeec3823d222800d194c4175cd5a1b39f83bf09",
   "model": "gpt-5.6-terra",
   "execution_backend": "codex_cli",
   "reasoning_effort": "low",
@@ -24,18 +24,19 @@
     "data/stage4_retrieval_expectations.json": "56ae0dca6cd1b9d863f0a3f23a60416e895ba9c67c9793344263669b40c806e4",
     "data/stage4_tool_contracts.json": "5e119cb944411dd653c410c4d282b767f5ab9ba82166400c266f88da2f361f2c",
     "data/splits/math_tasks_v2_holdout.jsonl": "86bf50b02f772ecc5090d2d0bc72a3065a8ecc5f2d5c7319a55c93fb3f63f030",
-    "schemas/math_answer_v2.schema.json": "313273be4f8dcb341f70d7446be15b1be4fbc23a2186182bf2284f8a335d01a6",
+    "schemas/math_answer_v2.schema.json": "c1d94cfde0e75695cd8606b92033d0228680d28ebb475c4c6ace1e3541f62cfe",
     "src/stage4_evaluation.py": "09f8ca078a3cc0fc386847903c29ba65efd4714a17be23a9d029598ce2372ded",
-    "src/stage4_experiment.py": "cc717fe5ce2a6df6f7879813a206777926151fa290f01391f2f56c9c8e365ba4",
+    "src/stage4_experiment.py": "90d79cf4112f2720e9a8fd0b6fc64276c2706ea5dbd63ca231a63da7f39c3087",
     "src/stage4_prompting.py": "36c0306674e40a8518c0f46d8af819ccd5d76147d51d8a6caf2d96ab0a98ecb5",
-    "src/controlled_math_tools.py": "65151798305d01172f28cd6f78f0706b0ca43bc4f345b08b5a633293587417a8"
+    "src/controlled_math_tools.py": "65151798305d01172f28cd6f78f0706b0ca43bc4f345b08b5a633293587417a8",
+    "src/codex_cli.py": "fd10042e7a930eda262d3dab18a45b7b156a877f85a1ec15318e87be1fe75fc8"
   },
   "items": [
     {
       "task_id": "s3-algebra-10",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "ded954c6d3c25290",
+      "prompt_fingerprint": "a774e3bac8a2492c",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-algebra-linear-equation",
@@ -47,7 +48,7 @@
       "task_id": "s3-algebra-10",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "4644e869d6648fde",
+      "prompt_fingerprint": "3e2a4858714b6bc3",
       "retrieved_source_ids": [
         "openstax-algebra-nonzero-division",
         "openstax-algebra-zero-coefficient",
@@ -63,7 +64,7 @@
       "task_id": "s3-algebra-10",
       "variant": "retrieval_tool_v2",
       "prompt_version": "math_answer_tool_v2",
-      "prompt_fingerprint": "3b301d85c0016329",
+      "prompt_fingerprint": "c17e142bafade983",
       "retrieved_source_ids": [
         "openstax-algebra-nonzero-division",
         "openstax-algebra-zero-coefficient",
@@ -81,7 +82,7 @@
       "task_id": "s3-algebra-11",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "7cd695c55b0252ed",
+      "prompt_fingerprint": "07ae7893121c7916",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-algebra-zero-product"
@@ -92,7 +93,7 @@
       "task_id": "s3-algebra-11",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "b5958607ef4be5cf",
+      "prompt_fingerprint": "35db5cd1a466b57b",
       "retrieved_source_ids": [
         "openstax-algebra-zero-coefficient",
         "openstax-algebra-equivalent-operations",
@@ -107,7 +108,7 @@
       "task_id": "s3-algebra-12",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "a6918e6d731d8f4c",
+      "prompt_fingerprint": "e4b92ea8e8ae99cc",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-algebra-nonzero-division"
@@ -118,7 +119,7 @@
       "task_id": "s3-algebra-12",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "10be7f1ac37c0657",
+      "prompt_fingerprint": "9bacfea1a06e9069",
       "retrieved_source_ids": [
         "openstax-algebra-nonzero-division",
         "openstax-algebra-equivalent-operations",
@@ -133,7 +134,7 @@
       "task_id": "s3-calculus-10",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "4d78ee805ba2eb55",
+      "prompt_fingerprint": "d01fb45d7e6fd6c8",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-calculus-rational-power-rule",
@@ -145,7 +146,7 @@
       "task_id": "s3-calculus-10",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "e464597417d9faf2",
+      "prompt_fingerprint": "7b9eaa7542ec71ff",
       "retrieved_source_ids": [
         "openstax-calculus-rational-power-rule",
         "openstax-calculus-derivative-definition",
@@ -161,7 +162,7 @@
       "task_id": "s3-calculus-10",
       "variant": "retrieval_tool_v2",
       "prompt_version": "math_answer_tool_v2",
-      "prompt_fingerprint": "d7dc670a4c880890",
+      "prompt_fingerprint": "488d89e395b25095",
       "retrieved_source_ids": [
         "openstax-calculus-rational-power-rule",
         "openstax-calculus-derivative-definition",
@@ -179,7 +180,7 @@
       "task_id": "s3-calculus-11",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "3bc38c8962873a75",
+      "prompt_fingerprint": "7b555b16c258a0b8",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-calculus-critical-points"
@@ -190,7 +191,7 @@
       "task_id": "s3-calculus-11",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "fe81dd8c65a7b35f",
+      "prompt_fingerprint": "ba1a551296c19ce8",
       "retrieved_source_ids": [
         "openstax-calculus-critical-points",
         "openstax-calculus-differentiable-continuous",
@@ -205,7 +206,7 @@
       "task_id": "s3-calculus-12",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "e1995ace9f3dff5d",
+      "prompt_fingerprint": "b9535f923f5d0971",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-calculus-rolle-theorem",
@@ -217,7 +218,7 @@
       "task_id": "s3-calculus-12",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "c2c0343f221d0900",
+      "prompt_fingerprint": "b76c3bcbc0129e85",
       "retrieved_source_ids": [
         "openstax-calculus-rolle-theorem",
         "openstax-calculus-mvt-conditions",
@@ -233,7 +234,7 @@
       "task_id": "s3-linear-algebra-10",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "3d727a7b1b9106ab",
+      "prompt_fingerprint": "5243f9a30146338d",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "hefferon-linear-algebra-dot-product"
@@ -244,7 +245,7 @@
       "task_id": "s3-linear-algebra-10",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "0b8af121b9281b43",
+      "prompt_fingerprint": "d4de233d97d8058e",
       "retrieved_source_ids": [
         "hefferon-linear-algebra-dot-product",
         "openstax-statistics-weighted-mean",
@@ -259,7 +260,7 @@
       "task_id": "s3-linear-algebra-10",
       "variant": "retrieval_tool_v2",
       "prompt_version": "math_answer_tool_v2",
-      "prompt_fingerprint": "14a230fadae99f57",
+      "prompt_fingerprint": "70b6286c5cd2636b",
       "retrieved_source_ids": [
         "hefferon-linear-algebra-dot-product",
         "openstax-statistics-weighted-mean",
@@ -276,7 +277,7 @@
       "task_id": "s3-linear-algebra-11",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "96811b83b33996b8",
+      "prompt_fingerprint": "454de40e7f3c4e6a",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "hefferon-linear-algebra-rank-nullity"
@@ -287,7 +288,7 @@
       "task_id": "s3-linear-algebra-11",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "b07a4a6a43a4beae",
+      "prompt_fingerprint": "d16a14be6ee7b6dd",
       "retrieved_source_ids": [
         "hefferon-linear-algebra-rank-nullity",
         "hefferon-linear-algebra-determinant-two-by-two",
@@ -302,7 +303,7 @@
       "task_id": "s3-linear-algebra-12",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "d96accb190e34a4c",
+      "prompt_fingerprint": "0d9735b373bc8ba9",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "hefferon-linear-algebra-invertible-columns"
@@ -313,7 +314,7 @@
       "task_id": "s3-linear-algebra-12",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "554164cefe6bcc99",
+      "prompt_fingerprint": "b2062d2952644123",
       "retrieved_source_ids": [
         "hefferon-linear-algebra-invertible-columns",
         "hefferon-linear-algebra-basis",
@@ -328,7 +329,7 @@
       "task_id": "s3-probability-10",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "7c33016c9174af84",
+      "prompt_fingerprint": "7a750f2515f14625",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-probability-sample-space"
@@ -339,7 +340,7 @@
       "task_id": "s3-probability-10",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "c62f725aa3088d3b",
+      "prompt_fingerprint": "01365d43de7c2665",
       "retrieved_source_ids": [
         "openstax-probability-sample-space",
         "openstax-probability-binomial-coin",
@@ -354,7 +355,7 @@
       "task_id": "s3-probability-10",
       "variant": "retrieval_tool_v2",
       "prompt_version": "math_answer_tool_v2",
-      "prompt_fingerprint": "7f6c15c9372c9df9",
+      "prompt_fingerprint": "af02e3073a7cdc6d",
       "retrieved_source_ids": [
         "openstax-probability-sample-space",
         "openstax-probability-binomial-coin",
@@ -371,7 +372,7 @@
       "task_id": "s3-probability-11",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "eac8a2cb7305eafe",
+      "prompt_fingerprint": "8fea5cc06c078917",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-probability-total-probability"
@@ -382,7 +383,7 @@
       "task_id": "s3-probability-11",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "b74cf34a1c05ca34",
+      "prompt_fingerprint": "14c24bdef30ec2d2",
       "retrieved_source_ids": [
         "openstax-probability-total-probability",
         "openstax-probability-independent-product",
@@ -397,7 +398,7 @@
       "task_id": "s3-probability-12",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "23a9eda767610c37",
+      "prompt_fingerprint": "8409463f36f5d41a",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-probability-continuous-point"
@@ -408,7 +409,7 @@
       "task_id": "s3-probability-12",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "0232bd27e90ab029",
+      "prompt_fingerprint": "ce0abf5c0e699af3",
       "retrieved_source_ids": [
         "openstax-probability-continuous-point",
         "openstax-probability-sample-space",
@@ -423,7 +424,7 @@
       "task_id": "s3-statistics-10",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "4a9a7e4c36eec0b0",
+      "prompt_fingerprint": "5709c3a29e01025f",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-statistics-weighted-mean"
@@ -434,7 +435,7 @@
       "task_id": "s3-statistics-10",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "ffc23962438121f1",
+      "prompt_fingerprint": "e14970a8f169898c",
       "retrieved_source_ids": [
         "openstax-statistics-weighted-mean",
         "openstax-statistics-arithmetic-mean",
@@ -449,7 +450,7 @@
       "task_id": "s3-statistics-10",
       "variant": "retrieval_tool_v2",
       "prompt_version": "math_answer_tool_v2",
-      "prompt_fingerprint": "d2e56fe035c26c35",
+      "prompt_fingerprint": "eafe5fb1c2695ff9",
       "retrieved_source_ids": [
         "openstax-statistics-weighted-mean",
         "openstax-statistics-arithmetic-mean",
@@ -466,7 +467,7 @@
       "task_id": "s3-statistics-11",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "ffa5f8d5d5bce18d",
+      "prompt_fingerprint": "fb3589bcf79b2b15",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-statistics-confidence-coverage"
@@ -477,7 +478,7 @@
       "task_id": "s3-statistics-11",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "833673993353bd6f",
+      "prompt_fingerprint": "1e3000552fcd4cb3",
       "retrieved_source_ids": [
         "openstax-statistics-confidence-coverage",
         "openstax-statistics-type-one-error",
@@ -492,7 +493,7 @@
       "task_id": "s3-statistics-12",
       "variant": "baseline_v2",
       "prompt_version": "math_answer_v2",
-      "prompt_fingerprint": "72d38b17b9c522c6",
+      "prompt_fingerprint": "76a93a1d34dc2cf5",
       "retrieved_source_ids": [],
       "expected_source_ids": [
         "openstax-statistics-correlation-causation"
@@ -503,7 +504,7 @@
       "task_id": "s3-statistics-12",
       "variant": "retrieval_v2",
       "prompt_version": "math_answer_rag_v2",
-      "prompt_fingerprint": "4e8b08c764c5dfc2",
+      "prompt_fingerprint": "f4c5b96ed8aaa6c3",
       "retrieved_source_ids": [
         "openstax-statistics-correlation-causation",
         "hefferon-linear-algebra-scalar-multiple-dependent",
@@ -517,5 +518,5 @@
   ],
   "evaluation_positioning": "这 15 条任务在阶段四设计期间已经可见，因此称为固定评测集，不作为严格盲测泛化证据。",
   "retry_policy": "每个计划键只允许一个初始调用；任何已记录状态在 resume 时都跳过。",
-  "manifest_fingerprint": "1d902672ee8d66de137045f4fb71f058ed471d0eac97d26b93eed4124133a71a"
+  "manifest_fingerprint": "7e9830c6bc78537507e049b491df7a08e4e1d3c4acb1f2ff64c222b83fbbe8db"
 }
