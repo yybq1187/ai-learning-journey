@@ -53,7 +53,8 @@ with results_tab:
         metrics[1].metric("冻结实验项", f"{summary['record_count']}/50")
         metrics[2].metric("调用成功", f"{summary['call_success_count']}/50")
         metrics[3].metric("模型", summary["configuration"]["model"])
-        metrics[4].metric("BM25 Recall@3", "18/20")
+        source_recall = summary.get("source_level_retrieval_recall_at_3", summary["retrieval_recall_at_3"])
+        metrics[4].metric("BM25 Recall@3", f"{source_recall['numerator']}/{source_recall['denominator']}")
         metrics[5].metric("解释复核", "未进行")
 
         filter_columns = st.columns(3)

@@ -93,7 +93,8 @@ def build_notebook() -> nbformat.NotebookNode:
         nbformat.v4.new_markdown_cell("## BM25、引用机械检查与 AI 辅助支持审核"),
         nbformat.v4.new_code_cell(
             "print('冻结前开发/校准 Recall@3:', artifact['pre_freeze_retrieval']['recall_at_3'])\n"
-            "print('正式 evaluation Recall@3:', summary['retrieval_recall_at_3'])\n"
+            "print('正式 evaluation source-level Recall@3:', summary['source_level_retrieval_recall_at_3'])\n"
+            "print('历史字段说明:', summary['historical_retrieval_field_note'])\n"
             "citation_rows=[]\n"
             "for variant in ['retrieval_v3','retrieval_tool_v3']:\n"
             "    stats=summary['variants'][variant]\n"

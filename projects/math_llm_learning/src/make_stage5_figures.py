@@ -227,7 +227,8 @@ def build_figures() -> list[Path]:
     paths.append(_save(fig, "stage5_tool_diagnostics.png"))
 
     # 图 5：检索、引用机械检查和非独立支持审核保持分列，而不是合并为“引用正确率”。
-    retrieval = summary["retrieval_recall_at_3"]
+    # 使用真正由冻结 Top-3 上下文计算的 source-level Recall，而不是历史引用行为字段。
+    retrieval = summary["source_level_retrieval_recall_at_3"]
     retrieval_rows = [row for row in rows if row["variant"] != "baseline_v3"]
     citation_metrics = []
     for key in ("citation_source_retrieved", "citation_unit_provided"):

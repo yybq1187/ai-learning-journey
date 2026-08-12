@@ -18,6 +18,7 @@ from audit_stage5_citations import build_reviews, validate_reviews
 from replay_stage4_with_v3 import build_replay
 from stage5_experiment import DEFAULT_PUBLIC_RESULTS
 from stage5_posthoc_diagnostics import build_diagnostic
+from sanitize_stage5_public import REMOVED_KEYS, sanitize_rows, source_level_recall_at_3
 
 
 class StageFiveResultAnalysisTests(unittest.TestCase):
@@ -45,6 +46,23 @@ class StageFiveResultAnalysisTests(unittest.TestCase):
         self.assertEqual(0, report["model_calls"])
         self.assertFalse(report["raw_logs_read"])
         self.assertFalse(report["replaces_frozen_metrics"])
+
+    def test_public_redaction_removes_internal_concept_group_ids(self) -> None:
+        sanitized = sanitize_rows(self.rows)
+        serialized = json.dumps(sanitized, ensure_ascii=False)
+        self.assertTrue(all(key not in serialized for key in REMOVED_KEYS))
+        self.assertEqual(50, len(sanitized))
+        self.assertEqual(
+            [row["evaluation"].get("typed_answer_passed") for row in self.rows],
+            [row["evaluation"].get("typed_answer_passed") for row in sanitized],
+        )
+
+    def test_source_level_recall_uses_retrieved_contexts(self) -> None:
+        metric = source_level_recall_at_3(self.rows)
+        self.assertEqual(18, metric["numerator"])
+        self.assertEqual(20, metric["denominator"])
+        self.assertTrue(metric["created_after_result_inspection"])
+        self.assertFalse(metric["replaces_frozen_model_metrics"])
 
 
 if __name__ == "__main__":

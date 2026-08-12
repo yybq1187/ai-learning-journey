@@ -525,7 +525,9 @@
     "request_id_included": false,
     "reference_values_included": false,
     "expected_source_ids_included": false,
-    "local_diagnostic_paths_included": false
+    "local_diagnostic_paths_included": false,
+    "concept_group_definitions_included": false,
+    "concept_group_ids_included": false
   },
   "limitations": [
     "60 条任务和 20 条正式任务均为自编小样本，不是通用数学基准。",
@@ -535,5 +537,14 @@
     "引用 ID 与 evidence unit 合法不等于内容一定支持模型结论。",
     "Codex CLI 带有自身系统上下文，结果不能等同于直接 API 请求。",
     "没有选择性重跑，也没有为达到指标而在结果后修改冻结规则。"
-  ]
+  ],
+  "source_level_retrieval_recall_at_3": {
+    "numerator": 18,
+    "denominator": 20,
+    "ratio": 0.9,
+    "calculation": "retrieval_v3 Top-3 source 与冻结 expected_source_ids 是否有交集",
+    "created_after_result_inspection": true,
+    "replaces_frozen_model_metrics": false
+  },
+  "historical_retrieval_field_note": "原 retrieval_recall_at_3 字段实现统计 citation_expected_relevant；本次恰好同为 18/20。source_level_retrieval_recall_at_3 才按冻结 BM25 Top-3 上下文计算。"
 }
