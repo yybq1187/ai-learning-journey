@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "math_answer_v2.schema.json",
+  "title": "阶段四短答案优先的数学回答结构",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "short_answer",
+    "explanation",
+    "knowledge_points",
+    "confidence",
+    "needs_review",
+    "citations",
+    "tool_evidence_ids"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "short_answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1600
+    },
+    "knowledge_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "citations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tool_evidence_ids": {
+      "type": "array",
+      "maxItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
