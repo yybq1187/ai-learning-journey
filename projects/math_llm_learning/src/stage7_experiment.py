@@ -161,7 +161,7 @@ def freeze_paths() -> list[Path]:
         PROJECT_ROOT / "data" / "stage7_task_claim_contracts.json",
     ]
     paths += [PROJECT_ROOT / "schemas" / "math_answer_v5.schema.json"] + [
-        PROJECT_ROOT / "src" / name for name in ("task_data_v5.py", "structured_output_v5.py", "stage7_prompting.py", "stage7_retrieval.py", "evaluation_v5.py", "stage7_event_store.py", "stage7_experiment.py")
+        PROJECT_ROOT / "src" / name for name in ("build_stage7_dataset.py", "build_stage7_claim_corpus.py", "task_data_v5.py", "structured_output_v5.py", "stage7_prompting.py", "stage7_retrieval.py", "evaluation_v5.py", "stage7_event_store.py", "stage7_experiment.py", "stage7_reporting.py")
     ]
     for version in ("math_answer_v5", "math_answer_bm25_v5", "math_answer_hybrid_v5"):
         paths += [PROJECT_ROOT / "prompts" / version / "system.txt", PROJECT_ROOT / "prompts" / version / "user_template.txt"]
@@ -206,6 +206,10 @@ def validate_manifest() -> list[str]:
     for relative, digest in stored.get("file_sha256", {}).items():
         path = PROJECT_ROOT / relative
         if not path.is_file() or _sha(path) != digest: errors.append(f"冻结文件哈希失效：{relative}")
+    model_root = PROJECT_ROOT / "artifacts" / "stage7_models"
+    for relative, digest in stored.get("embedding_cache_file_sha256", {}).items():
+        path = model_root / relative
+        if not path.is_file() or _sha(path) != digest: errors.append(f"embedding 缓存哈希失效：{relative}")
     if stored.get("planned_call_count") != 60: errors.append("计划项不是 60。")
     return errors
 
