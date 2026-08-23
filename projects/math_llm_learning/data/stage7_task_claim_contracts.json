@@ -1,0 +1,962 @@
+{
+  "s7-dev-algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-8872"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8872"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8872"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8872#u1",
+      "s7-fact-8872#u2"
+    ]
+  },
+  "s7-dev-algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-8877"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8877"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8877"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8877#u1",
+      "s7-fact-8877#u2"
+    ]
+  },
+  "s7-dev-algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8717"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8717"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8717"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8717#u1",
+      "s7-fact-8717#u2"
+    ]
+  },
+  "s7-dev-algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-8171"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8171"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8171"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8171#u1",
+      "s7-fact-8171#u2"
+    ]
+  },
+  "s7-dev-calculus-03": {
+    "expected_claim_ids": [
+      "s7-claim-8271"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8271"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8271"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8271#u1",
+      "s7-fact-8271#u2"
+    ]
+  },
+  "s7-dev-calculus-04": {
+    "expected_claim_ids": [
+      "s7-claim-8577"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8577"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8577"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8577#u1",
+      "s7-fact-8577#u2"
+    ]
+  },
+  "s7-dev-calculus-01": {
+    "expected_claim_ids": [
+      "s7-claim-8097"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8097"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8097"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8097#u1",
+      "s7-fact-8097#u2"
+    ]
+  },
+  "s7-dev-calculus-02": {
+    "expected_claim_ids": [
+      "s7-claim-8860"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8860"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8860"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8860#u1",
+      "s7-fact-8860#u2"
+    ]
+  },
+  "s7-dev-linear_algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-8002"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8002"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8002"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8002#u1",
+      "s7-fact-8002#u2"
+    ]
+  },
+  "s7-dev-linear_algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-8103"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8103"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8103"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8103#u1",
+      "s7-fact-8103#u2"
+    ]
+  },
+  "s7-dev-linear_algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8805"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8805"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8805"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8805#u1",
+      "s7-fact-8805#u2"
+    ]
+  },
+  "s7-dev-linear_algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-8201"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8201"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8201"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8201#u1",
+      "s7-fact-8201#u2"
+    ]
+  },
+  "s7-dev-probability-03": {
+    "expected_claim_ids": [
+      "s7-claim-7899"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7899"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7899"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7899#u1",
+      "s7-fact-7899#u2"
+    ]
+  },
+  "s7-dev-probability-04": {
+    "expected_claim_ids": [
+      "s7-claim-8552"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8552"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8552"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8552#u1",
+      "s7-fact-8552#u2"
+    ]
+  },
+  "s7-dev-probability-01": {
+    "expected_claim_ids": [
+      "s7-claim-8182"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8182"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8182"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8182#u1",
+      "s7-fact-8182#u2"
+    ]
+  },
+  "s7-dev-probability-02": {
+    "expected_claim_ids": [
+      "s7-claim-8869"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8869"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8869"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8869#u1",
+      "s7-fact-8869#u2"
+    ]
+  },
+  "s7-dev-statistics-03": {
+    "expected_claim_ids": [
+      "s7-claim-8119"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8119"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8119"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8119#u1",
+      "s7-fact-8119#u2"
+    ]
+  },
+  "s7-dev-statistics-04": {
+    "expected_claim_ids": [
+      "s7-claim-7901"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7901"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7901"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7901#u1",
+      "s7-fact-7901#u2"
+    ]
+  },
+  "s7-dev-statistics-01": {
+    "expected_claim_ids": [
+      "s7-claim-7783"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7783"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7783"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7783#u1",
+      "s7-fact-7783#u2"
+    ]
+  },
+  "s7-dev-statistics-02": {
+    "expected_claim_ids": [
+      "s7-claim-9040"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-9040"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-9040"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-9040#u1",
+      "s7-fact-9040#u2"
+    ]
+  },
+  "s7-cal-algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-7690"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7690"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7690"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7690#u1",
+      "s7-fact-7690#u2"
+    ]
+  },
+  "s7-cal-algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-8227"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8227"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8227"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8227#u1",
+      "s7-fact-8227#u2"
+    ]
+  },
+  "s7-cal-algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8838"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8838"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8838"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8838#u1",
+      "s7-fact-8838#u2"
+    ]
+  },
+  "s7-cal-algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-8591"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8591"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8591"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8591#u1",
+      "s7-fact-8591#u2"
+    ]
+  },
+  "s7-cal-calculus-03": {
+    "expected_claim_ids": [
+      "s7-claim-8369"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8369"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8369"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8369#u1",
+      "s7-fact-8369#u2"
+    ]
+  },
+  "s7-cal-calculus-04": {
+    "expected_claim_ids": [
+      "s7-claim-8704"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8704"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8704"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8704#u1",
+      "s7-fact-8704#u2"
+    ]
+  },
+  "s7-cal-calculus-01": {
+    "expected_claim_ids": [
+      "s7-claim-8640"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8640"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8640"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8640#u1",
+      "s7-fact-8640#u2"
+    ]
+  },
+  "s7-cal-calculus-02": {
+    "expected_claim_ids": [
+      "s7-claim-8761"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8761"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8761"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8761#u1",
+      "s7-fact-8761#u2"
+    ]
+  },
+  "s7-cal-linear_algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-7936"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7936"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7936"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7936#u1",
+      "s7-fact-7936#u2"
+    ]
+  },
+  "s7-cal-linear_algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-8473"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8473"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8473"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8473#u1",
+      "s7-fact-8473#u2"
+    ]
+  },
+  "s7-cal-linear_algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8410"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8410"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8410"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8410#u1",
+      "s7-fact-8410#u2"
+    ]
+  },
+  "s7-cal-linear_algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-7868"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7868"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7868"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7868#u1",
+      "s7-fact-7868#u2"
+    ]
+  },
+  "s7-cal-probability-03": {
+    "expected_claim_ids": [
+      "s7-claim-8976"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8976"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8976"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8976#u1",
+      "s7-fact-8976#u2"
+    ]
+  },
+  "s7-cal-probability-04": {
+    "expected_claim_ids": [
+      "s7-claim-7697"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7697"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7697"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7697#u1",
+      "s7-fact-7697#u2"
+    ]
+  },
+  "s7-cal-probability-01": {
+    "expected_claim_ids": [
+      "s7-claim-7705"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7705"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7705"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7705#u1",
+      "s7-fact-7705#u2"
+    ]
+  },
+  "s7-cal-probability-02": {
+    "expected_claim_ids": [
+      "s7-claim-7998"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7998"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7998"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7998#u1",
+      "s7-fact-7998#u2"
+    ]
+  },
+  "s7-cal-statistics-03": {
+    "expected_claim_ids": [
+      "s7-claim-8109"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8109"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8109"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8109#u1",
+      "s7-fact-8109#u2"
+    ]
+  },
+  "s7-cal-statistics-04": {
+    "expected_claim_ids": [
+      "s7-claim-8115"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8115"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8115"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8115#u1",
+      "s7-fact-8115#u2"
+    ]
+  },
+  "s7-cal-statistics-01": {
+    "expected_claim_ids": [
+      "s7-claim-8006"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8006"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8006"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8006#u1",
+      "s7-fact-8006#u2"
+    ]
+  },
+  "s7-cal-statistics-02": {
+    "expected_claim_ids": [
+      "s7-claim-8663"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8663"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8663"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8663#u1",
+      "s7-fact-8663#u2"
+    ]
+  },
+  "s7-eval-algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-8876"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8876"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8876"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8876#u1",
+      "s7-fact-8876#u2"
+    ]
+  },
+  "s7-eval-algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-8154"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8154"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8154"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8154#u1",
+      "s7-fact-8154#u2"
+    ]
+  },
+  "s7-eval-algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8479"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8479"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8479"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8479#u1",
+      "s7-fact-8479#u2"
+    ]
+  },
+  "s7-eval-algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-7922"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7922"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7922"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7922#u1",
+      "s7-fact-7922#u2"
+    ]
+  },
+  "s7-eval-calculus-03": {
+    "expected_claim_ids": [
+      "s7-claim-8708"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8708"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8708"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8708#u1",
+      "s7-fact-8708#u2"
+    ]
+  },
+  "s7-eval-calculus-04": {
+    "expected_claim_ids": [
+      "s7-claim-8614"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8614"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8614"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8614#u1",
+      "s7-fact-8614#u2"
+    ]
+  },
+  "s7-eval-calculus-01": {
+    "expected_claim_ids": [
+      "s7-claim-8532"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8532"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8532"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8532#u1",
+      "s7-fact-8532#u2"
+    ]
+  },
+  "s7-eval-calculus-02": {
+    "expected_claim_ids": [
+      "s7-claim-9031"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-9031"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-9031"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-9031#u1",
+      "s7-fact-9031#u2"
+    ]
+  },
+  "s7-eval-linear_algebra-03": {
+    "expected_claim_ids": [
+      "s7-claim-8037"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8037"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8037"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8037#u1",
+      "s7-fact-8037#u2"
+    ]
+  },
+  "s7-eval-linear_algebra-04": {
+    "expected_claim_ids": [
+      "s7-claim-7694"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7694"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7694"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7694#u1",
+      "s7-fact-7694#u2"
+    ]
+  },
+  "s7-eval-linear_algebra-01": {
+    "expected_claim_ids": [
+      "s7-claim-8931"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8931"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8931"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8931#u1",
+      "s7-fact-8931#u2"
+    ]
+  },
+  "s7-eval-linear_algebra-02": {
+    "expected_claim_ids": [
+      "s7-claim-7731"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7731"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7731"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7731#u1",
+      "s7-fact-7731#u2"
+    ]
+  },
+  "s7-eval-probability-03": {
+    "expected_claim_ids": [
+      "s7-claim-7801"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7801"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7801"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7801#u1",
+      "s7-fact-7801#u2"
+    ]
+  },
+  "s7-eval-probability-04": {
+    "expected_claim_ids": [
+      "s7-claim-8884"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8884"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8884"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8884#u1",
+      "s7-fact-8884#u2"
+    ]
+  },
+  "s7-eval-probability-01": {
+    "expected_claim_ids": [
+      "s7-claim-8618"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8618"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8618"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8618#u1",
+      "s7-fact-8618#u2"
+    ]
+  },
+  "s7-eval-probability-02": {
+    "expected_claim_ids": [
+      "s7-claim-7799"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-7799"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-7799"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-7799#u1",
+      "s7-fact-7799#u2"
+    ]
+  },
+  "s7-eval-statistics-03": {
+    "expected_claim_ids": [
+      "s7-claim-8672"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8672"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8672"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8672#u1",
+      "s7-fact-8672#u2"
+    ]
+  },
+  "s7-eval-statistics-04": {
+    "expected_claim_ids": [
+      "s7-claim-8336"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8336"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8336"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8336#u1",
+      "s7-fact-8336#u2"
+    ]
+  },
+  "s7-eval-statistics-01": {
+    "expected_claim_ids": [
+      "s7-claim-8432"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8432"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8432"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8432#u1",
+      "s7-fact-8432#u2"
+    ]
+  },
+  "s7-eval-statistics-02": {
+    "expected_claim_ids": [
+      "s7-claim-8252"
+    ],
+    "acceptable_support_claim_ids": [
+      "s7-claim-8252"
+    ],
+    "forbidden_claim_ids": [],
+    "expected_source_ids": [
+      "s7-fact-8252"
+    ],
+    "expected_evidence_unit_ids": [
+      "s7-fact-8252#u1",
+      "s7-fact-8252#u2"
+    ]
+  }
+}

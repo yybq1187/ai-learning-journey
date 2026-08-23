@@ -54,3 +54,10 @@
 用途是把“引用了哪个来源”进一步细化为“引用了来源中的哪一小段”。OpenStax 与
 Hefferon 的侧车数据仍分文件保存，并分别继承原片段的许可证；这种细分不改变版权、
 作者、官方链接、章节定位或改写说明。运行时不会重新抓取网页。
+
+## 阶段七外部任务与本地编码模型
+
+- `data/math_tasks_v5.jsonl` 来自 `TIGER-Lab/MMLU-Pro` 的 math 类别。我固定 revision `b189ec765aa7ed75c8acfea42df31fdae71f97be` 和上游 parquet SHA-256，只做 NFKC、统一换行和首尾空白清理，不复制 `cot_content`，也不改变选项顺序。MMLU-Pro 数据集声明为 MIT 许可证。
+- `data/stage7_claim_sources.jsonl` 与 `data/stage7_evidence_units.jsonl` 是我为本项目整理的任务关联事实卡。它们根据公开题面和标准选项编写，不包含上游 cot；用途是受控检索和 claim 引用链实验，不代表独立人工证明审阅。
+- 稠密检索使用 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`，revision `a21e66302fef369bf6ef050b5dcd6936d18b681f`，模型卡声明 Apache-2.0。模型权重只保存在本地 Git 忽略缓存中，不随项目提交。
+- 阶段七请求不加载本文件前述 OpenStax/Hefferon 历史片段。代码会拒绝 `source_kind` 不是 `project_authored_math_fact` 的阶段七语料，避免混淆历史许可和当前实验边界。

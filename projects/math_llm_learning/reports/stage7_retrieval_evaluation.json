@@ -1,0 +1,2673 @@
+{
+  "task_count": 60,
+  "query_fields": [
+    "question"
+  ],
+  "top_k": 5,
+  "parameters": {
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rrf_k": 60
+  },
+  "dense_index_ms": 580,
+  "aggregate": {
+    "bm25": {
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "dense": {
+      "recall_at_5": 0.9833333333333333,
+      "mrr_at_5": 0.9555555555555555,
+      "ndcg_at_5": 0.962697658452382
+    },
+    "hybrid": {
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9791666666666666,
+      "ndcg_at_5": 0.9843601051940809
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "s7-dev-algebra-03",
+      "split": "development",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8872",
+            "s7-fact-8976",
+            "s7-fact-7694",
+            "s7-fact-7922",
+            "s7-fact-7799"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8872",
+            "s7-fact-8154",
+            "s7-fact-8838",
+            "s7-fact-7694",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8872",
+            "s7-fact-7694",
+            "s7-fact-7901",
+            "s7-fact-8838",
+            "s7-fact-8252"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-dev-algebra-04",
+      "split": "development",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8877",
+            "s7-fact-8532",
+            "s7-fact-9040",
+            "s7-fact-8479",
+            "s7-fact-8336"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8877",
+            "s7-fact-8201",
+            "s7-fact-7998",
+            "s7-fact-8037",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8877",
+            "s7-fact-7998",
+            "s7-fact-8860",
+            "s7-fact-8640",
+            "s7-fact-8369"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.2
+    },
+    {
+      "task_id": "s7-dev-algebra-01",
+      "split": "development",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8717",
+            "s7-fact-7799",
+            "s7-fact-8976",
+            "s7-fact-8640",
+            "s7-fact-8097"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8717",
+            "s7-fact-8182",
+            "s7-fact-8201",
+            "s7-fact-8037",
+            "s7-fact-8884"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8717",
+            "s7-fact-8663",
+            "s7-fact-8201",
+            "s7-fact-8182",
+            "s7-fact-8877"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.2
+    },
+    {
+      "task_id": "s7-dev-algebra-02",
+      "split": "development",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8171",
+            "s7-fact-8663",
+            "s7-fact-8182",
+            "s7-fact-8115",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8182",
+            "s7-fact-8171",
+            "s7-fact-7922",
+            "s7-fact-8884",
+            "s7-fact-8663"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8171",
+            "s7-fact-8182",
+            "s7-fact-8663",
+            "s7-fact-8037",
+            "s7-fact-9040"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-dev-calculus-03",
+      "split": "development",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8708",
+            "s7-fact-8614",
+            "s7-fact-8838"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8103",
+            "s7-fact-8708",
+            "s7-fact-8037"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8708",
+            "s7-fact-8103",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-dev-calculus-04",
+      "split": "development",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8577",
+            "s7-fact-8271",
+            "s7-fact-8708",
+            "s7-fact-7868",
+            "s7-fact-8614"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8577",
+            "s7-fact-8271",
+            "s7-fact-8369",
+            "s7-fact-8103",
+            "s7-fact-8002"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8577",
+            "s7-fact-8271",
+            "s7-fact-7868",
+            "s7-fact-8708",
+            "s7-fact-8805"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-calculus-01",
+      "split": "development",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8097",
+            "s7-fact-8640",
+            "s7-fact-7783",
+            "s7-fact-8618",
+            "s7-fact-8614"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8097",
+            "s7-fact-8640",
+            "s7-fact-8618",
+            "s7-fact-8931",
+            "s7-fact-8410"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8097",
+            "s7-fact-8640",
+            "s7-fact-8618",
+            "s7-fact-7783",
+            "s7-fact-8410"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-calculus-02",
+      "split": "development",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8860",
+            "s7-fact-8532",
+            "s7-fact-8761",
+            "s7-fact-7998",
+            "s7-fact-8976"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8860",
+            "s7-fact-8618",
+            "s7-fact-8640",
+            "s7-fact-8761",
+            "s7-fact-8877"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8860",
+            "s7-fact-8761",
+            "s7-fact-8532",
+            "s7-fact-7998",
+            "s7-fact-8618"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-linear_algebra-03",
+      "split": "development",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8002",
+            "s7-fact-7731",
+            "s7-fact-8227",
+            "s7-fact-7705",
+            "s7-fact-8838"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8002",
+            "s7-fact-7936",
+            "s7-fact-8037",
+            "s7-fact-7705",
+            "s7-fact-8271"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8002",
+            "s7-fact-7936",
+            "s7-fact-7705",
+            "s7-fact-8227",
+            "s7-fact-7731"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-linear_algebra-04",
+      "split": "development",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8103",
+            "s7-fact-7731",
+            "s7-fact-8473",
+            "s7-fact-7936",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8103",
+            "s7-fact-8577",
+            "s7-fact-8227",
+            "s7-fact-8369",
+            "s7-fact-7705"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8103",
+            "s7-fact-8227",
+            "s7-fact-7868",
+            "s7-fact-8037",
+            "s7-fact-8577"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-dev-linear_algebra-01",
+      "split": "development",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8805",
+            "s7-fact-8479",
+            "s7-fact-9040",
+            "s7-fact-7783",
+            "s7-fact-7705"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8805",
+            "s7-fact-7936",
+            "s7-fact-7868",
+            "s7-fact-7731",
+            "s7-fact-8884"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8805",
+            "s7-fact-7936",
+            "s7-fact-7868",
+            "s7-fact-8614",
+            "s7-fact-7731"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.2
+    },
+    {
+      "task_id": "s7-dev-linear_algebra-02",
+      "split": "development",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8201",
+            "s7-fact-8171",
+            "s7-fact-8805",
+            "s7-fact-7936",
+            "s7-fact-8473"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8201",
+            "s7-fact-8877",
+            "s7-fact-8227",
+            "s7-fact-8037",
+            "s7-fact-7936"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8201",
+            "s7-fact-7936",
+            "s7-fact-8369",
+            "s7-fact-8227",
+            "s7-fact-8805"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-dev-probability-03",
+      "split": "development",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7899",
+            "s7-fact-8119",
+            "s7-fact-9040",
+            "s7-fact-8432",
+            "s7-fact-7697"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7899",
+            "s7-fact-8182",
+            "s7-fact-7922",
+            "s7-fact-8663",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7899",
+            "s7-fact-7697",
+            "s7-fact-8663",
+            "s7-fact-8884",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-dev-probability-04",
+      "split": "development",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8552",
+            "s7-fact-7697",
+            "s7-fact-7901",
+            "s7-fact-8154",
+            "s7-fact-8884"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8552",
+            "s7-fact-8182",
+            "s7-fact-7697",
+            "s7-fact-8663",
+            "s7-fact-7922"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8552",
+            "s7-fact-7697",
+            "s7-fact-8884",
+            "s7-fact-8336",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-probability-01",
+      "split": "development",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8182",
+            "s7-fact-7801",
+            "s7-fact-8171",
+            "s7-fact-8976",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8182",
+            "s7-fact-7922",
+            "s7-fact-8663",
+            "s7-fact-8884",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8182",
+            "s7-fact-8663",
+            "s7-fact-8838",
+            "s7-fact-8976",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-dev-probability-02",
+      "split": "development",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8869",
+            "s7-fact-8663",
+            "s7-fact-8976",
+            "s7-fact-8006",
+            "s7-fact-7801"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8869",
+            "s7-fact-8119",
+            "s7-fact-8171",
+            "s7-fact-9040",
+            "s7-fact-8532"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8869",
+            "s7-fact-8663",
+            "s7-fact-8171",
+            "s7-fact-8119",
+            "s7-fact-7998"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-dev-statistics-03",
+      "split": "development",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8119",
+            "s7-fact-7901",
+            "s7-fact-7899",
+            "s7-fact-7697",
+            "s7-fact-8663"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8119",
+            "s7-fact-8869",
+            "s7-fact-9040",
+            "s7-fact-8171",
+            "s7-fact-8532"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8119",
+            "s7-fact-9040",
+            "s7-fact-7901",
+            "s7-fact-7899",
+            "s7-fact-8663"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-dev-statistics-04",
+      "split": "development",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7901",
+            "s7-fact-8119",
+            "s7-fact-8976",
+            "s7-fact-9040",
+            "s7-fact-8869"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8154",
+            "s7-fact-7901",
+            "s7-fact-8872",
+            "s7-fact-8838",
+            "s7-fact-7694"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7901",
+            "s7-fact-8872",
+            "s7-fact-8838",
+            "s7-fact-7697",
+            "s7-fact-8154"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.2
+    },
+    {
+      "task_id": "s7-dev-statistics-01",
+      "split": "development",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7783",
+            "s7-fact-8805",
+            "s7-fact-8432",
+            "s7-fact-8577",
+            "s7-fact-9040"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7783",
+            "s7-fact-8640",
+            "s7-fact-8432",
+            "s7-fact-8097",
+            "s7-fact-8618"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7783",
+            "s7-fact-8432",
+            "s7-fact-8640",
+            "s7-fact-8097",
+            "s7-fact-9040"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-dev-statistics-02",
+      "split": "development",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-9040",
+            "s7-fact-8432",
+            "s7-fact-8805",
+            "s7-fact-8119",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8432",
+            "s7-fact-7783",
+            "s7-fact-9040",
+            "s7-fact-8618",
+            "s7-fact-8532"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333333333333333,
+          "ndcg_at_5": 0.5
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8432",
+            "s7-fact-9040",
+            "s7-fact-7783",
+            "s7-fact-8479",
+            "s7-fact-8119"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-algebra-03",
+      "split": "calibration",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7690",
+            "s7-fact-8227",
+            "s7-fact-8876",
+            "s7-fact-8002",
+            "s7-fact-8708"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7690",
+            "s7-fact-8227",
+            "s7-fact-7697",
+            "s7-fact-8336",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7690",
+            "s7-fact-8227",
+            "s7-fact-8103",
+            "s7-fact-7694",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-cal-algebra-04",
+      "split": "calibration",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8227",
+            "s7-fact-7690",
+            "s7-fact-8704",
+            "s7-fact-8876",
+            "s7-fact-8614"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8227",
+            "s7-fact-7705",
+            "s7-fact-8369",
+            "s7-fact-8103",
+            "s7-fact-8201"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8227",
+            "s7-fact-8103",
+            "s7-fact-8037",
+            "s7-fact-8002",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-cal-algebra-01",
+      "split": "calibration",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8838",
+            "s7-fact-8577",
+            "s7-fact-7799",
+            "s7-fact-7868",
+            "s7-fact-8271"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8838",
+            "s7-fact-8154",
+            "s7-fact-8872",
+            "s7-fact-7694",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8838",
+            "s7-fact-7868",
+            "s7-fact-7901",
+            "s7-fact-8271",
+            "s7-fact-7705"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-algebra-02",
+      "split": "calibration",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8591",
+            "s7-fact-7731",
+            "s7-fact-8479",
+            "s7-fact-7801",
+            "s7-fact-8931"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8591",
+            "s7-fact-8640",
+            "s7-fact-9031",
+            "s7-fact-8369",
+            "s7-fact-8931"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8591",
+            "s7-fact-8931",
+            "s7-fact-8479",
+            "s7-fact-8037",
+            "s7-fact-9031"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-calculus-03",
+      "split": "calibration",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8369",
+            "s7-fact-8976",
+            "s7-fact-8037",
+            "s7-fact-7936",
+            "s7-fact-8410"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8369",
+            "s7-fact-8201",
+            "s7-fact-8037",
+            "s7-fact-8410",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8369",
+            "s7-fact-8037",
+            "s7-fact-8410",
+            "s7-fact-8201",
+            "s7-fact-7936"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-calculus-04",
+      "split": "calibration",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8704",
+            "s7-fact-8227",
+            "s7-fact-8614",
+            "s7-fact-8103",
+            "s7-fact-8037"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8704",
+            "s7-fact-8103",
+            "s7-fact-8227",
+            "s7-fact-8037",
+            "s7-fact-7690"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8704",
+            "s7-fact-8227",
+            "s7-fact-8103",
+            "s7-fact-8037",
+            "s7-fact-8614"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 1.0
+    },
+    {
+      "task_id": "s7-cal-calculus-01",
+      "split": "calibration",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8640",
+            "s7-fact-8097",
+            "s7-fact-7783",
+            "s7-fact-8577",
+            "s7-fact-8618"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8640",
+            "s7-fact-8097",
+            "s7-fact-8618",
+            "s7-fact-8369",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8640",
+            "s7-fact-8097",
+            "s7-fact-8618",
+            "s7-fact-7783",
+            "s7-fact-8369"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-calculus-02",
+      "split": "calibration",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8761",
+            "s7-fact-8532",
+            "s7-fact-8860",
+            "s7-fact-7705",
+            "s7-fact-8618"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8761",
+            "s7-fact-8618",
+            "s7-fact-8640",
+            "s7-fact-8860",
+            "s7-fact-8877"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8761",
+            "s7-fact-8618",
+            "s7-fact-8860",
+            "s7-fact-8532",
+            "s7-fact-7998"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-linear_algebra-03",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7936",
+            "s7-fact-7731",
+            "s7-fact-8103",
+            "s7-fact-7868",
+            "s7-fact-8473"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7936",
+            "s7-fact-8473",
+            "s7-fact-7731",
+            "s7-fact-8201",
+            "s7-fact-8002"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7936",
+            "s7-fact-7731",
+            "s7-fact-8473",
+            "s7-fact-8103",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 1.0
+    },
+    {
+      "task_id": "s7-cal-linear_algebra-04",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8473",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8103",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8473",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8201",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8473",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-7868",
+            "s7-fact-8002"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-linear_algebra-01",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8410",
+            "s7-fact-8369",
+            "s7-fact-8931",
+            "s7-fact-8640",
+            "s7-fact-7731"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8410",
+            "s7-fact-8369",
+            "s7-fact-8931",
+            "s7-fact-9031",
+            "s7-fact-8708"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8410",
+            "s7-fact-8369",
+            "s7-fact-8931",
+            "s7-fact-8708",
+            "s7-fact-8640"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-linear_algebra-02",
+      "split": "calibration",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7868",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8103",
+            "s7-fact-8473"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7868",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8577",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7868",
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8103",
+            "s7-fact-8577"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-probability-03",
+      "split": "calibration",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8976",
+            "s7-fact-8872",
+            "s7-fact-8884",
+            "s7-fact-7801",
+            "s7-fact-7936"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8976",
+            "s7-fact-8037",
+            "s7-fact-8182",
+            "s7-fact-8884",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8976",
+            "s7-fact-8884",
+            "s7-fact-8037",
+            "s7-fact-8109",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-cal-probability-04",
+      "split": "calibration",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7697",
+            "s7-fact-8552",
+            "s7-fact-7899",
+            "s7-fact-8336",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7697",
+            "s7-fact-7922",
+            "s7-fact-8182",
+            "s7-fact-8663",
+            "s7-fact-8336"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7697",
+            "s7-fact-8552",
+            "s7-fact-8336",
+            "s7-fact-7901",
+            "s7-fact-8884"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-probability-01",
+      "split": "calibration",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7705",
+            "s7-fact-8109",
+            "s7-fact-8002",
+            "s7-fact-8037",
+            "s7-fact-7799"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7705",
+            "s7-fact-8369",
+            "s7-fact-8708",
+            "s7-fact-8805",
+            "s7-fact-8672"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7705",
+            "s7-fact-8002",
+            "s7-fact-8805",
+            "s7-fact-8037",
+            "s7-fact-8227"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-probability-02",
+      "split": "calibration",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7998",
+            "s7-fact-8976",
+            "s7-fact-8884",
+            "s7-fact-8552",
+            "s7-fact-8869"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7998",
+            "s7-fact-8877",
+            "s7-fact-7901",
+            "s7-fact-8182",
+            "s7-fact-8876"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7998",
+            "s7-fact-8884",
+            "s7-fact-7901",
+            "s7-fact-8006",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-statistics-03",
+      "split": "calibration",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8109",
+            "s7-fact-8976",
+            "s7-fact-7801",
+            "s7-fact-8037",
+            "s7-fact-7799"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7697",
+            "s7-fact-7922",
+            "s7-fact-8182",
+            "s7-fact-7901",
+            "s7-fact-8663"
+          ],
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7801",
+            "s7-fact-7697",
+            "s7-fact-8336",
+            "s7-fact-8109",
+            "s7-fact-8182"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.43067655807339306
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-cal-statistics-04",
+      "split": "calibration",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8115",
+            "s7-fact-8663",
+            "s7-fact-8672",
+            "s7-fact-9040",
+            "s7-fact-8006"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8115",
+            "s7-fact-8182",
+            "s7-fact-8663",
+            "s7-fact-8103",
+            "s7-fact-8109"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8115",
+            "s7-fact-8663",
+            "s7-fact-8006",
+            "s7-fact-8109",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-cal-statistics-01",
+      "split": "calibration",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8006",
+            "s7-fact-8663",
+            "s7-fact-8115",
+            "s7-fact-9040",
+            "s7-fact-7801"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8006",
+            "s7-fact-7801",
+            "s7-fact-7901",
+            "s7-fact-8663",
+            "s7-fact-8182"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8006",
+            "s7-fact-8663",
+            "s7-fact-7801",
+            "s7-fact-8115",
+            "s7-fact-7998"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-cal-statistics-02",
+      "split": "calibration",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8663",
+            "s7-fact-8006",
+            "s7-fact-8171",
+            "s7-fact-8115",
+            "s7-fact-8119"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8663",
+            "s7-fact-8182",
+            "s7-fact-7922",
+            "s7-fact-7697",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8663",
+            "s7-fact-8006",
+            "s7-fact-8182",
+            "s7-fact-8336",
+            "s7-fact-7801"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-algebra-03",
+      "split": "evaluation",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8876",
+            "s7-fact-8227",
+            "s7-fact-8577",
+            "s7-fact-8002",
+            "s7-fact-8708"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8876",
+            "s7-fact-8037",
+            "s7-fact-8884",
+            "s7-fact-8182",
+            "s7-fact-7922"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8876",
+            "s7-fact-8037",
+            "s7-fact-7694",
+            "s7-fact-7690",
+            "s7-fact-8227"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-algebra-04",
+      "split": "evaluation",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8154",
+            "s7-fact-7697",
+            "s7-fact-8838",
+            "s7-fact-8884",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8154",
+            "s7-fact-8838",
+            "s7-fact-8872",
+            "s7-fact-7901",
+            "s7-fact-7694"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8154",
+            "s7-fact-8838",
+            "s7-fact-7901",
+            "s7-fact-8872",
+            "s7-fact-7697"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-eval-algebra-01",
+      "split": "evaluation",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8479",
+            "s7-fact-8805",
+            "s7-fact-8271",
+            "s7-fact-7731",
+            "s7-fact-8432"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8479",
+            "s7-fact-8640",
+            "s7-fact-7783",
+            "s7-fact-8618",
+            "s7-fact-8877"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8479",
+            "s7-fact-7783",
+            "s7-fact-8432",
+            "s7-fact-8640",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-algebra-02",
+      "split": "evaluation",
+      "topic": "algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7922",
+            "s7-fact-8872",
+            "s7-fact-7801",
+            "s7-fact-8976",
+            "s7-fact-8869"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7922",
+            "s7-fact-8182",
+            "s7-fact-7697",
+            "s7-fact-8663",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7922",
+            "s7-fact-7801",
+            "s7-fact-7697",
+            "s7-fact-8884",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-calculus-03",
+      "split": "evaluation",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8708",
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8876",
+            "s7-fact-8002"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8708",
+            "s7-fact-7705",
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8369"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8708",
+            "s7-fact-8271",
+            "s7-fact-8577",
+            "s7-fact-8002",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-eval-calculus-04",
+      "split": "evaluation",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8614",
+            "s7-fact-8805",
+            "s7-fact-8577",
+            "s7-fact-7783",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8614",
+            "s7-fact-8002",
+            "s7-fact-8577",
+            "s7-fact-7868",
+            "s7-fact-7936"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8614",
+            "s7-fact-8577",
+            "s7-fact-8805",
+            "s7-fact-7868",
+            "s7-fact-8271"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-calculus-01",
+      "split": "evaluation",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8532",
+            "s7-fact-8761",
+            "s7-fact-8860",
+            "s7-fact-7868",
+            "s7-fact-8227"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8532",
+            "s7-fact-8640",
+            "s7-fact-8761",
+            "s7-fact-8618",
+            "s7-fact-8097"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8532",
+            "s7-fact-8761",
+            "s7-fact-8860",
+            "s7-fact-8877",
+            "s7-fact-8479"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-calculus-02",
+      "split": "evaluation",
+      "topic": "calculus",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-9031",
+            "s7-fact-8704",
+            "s7-fact-8227",
+            "s7-fact-8805",
+            "s7-fact-8876"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-9031",
+            "s7-fact-8037",
+            "s7-fact-8410",
+            "s7-fact-8369",
+            "s7-fact-8708"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-9031",
+            "s7-fact-8037",
+            "s7-fact-8227",
+            "s7-fact-8410",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-linear_algebra-03",
+      "split": "evaluation",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8037",
+            "s7-fact-8976",
+            "s7-fact-8704",
+            "s7-fact-8227",
+            "s7-fact-8002"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8037",
+            "s7-fact-9031",
+            "s7-fact-8002",
+            "s7-fact-8182",
+            "s7-fact-7936"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8037",
+            "s7-fact-8002",
+            "s7-fact-7936",
+            "s7-fact-8369",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-linear_algebra-04",
+      "split": "evaluation",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7694",
+            "s7-fact-8872",
+            "s7-fact-8227",
+            "s7-fact-8002",
+            "s7-fact-8704"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7694",
+            "s7-fact-8154",
+            "s7-fact-7901",
+            "s7-fact-8838",
+            "s7-fact-8872"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7694",
+            "s7-fact-8872",
+            "s7-fact-8838",
+            "s7-fact-8704",
+            "s7-fact-7690"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-linear_algebra-01",
+      "split": "evaluation",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8931",
+            "s7-fact-8410",
+            "s7-fact-8805",
+            "s7-fact-8591",
+            "s7-fact-8976"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8931",
+            "s7-fact-8369",
+            "s7-fact-8410",
+            "s7-fact-9031",
+            "s7-fact-8103"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8931",
+            "s7-fact-8410",
+            "s7-fact-8369",
+            "s7-fact-8182",
+            "s7-fact-9031"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-linear_algebra-02",
+      "split": "evaluation",
+      "topic": "linear_algebra",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7731",
+            "s7-fact-8473",
+            "s7-fact-7936",
+            "s7-fact-8103",
+            "s7-fact-7868"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7731",
+            "s7-fact-8182",
+            "s7-fact-7922",
+            "s7-fact-7936",
+            "s7-fact-8805"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7731",
+            "s7-fact-7936",
+            "s7-fact-8473",
+            "s7-fact-7868",
+            "s7-fact-8805"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-eval-probability-03",
+      "split": "evaluation",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7801",
+            "s7-fact-7799",
+            "s7-fact-8976",
+            "s7-fact-8838",
+            "s7-fact-8591"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7801",
+            "s7-fact-7901",
+            "s7-fact-7922",
+            "s7-fact-8182",
+            "s7-fact-8006"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7801",
+            "s7-fact-7901",
+            "s7-fact-8838",
+            "s7-fact-8663",
+            "s7-fact-7697"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-probability-04",
+      "split": "evaluation",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8884",
+            "s7-fact-7899",
+            "s7-fact-7697",
+            "s7-fact-8976",
+            "s7-fact-8154"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8884",
+            "s7-fact-8182",
+            "s7-fact-7922",
+            "s7-fact-8103",
+            "s7-fact-7697"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8884",
+            "s7-fact-7697",
+            "s7-fact-8552",
+            "s7-fact-8976",
+            "s7-fact-8037"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-probability-01",
+      "split": "evaluation",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8618",
+            "s7-fact-8704",
+            "s7-fact-7731",
+            "s7-fact-8103",
+            "s7-fact-8640"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8618",
+            "s7-fact-8640",
+            "s7-fact-8877",
+            "s7-fact-8369",
+            "s7-fact-9031"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8618",
+            "s7-fact-8640",
+            "s7-fact-7783",
+            "s7-fact-8103",
+            "s7-fact-7998"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-probability-02",
+      "split": "evaluation",
+      "topic": "probability",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-7799",
+            "s7-fact-7801",
+            "s7-fact-8805",
+            "s7-fact-8672",
+            "s7-fact-8037"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-7799",
+            "s7-fact-8717",
+            "s7-fact-7801",
+            "s7-fact-7901",
+            "s7-fact-8109"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-7799",
+            "s7-fact-7801",
+            "s7-fact-8717",
+            "s7-fact-8037",
+            "s7-fact-8805"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.8
+    },
+    {
+      "task_id": "s7-eval-statistics-03",
+      "split": "evaluation",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8672",
+            "s7-fact-8115",
+            "s7-fact-7799",
+            "s7-fact-8369",
+            "s7-fact-7901"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8672",
+            "s7-fact-7705",
+            "s7-fact-8037",
+            "s7-fact-8717",
+            "s7-fact-8271"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8672",
+            "s7-fact-8369",
+            "s7-fact-8838",
+            "s7-fact-8037",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.4
+    },
+    {
+      "task_id": "s7-eval-statistics-04",
+      "split": "evaluation",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8336",
+            "s7-fact-7901",
+            "s7-fact-7697",
+            "s7-fact-8672",
+            "s7-fact-8119"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8336",
+            "s7-fact-7697",
+            "s7-fact-7690",
+            "s7-fact-8884",
+            "s7-fact-8552"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8336",
+            "s7-fact-7697",
+            "s7-fact-7901",
+            "s7-fact-8884",
+            "s7-fact-8109"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-statistics-01",
+      "split": "evaluation",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8432",
+            "s7-fact-9040",
+            "s7-fact-7783",
+            "s7-fact-7731",
+            "s7-fact-7899"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8432",
+            "s7-fact-7783",
+            "s7-fact-8640",
+            "s7-fact-8618",
+            "s7-fact-8097"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8432",
+            "s7-fact-7783",
+            "s7-fact-9040",
+            "s7-fact-8479",
+            "s7-fact-8591"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.6
+    },
+    {
+      "task_id": "s7-eval-statistics-02",
+      "split": "evaluation",
+      "topic": "statistics",
+      "methods": {
+        "bm25": {
+          "source_ids": [
+            "s7-fact-8252",
+            "s7-fact-7783",
+            "s7-fact-7799",
+            "s7-fact-9040",
+            "s7-fact-8532"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "dense": {
+          "source_ids": [
+            "s7-fact-8252",
+            "s7-fact-8182",
+            "s7-fact-7899",
+            "s7-fact-8410",
+            "s7-fact-8838"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        },
+        "hybrid": {
+          "source_ids": [
+            "s7-fact-8252",
+            "s7-fact-7899",
+            "s7-fact-8838",
+            "s7-fact-8672",
+            "s7-fact-7998"
+          ],
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0
+        }
+      },
+      "top5_overlap_bm25_hybrid": 0.2
+    }
+  ],
+  "scope_note": "相似度和排名只表示检索相关性，不表示数学蕴含。事实卡与任务关联，结果不能外推为开放域检索性能。"
+}

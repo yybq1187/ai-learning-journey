@@ -1,0 +1,27 @@
+{
+  "created_after_formal_calls": true,
+  "replaces_frozen_retrieval_metrics": false,
+  "task_count": 60,
+  "dense_index_ms": 589,
+  "methods": {
+    "bm25": {
+      "query_latency_ms_mean": 0.44,
+      "query_latency_ms_p50": 0.435,
+      "query_latency_ms_p95": 0.648,
+      "expected_claim_coverage_at_5": 1.0
+    },
+    "dense": {
+      "query_latency_ms_mean": 15.444,
+      "query_latency_ms_p50": 15.476,
+      "query_latency_ms_p95": 18.97,
+      "expected_claim_coverage_at_5": 0.9833333333333333
+    },
+    "hybrid": {
+      "query_latency_ms_mean": 15.253,
+      "query_latency_ms_p50": 15.498,
+      "query_latency_ms_p95": 19.298,
+      "expected_claim_coverage_at_5": 1.0,
+      "bm25_top5_overlap_mean": 0.58
+    }
+  }
+}

@@ -1,0 +1,7 @@
+请完成以下任务，只输出 JSON。
+
+任务：
+{{TASK_INPUT}}
+
+RRF 混合检索 Top-5 上下文：
+{{RETRIEVAL_CONTEXT}}

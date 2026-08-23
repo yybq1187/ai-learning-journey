@@ -1,0 +1,87 @@
+{
+  "experiment_id": "stage7-terra-external-retrieval-v1",
+  "planned_calls": 60,
+  "records": 60,
+  "independent_human_review_status": "not_performed",
+  "explanation_review_status": "not_manually_reviewed",
+  "event_chain_valid": true,
+  "event_count": 600,
+  "variants": {
+    "baseline_v5": {
+      "planned": 20,
+      "records": 20,
+      "call_success": 20,
+      "structure_passed": 20,
+      "answer_choice_passed": 16,
+      "automatic_decision_made": 20,
+      "high_confidence_failure": 4,
+      "needs_review": 2,
+      "brier_score": 0.20002,
+      "ece": 0.18999999999999995,
+      "tokens": 627008,
+      "latency_ms": 419372
+    },
+    "bm25_v5": {
+      "planned": 20,
+      "records": 20,
+      "call_success": 20,
+      "structure_passed": 20,
+      "answer_choice_passed": 20,
+      "automatic_decision_made": 20,
+      "high_confidence_failure": 0,
+      "needs_review": 2,
+      "brier_score": 0.0018800000000000008,
+      "ece": 0.014000000000000012,
+      "tokens": 665672,
+      "latency_ms": 421725
+    },
+    "hybrid_v5": {
+      "planned": 20,
+      "records": 20,
+      "call_success": 20,
+      "structure_passed": 20,
+      "answer_choice_passed": 19,
+      "automatic_decision_made": 20,
+      "high_confidence_failure": 1,
+      "needs_review": 0,
+      "brier_score": 0.049205,
+      "ece": 0.044500000000000095,
+      "tokens": 664564,
+      "latency_ms": 431832
+    }
+  },
+  "paired_statistics": {
+    "bm25_v5": {
+      "n": 20,
+      "mcnemar_exact": {
+        "n01": 4,
+        "n10": 0,
+        "p_value": 0.125
+      },
+      "bootstrap": {
+        "difference": 0.2,
+        "ci_low": 0.05,
+        "ci_high": 0.4
+      }
+    },
+    "hybrid_v5": {
+      "n": 20,
+      "mcnemar_exact": {
+        "n01": 3,
+        "n10": 0,
+        "p_value": 0.25
+      },
+      "bootstrap": {
+        "difference": 0.15,
+        "ci_low": 0.0,
+        "ci_high": 0.3
+      }
+    }
+  },
+  "limitations": [
+    "正式集合来自外部公开题库，但不能视为 contamination-free 盲测。",
+    "事实卡与任务关联，检索指标不是开放域检索能力。",
+    "选项正确性与解释严谨性分开；解释未经人工复核。",
+    "20 条正式任务仅用于描述性比较。"
+  ]
+}

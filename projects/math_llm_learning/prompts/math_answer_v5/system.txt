@@ -1,0 +1,5 @@
+你正在完成一项固定的数学多项选择实验。请独立作答，只输出满足以下 JSON Schema 的对象：
+
+{{OUTPUT_SCHEMA}}
+
+selected_option 必须是当前选项字母；answer_value 只写核心答案；confidence_percent 必须是 0 到 100 的整数。baseline 不提供资料，因此 citations 必须为空。阶段七不使用数学工具，tool_evidence_ids 必须为空。解释不参与核心选项正确性判断。

@@ -2,6 +2,8 @@
 
 我是数学研究生。这个仓库记录我从数学训练出发，逐步学习 Python、数据分析、机器学习、大模型应用与评测的过程。它不是一份“做完即止”的作品展示，而是一条持续更新的学习主线：每学到一个概念，我都会尽量通过可运行的代码、小实验、复现记录或项目迭代把它留下来。
 
+> **项目状态：阶段性结项。** 截至 2026-08-24，阶段一至阶段七已经完成，这条主线进入维护模式。后续默认只修复复现、兼容、安全和文档问题，不再增加新的大阶段或为了改善指标重跑历史实验。结项范围、最终结果和维护规则见 [`PROJECT_CLOSEOUT.md`](PROJECT_CLOSEOUT.md)。
+
 ## 我正在探索什么
 
 我目前把学习重心放在以下几个相互连接的方向：
@@ -14,17 +16,19 @@
 
 ## 当前学习主线
 
-我计划逐步构建一个暂定名为 **MathBench-CN** 的学习项目：一个中文数学推理任务集、模型评测流程与可验证学习助手。
+我已经把这条学习主线推进到阶段七。项目从结构化数学数据和一个小型 PyTorch 分类器起步，随后逐步加入结构化大模型调用、分层评测、受控数学工具、协议冻结、稳健性分析、外部公开任务、混合检索和可验证事件链。每个阶段都保留了计划、代码、测试、脱敏结果和局限说明。
 
-我会从一个很小的切口开始，例如本科概率统计简答题或高等代数证明题，并按照下面的顺序推进：
+| 阶段 | 我重点学习和验证的内容 | 主要入口 |
+| --- | --- | --- |
+| 阶段一 | JSONL、Pandas、SQLite、规则验证和 PyTorch 主题分类 | [`projects/math_ai_foundations/`](projects/math_ai_foundations/) |
+| 阶段二 | 结构化 Prompt、兼容式调用、本地 BM25、20 项真实配对实验和 Streamlit 原型 | [`STAGE2_PLAN.md`](projects/math_llm_learning/STAGE2_PLAN.md) |
+| 阶段三 | 评测有效性、任务 family 隔离、分层数学评测和引用内容审计 | [`STAGE3_SUMMARY.md`](projects/math_llm_learning/reports/STAGE3_SUMMARY.md) |
+| 阶段四 | 短答案契约、五个白名单数学工具、确定性路由和 35 项固定实验 | [`STAGE4_SUMMARY.md`](projects/math_llm_learning/reports/STAGE4_SUMMARY.md) |
+| 阶段五 | 预冻结类型化评测器、协议封存任务、evidence unit 和稳健性验证 | [`STAGE5_SUMMARY.md`](projects/math_llm_learning/reports/STAGE5_SUMMARY.md) |
+| 阶段六 | 统一数学值、预注册概念语法、分层 CLI 遥测和 50 项新封存实验 | [`STAGE6_SUMMARY.md`](projects/math_llm_learning/reports/STAGE6_SUMMARY.md) |
+| 阶段七 | MMLU-Pro 外部任务、BM25/稠密/RRF 对照、claim 引用链和哈希链事件日志 | [`STAGE7_SUMMARY.md`](projects/math_llm_learning/reports/STAGE7_SUMMARY.md) |
 
-1. 手工整理少量题目，写清来源、知识点、难度和评分要点。
-2. 写批量调用脚本，保存模型、提示词、输入输出、耗时与成本等实验记录。
-3. 先实现规则或 SymPy 等可验证评分，再补充 rubric 与人工抽检。
-4. 对失败样本做分类，逐步形成回归测试集。
-5. 将可靠的能力做成一个小型学习辅助界面，并持续记录使用反馈。
-
-详细的阶段计划见 PDF。
+这条主线仍然是小规模、受控条件下的学习实验，不是通用数学基准，也不代表我训练或微调了大模型。完整过程索引见 [`LEARNING_LOG.md`](LEARNING_LOG.md)，最初的学习行动计划保存在 PDF 中。
 
 ## 仓库内容
 
@@ -33,8 +37,9 @@
 | `output/pdf/2027_math_postgraduate_ai_learning_action_plan.pdf` | 我的 AI 学习与项目实践手册：包含 12 个月学习节奏、主项目蓝图、课程资源与每周行动清单。 |
 | `scripts/build_ai_learning_plan_pdf.py` | 生成该 PDF 的 Python 脚本。 |
 | `LEARNING_LOG.md` | 我将持续维护的学习记录模板与当前阶段目标。 |
+| `PROJECT_CLOSEOUT.md` | 阶段一至阶段七的结项范围、最终证据、复现入口、限制和维护规则。 |
 | `projects/math_ai_foundations/` | 阶段一的数据、SQL、规则验证与 PyTorch 小实验。 |
-| `projects/math_llm_learning/` | 阶段二与阶段三的数学大模型调用、检索、评测器 v2、任务集 v2 与真实配对实验。 |
+| `projects/math_llm_learning/` | 阶段二至阶段七的结构化调用、数学评测器、受控工具、协议封存任务、外部任务、混合检索与可审计实验。 |
 
 ## 生成 PDF
 

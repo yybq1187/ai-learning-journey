@@ -1,8 +1,10 @@
-# 数学大模型学习原型：阶段二至阶段五
+# 数学大模型学习原型：阶段二至阶段七
 
-这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三把重点转向评测有效性、任务集质量和引用内容支持；阶段四验证短答案契约、受控数学工具和确定性路由；阶段五进一步建立全新协议封存任务、类型化答案评测器、evidence-unit 引用和题面改写稳健性分析。
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；随后逐步研究评测有效性、短答案契约、受控数学工具、协议冻结、跨表示数学值、概念语法、外部公开任务、混合检索和可验证事件链。
 
-我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)，阶段四记录见 [`STAGE4_PLAN.md`](STAGE4_PLAN.md)，阶段五的预冻结协议与真实结果见 [`STAGE5_PLAN.md`](STAGE5_PLAN.md)。
+> **当前状态：阶段二至阶段七已经完成，项目进入维护模式。** 我保留各阶段冻结结果和失败记录，后续不再为了改善指标重跑历史实验。完整结项边界见仓库根目录 [`PROJECT_CLOSEOUT.md`](../../PROJECT_CLOSEOUT.md)。
+
+我不按固定周次组织项目，而按可以运行和检查的成果模块推进。各阶段的实施边界见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)、[`STAGE3_PLAN.md`](STAGE3_PLAN.md)、[`STAGE4_PLAN.md`](STAGE4_PLAN.md)、[`STAGE5_PLAN.md`](STAGE5_PLAN.md)、[`STAGE6_PLAN.md`](STAGE6_PLAN.md) 和 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)；真实结果和限制集中保存在 `reports/` 中。
 
 ## 当前已经完成
 
@@ -33,6 +35,12 @@
 - 在原 40 条语料上建立 80 个 evidence units，并完成 30 个检索项的非独立支持审核；
 - 冻结 20 条正式任务和 50 项矩阵，使用 `gpt-5.6-terra`、Codex CLI、`low` 完成全部初始项记录；
 - 阶段五脱敏结果、五组稳健性分析、阶段四 v3 回放、六张图、已执行 Notebook 和 Streamlit 学习助手 v3。
+- 80 条全新阶段六任务、统一数学值接口、预注册概念语法和 120 条人工离线回归样例；
+- 阶段六 50/50 项调用与结构成功，自动决策覆盖为 38/50，十个受控工具项的回答一致性为 10/10；
+- 固定 MMLU-Pro revision 的 60 条外部数学任务，以及不含标准答案和上游推理文本的公开输入快照；
+- 60 张项目自编数学事实卡、120 个 evidence units、多语种稠密检索和等权 RRF 混合检索；
+- 阶段七 60/60 项调用与结构成功，选项通过为 baseline 16/20、BM25 20/20、hybrid 19/20；
+- 600 条状态转换事件的 SHA-256 哈希链、脱敏结果、七张图、已执行 Notebook 和 Streamlit 离线界面。
 
 ## 当前目录
 
@@ -99,6 +107,23 @@
 | `app_stage5.py` | Streamlit 学习助手 v3：正式结果、稳健性、证据审核与单题探索模式。|
 | `notebooks/stage5_robust_evaluation.ipynb` | 只读取公开报告的阶段五已执行 Notebook。|
 | `reports/STAGE5_SUMMARY.md` | 阶段五真实结果、失败、资源、诊断和限制总结。|
+| `STAGE6_PLAN.md` | 阶段六统一数学值、概念语法、分层遥测和 50 项封存实验边界。|
+| `data/math_tasks_v4.jsonl` | 阶段六 80 条新任务及模型输入与本地评测字段。|
+| `data/stage6_freeze_manifest.json` | 阶段六任务、评测器、提示词、工具、模型和 50 项顺序的冻结指纹。|
+| `src/evaluation_v4.py` | Fraction、Decimal、方程解、受限符号表达式与概念语法的 v4 评测器。|
+| `data/concept_grammars_v4.json` | required、forbidden、否定和冲突组成的预注册概念语法。|
+| `src/stage6_experiment.py` | 阶段六 dry-run、真实调用、恢复、分层遥测和脱敏报告入口。|
+| `reports/STAGE6_SUMMARY.md` | 阶段六真实结果、自动 abstention、工具、检索和限制总结。|
+| `STAGE7_PLAN.md` | 阶段七外部任务、混合检索、claim 引用链与事件溯源边界。|
+| `data/stage7_external_snapshot.json` | 固定 revision 的外部任务来源、许可、选择规则和文件哈希。|
+| `data/stage7_claim_sources.jsonl` | 60 张项目自编数学事实卡。|
+| `data/stage7_evidence_units.jsonl` | 与事实卡对应的 120 个双语 evidence units。|
+| `data/stage7_task_claim_contracts.json` | 不进入模型输入的 task—claim 预注册对齐契约。|
+| `schemas/math_answer_v5.schema.json` | 选项答案、百分比置信度和 claim 级引用的回答契约。|
+| `src/stage7_retrieval.py` | BM25、多语种稠密检索和固定参数 RRF。|
+| `src/stage7_event_store.py` | 请求意图和状态转换的追加式哈希链事件日志。|
+| `src/stage7_experiment.py` | 阶段七 60 项矩阵、dry-run、真实执行、恢复和公开结果入口。|
+| `reports/STAGE7_SUMMARY.md` | 阶段七外部任务实验、检索对照、资源、失败和限制总结。|
 
 ## 运行当前内容
 
@@ -262,3 +287,28 @@ $codexBin = 'C:\path\to\current\codex.exe'
 ## 数据与公开边界
 
 任务来自我编写的学习样例，不代表真实题库或通用数学基准。阶段四固定集在设计时已经可见；阶段五和阶段六正式任务虽在冻结后才调用，仍是自编协议封存小样本。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志、浏览器验收截图和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料与 evidence units、脱敏结果、图表、notebook 和学习记录。所有 explanation 均未进行人工数学严谨性复核；引用 ID 和 evidence-unit 机械检查也不等于内容支持。
+
+## 阶段七：外部任务、混合检索与事件链
+
+我在阶段七停止使用新自编题作为正式评测集，转而固定 MMLU-Pro math 的完整 data revision，再按答案无关规则选择 60 道题。development、calibration 和 evaluation 各 20 条；每个集合五主题各 4 条、确定性题和概念题各 10 条。正式 20 条外部题对 baseline、BM25 和 hybrid 各运行一次，共 60 个初始调用。
+
+核心答案由外部标准选项直接判断。`math_answer_v5` 同时保留 `answer_value`、简短解释、0—100 置信度和 source→evidence unit→claim 引用，但 explanation 不参与核心选项正确性。阶段七不使用数学工具，也不修改 v1—v4 历史契约。
+
+检索固定为 BM25 Top-5、多语种 MiniLM 稠密 Top-5，以及等权 RRF Top-5。事实卡与任务一一关联，目的是建立可审计的受控引用链；因此 Recall 较高不能外推为开放域检索能力。历史 OpenStax 片段不会进入阶段七请求，加载器只接受 `project_authored_math_fact`。
+
+冻结的 60/60 调用全部成功并通过 v5 结构检查。标准选项通过为 baseline 16/20、BM25 20/20、hybrid 19/20；BM25 与 hybrid Recall@5 都是 1.000，dense 为 0.983。baseline→BM25 的差异为 +0.20，McNemar exact `p=0.125`；baseline→hybrid 为 +0.15，`p=0.25`。这些统计只作小样本描述。40 个带检索回答在自动 source/unit/claim 链路检查中均为 40/40，但这仍不是独立人工数学审阅。
+
+60 个计划项各有一次 request intent 和一次 process start，最终均为 `logged`；共保存 600 条事件，SHA-256 前驱链完整。该机制证明本地追加日志没有静默改写，但 Codex CLI 没有项目可控幂等键，所以我只声明 at-most-one automatic attempt，不声称跨崩溃 exactly-once。
+
+离线复现与界面：
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage7_experiment.py --dry-run
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\make_stage7_figures.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage7_notebook.py
+.\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app_stage7.py
+```
+
+普通复现不执行 `--execute`。60 个初始项已经完成，任何额外探索性调用都不是冻结实验的一部分。完整结果见 [`reports/STAGE7_SUMMARY.md`](reports/STAGE7_SUMMARY.md)，检索延迟与 expected-claim coverage 的结果后资源测量见 [`reports/stage7_retrieval_resource_report.json`](reports/stage7_retrieval_resource_report.json)，冻结协议见 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)。
