@@ -1,0 +1,20 @@
+{
+  "mode": "dry-run，未初始化模型调用",
+  "task_count": 20,
+  "planned_call_count": 50,
+  "variant_counts": {
+    "baseline_v4": 20,
+    "retrieval_v4": 20,
+    "retrieval_tool_v4": 10
+  },
+  "deterministic_pair_count": 5,
+  "concept_pair_count": 5,
+  "tool_applicable_count": 10,
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "low",
+  "execution_backend": "codex_cli",
+  "codex_cli_available": true,
+  "freeze_manifest_valid": true,
+  "freeze_manifest_errors": [],
+  "model_calls_initialized": false
+}

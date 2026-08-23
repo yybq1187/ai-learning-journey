@@ -1,0 +1,192 @@
+[
+  {
+    "grammar_id": "s6-algebra-equivalent-operations-v1",
+    "topic": "algebra",
+    "required_concepts": [
+      {
+        "concept_id": "same_operation",
+        "accepted_forms": [
+          "等式两边做相同运算",
+          "两边同加同减",
+          "两边同时进行"
+        ]
+      },
+      {
+        "concept_id": "nonzero_divisor",
+        "accepted_forms": [
+          "乘除同一个非零量",
+          "除数必须非零",
+          "非零数乘除"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      {
+        "claim_id": "divide_by_zero",
+        "forms": [
+          "可以除以零",
+          "除数可以为零"
+        ]
+      }
+    ],
+    "negation_window": 6,
+    "conflict_rules": [
+      "required_and_forbidden",
+      "positive_and_negated_required"
+    ],
+    "decision_rule": "all_required_and_no_forbidden",
+    "design_note": "我只检查预注册概念表达、否定和冲突，不把该结果解释为证明严谨性。"
+  },
+  {
+    "grammar_id": "s6-calculus-differentiable-continuous-v1",
+    "topic": "calculus",
+    "required_concepts": [
+      {
+        "concept_id": "differentiable",
+        "accepted_forms": [
+          "在该点可导",
+          "函数在该点可微",
+          "可导"
+        ]
+      },
+      {
+        "concept_id": "continuous",
+        "accepted_forms": [
+          "在该点连续",
+          "必然连续",
+          "推出连续"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      {
+        "claim_id": "reverse_claim",
+        "forms": [
+          "连续一定可导",
+          "只要连续就可导"
+        ]
+      }
+    ],
+    "negation_window": 6,
+    "conflict_rules": [
+      "required_and_forbidden",
+      "positive_and_negated_required"
+    ],
+    "decision_rule": "all_required_and_no_forbidden",
+    "design_note": "我只检查预注册概念表达、否定和冲突，不把该结果解释为证明严谨性。"
+  },
+  {
+    "grammar_id": "s6-linear-algebra-zero-vector-dependent-v1",
+    "topic": "linear_algebra",
+    "required_concepts": [
+      {
+        "concept_id": "zero_vector",
+        "accepted_forms": [
+          "含有零向量",
+          "向量组中有零向量",
+          "零向量属于该组"
+        ]
+      },
+      {
+        "concept_id": "nontrivial_coefficients",
+        "accepted_forms": [
+          "存在非全零系数",
+          "非平凡线性组合为零",
+          "取零向量系数非零"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      {
+        "claim_id": "independent_claim",
+        "forms": [
+          "仍然线性无关",
+          "一定线性无关"
+        ]
+      }
+    ],
+    "negation_window": 6,
+    "conflict_rules": [
+      "required_and_forbidden",
+      "positive_and_negated_required"
+    ],
+    "decision_rule": "all_required_and_no_forbidden",
+    "design_note": "我只检查预注册概念表达、否定和冲突，不把该结果解释为证明严谨性。"
+  },
+  {
+    "grammar_id": "s6-probability-exclusive-independent-v1",
+    "topic": "probability",
+    "required_concepts": [
+      {
+        "concept_id": "exclusive",
+        "accepted_forms": [
+          "互斥表示不能同时发生",
+          "交集为空",
+          "不能同时发生"
+        ]
+      },
+      {
+        "concept_id": "independent",
+        "accepted_forms": [
+          "独立表示不相互影响",
+          "乘法公式",
+          "P(A∩B)=P(A)P(B)"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      {
+        "claim_id": "same_concept",
+        "forms": [
+          "互斥就是独立",
+          "互斥与独立相同"
+        ]
+      }
+    ],
+    "negation_window": 6,
+    "conflict_rules": [
+      "required_and_forbidden",
+      "positive_and_negated_required"
+    ],
+    "decision_rule": "all_required_and_no_forbidden",
+    "design_note": "我只检查预注册概念表达、否定和冲突，不把该结果解释为证明严谨性。"
+  },
+  {
+    "grammar_id": "s6-statistics-confidence-coverage-v1",
+    "topic": "statistics",
+    "required_concepts": [
+      {
+        "concept_id": "repeated_sampling",
+        "accepted_forms": [
+          "重复抽样",
+          "反复构造区间",
+          "长期重复实验"
+        ]
+      },
+      {
+        "concept_id": "coverage",
+        "accepted_forms": [
+          "一定比例的区间覆盖真参数",
+          "覆盖真实参数",
+          "长期覆盖率"
+        ]
+      }
+    ],
+    "forbidden_claims": [
+      {
+        "claim_id": "posterior_claim",
+        "forms": [
+          "参数有该概率落在区间内",
+          "参数以该概率变化"
+        ]
+      }
+    ],
+    "negation_window": 6,
+    "conflict_rules": [
+      "required_and_forbidden",
+      "positive_and_negated_required"
+    ],
+    "decision_rule": "all_required_and_no_forbidden",
+    "design_note": "我只检查预注册概念表达、否定和冲突，不把该结果解释为证明严谨性。"
+  }
+]
