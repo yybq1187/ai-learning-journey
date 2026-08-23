@@ -1,0 +1,873 @@
+{
+  "title": "阶段六评测器 v4 人工离线回归",
+  "scope": "样例由人工编写；没有调用模型；只用于评测程序回归；不代表真实模型表现。",
+  "case_count": 120,
+  "matched_count": 120,
+  "model_calls": 0,
+  "categories": {
+    "cross_representation": 10,
+    "numeric_mismatch": 5,
+    "numeric_rejected": 5,
+    "equation_surface": 10,
+    "equation_mismatch": 5,
+    "equation_rejected": 5,
+    "symbolic_equivalent": 10,
+    "symbolic_mismatch": 5,
+    "symbolic_rejected": 5,
+    "boolean_true": 5,
+    "boolean_false": 3,
+    "boolean_rejected": 2,
+    "concept_all_required": 5,
+    "concept_synonyms": 5,
+    "concept_partial": 5,
+    "concept_forbidden": 5,
+    "concept_empty": 5,
+    "explanation_review": 5,
+    "structure_failure": 5,
+    "security_numeric": 5,
+    "unknown_variable": 5,
+    "negated_concept": 5
+  },
+  "rows": [
+    {
+      "case_id": "s6-reg-001",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-002",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-003",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-004",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-005",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-006",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-007",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-008",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-009",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-010",
+      "category": "cross_representation",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-011",
+      "category": "numeric_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-012",
+      "category": "numeric_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-013",
+      "category": "numeric_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-014",
+      "category": "numeric_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-015",
+      "category": "numeric_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-016",
+      "category": "numeric_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-017",
+      "category": "numeric_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-018",
+      "category": "numeric_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-019",
+      "category": "numeric_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-020",
+      "category": "numeric_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-021",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-022",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-023",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-024",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-025",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-026",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-027",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-028",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-029",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-030",
+      "category": "equation_surface",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-031",
+      "category": "equation_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-032",
+      "category": "equation_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-033",
+      "category": "equation_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-034",
+      "category": "equation_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-035",
+      "category": "equation_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-036",
+      "category": "equation_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-037",
+      "category": "equation_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-038",
+      "category": "equation_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-039",
+      "category": "equation_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-040",
+      "category": "equation_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-041",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-042",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-043",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-044",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-045",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-046",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-047",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-048",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-049",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-050",
+      "category": "symbolic_equivalent",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-051",
+      "category": "symbolic_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-052",
+      "category": "symbolic_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-053",
+      "category": "symbolic_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-054",
+      "category": "symbolic_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-055",
+      "category": "symbolic_mismatch",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-056",
+      "category": "symbolic_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-057",
+      "category": "symbolic_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-058",
+      "category": "symbolic_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-059",
+      "category": "symbolic_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-060",
+      "category": "symbolic_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-061",
+      "category": "boolean_true",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-062",
+      "category": "boolean_true",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-063",
+      "category": "boolean_true",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-064",
+      "category": "boolean_true",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-065",
+      "category": "boolean_true",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-066",
+      "category": "boolean_false",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-067",
+      "category": "boolean_false",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-068",
+      "category": "boolean_false",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-069",
+      "category": "boolean_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-070",
+      "category": "boolean_rejected",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-071",
+      "category": "concept_all_required",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-072",
+      "category": "concept_synonyms",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-073",
+      "category": "concept_partial",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-074",
+      "category": "concept_forbidden",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-075",
+      "category": "concept_empty",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-076",
+      "category": "explanation_review",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-077",
+      "category": "concept_all_required",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-078",
+      "category": "concept_synonyms",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-079",
+      "category": "concept_partial",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-080",
+      "category": "concept_forbidden",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-081",
+      "category": "concept_empty",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-082",
+      "category": "explanation_review",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-083",
+      "category": "concept_all_required",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-084",
+      "category": "concept_synonyms",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-085",
+      "category": "concept_partial",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-086",
+      "category": "concept_forbidden",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-087",
+      "category": "concept_empty",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-088",
+      "category": "explanation_review",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-089",
+      "category": "concept_all_required",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-090",
+      "category": "concept_synonyms",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-091",
+      "category": "concept_partial",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-092",
+      "category": "concept_forbidden",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-093",
+      "category": "concept_empty",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-094",
+      "category": "explanation_review",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-095",
+      "category": "concept_all_required",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-096",
+      "category": "concept_synonyms",
+      "expected_status": "passed",
+      "actual_status": "passed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-097",
+      "category": "concept_partial",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-098",
+      "category": "concept_forbidden",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-099",
+      "category": "concept_empty",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-100",
+      "category": "explanation_review",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-101",
+      "category": "structure_failure",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-102",
+      "category": "structure_failure",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-103",
+      "category": "structure_failure",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-104",
+      "category": "structure_failure",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-105",
+      "category": "structure_failure",
+      "expected_status": "not_checked",
+      "actual_status": "not_checked",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-106",
+      "category": "security_numeric",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-107",
+      "category": "security_numeric",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-108",
+      "category": "security_numeric",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-109",
+      "category": "security_numeric",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-110",
+      "category": "security_numeric",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-111",
+      "category": "unknown_variable",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-112",
+      "category": "unknown_variable",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-113",
+      "category": "unknown_variable",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-114",
+      "category": "unknown_variable",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-115",
+      "category": "unknown_variable",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-116",
+      "category": "negated_concept",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-117",
+      "category": "negated_concept",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-118",
+      "category": "negated_concept",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-119",
+      "category": "negated_concept",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    },
+    {
+      "case_id": "s6-reg-120",
+      "category": "negated_concept",
+      "expected_status": "needs_review",
+      "actual_status": "needs_review",
+      "matched": true
+    }
+  ]
+}

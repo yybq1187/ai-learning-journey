@@ -310,4 +310,3 @@ def select_split_v4(records: Iterable[dict[str, Any]], split: str) -> list[dict[
     if split not in SPLITS:
         raise ValueError(f"未知 split：{split}。")
     return [record for record in records if record["split"] == split]
-
