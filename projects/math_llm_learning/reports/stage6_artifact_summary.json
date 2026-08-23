@@ -1,0 +1,57 @@
+{
+  "title": "阶段六任务、统一数学值回归与冻结上下文公开摘要",
+  "task_count": 80,
+  "split_counts": {
+    "calibration": 30,
+    "development": 30,
+    "protocol_sealed_evaluation": 20
+  },
+  "split_topic_counts": {
+    "calibration": {
+      "algebra": 6,
+      "calculus": 6,
+      "linear_algebra": 6,
+      "probability": 6,
+      "statistics": 6
+    },
+    "development": {
+      "algebra": 6,
+      "calculus": 6,
+      "linear_algebra": 6,
+      "probability": 6,
+      "statistics": 6
+    },
+    "protocol_sealed_evaluation": {
+      "algebra": 4,
+      "calculus": 4,
+      "linear_algebra": 4,
+      "probability": 4,
+      "statistics": 4
+    }
+  },
+  "formal_task_count": 20,
+  "formal_pair_count": 10,
+  "regression": {
+    "case_count": 120,
+    "matched_count": 120,
+    "model_calls": 0
+  },
+  "pre_freeze_retrieval": {
+    "task_count": 60,
+    "recall_at_3": {
+      "numerator": 54,
+      "denominator": 60,
+      "ratio": 0.9
+    }
+  },
+  "evidence_source_count": 40,
+  "evidence_unit_count": 80,
+  "evidence_topic_counts": {
+    "algebra": 16,
+    "calculus": 16,
+    "linear_algebra": 16,
+    "probability": 16,
+    "statistics": 16
+  },
+  "boundary": "公开摘要不包含参考值、概念语法定义、工具私有契约、凭据或原始日志。"
+}

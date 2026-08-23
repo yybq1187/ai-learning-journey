@@ -51,7 +51,7 @@ class StageSixAppTests(unittest.TestCase):
             "artifacts/", "artifacts\\", "API_KEY", "Authorization",
         ):
             self.assertNotIn(forbidden, code_source)
-        self.assertIn("真实 50 项调用必须", all_source)
+        self.assertIn("阶段六是推理与评测工作流", all_source)
 
     def test_streamlit_executes_in_bare_offline_mode(self) -> None:
         runpy.run_path(str(PROJECT_ROOT / "app_stage6.py"), run_name="stage6_app_test")

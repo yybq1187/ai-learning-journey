@@ -29,8 +29,8 @@ PUBLIC_SUMMARY = REPORTS_DIR / "stage6_summary.json"
 PRIVATE_KEYS = {
     "reference_value", "comparison_domain", "numeric_equivalence_policy",
     "absolute_tolerance", "concept_grammar_id", "expected_source_ids",
-    "expected_evidence_unit_ids", "tool_contract", "robustness_pair_id",
-    "pair_role", "request_id", "raw_response", "stdout", "stderr",
+    "expected_evidence_unit_ids", "tool_contract", "request_id", "raw_response",
+    "stdout", "stderr",
 }
 
 
