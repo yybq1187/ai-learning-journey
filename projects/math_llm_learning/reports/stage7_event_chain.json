@@ -1,0 +1,10 @@
+{
+  "event_count": 600,
+  "chain_valid": true,
+  "errors": [],
+  "terminal_state_counts": {
+    "logged": 60
+  },
+  "last_event_hash": "63d04c41dd7ebf02958250b6c85f2edb65aa89f72d1a6a4f02eaa7e51c70a204",
+  "claim": "at-most-one-automatic-attempt；不声称跨崩溃 exactly-once。"
+}

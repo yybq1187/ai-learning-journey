@@ -1,0 +1,39 @@
+{
+  "retrieval_records": 40,
+  "independent_human_review_status": "not_performed",
+  "metrics": {
+    "citation_present": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_source_known": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_source_retrieved": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_unit_known": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_unit_provided": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_claim_known": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_claim_supported_by_unit": {
+      "passed": 40,
+      "denominator": 40
+    },
+    "citation_claim_expected_for_task": {
+      "passed": 40,
+      "denominator": 40
+    }
+  },
+  "scope_note": "各层指标分别报告；claim 对齐不等同于独立人工数学审阅。"
+}
