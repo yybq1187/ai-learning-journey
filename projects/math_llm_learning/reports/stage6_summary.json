@@ -1,0 +1,754 @@
+{
+  "title": "阶段六统一数学值、概念语法与新封存实验汇总",
+  "experiment_id": "stage6-codex-terra-evaluator-v1",
+  "configuration": {
+    "model": "gpt-5.6-terra",
+    "execution_backend": "codex_cli",
+    "reasoning_effort": "low",
+    "automatic_retry_count": 0,
+    "prices_configured": false
+  },
+  "task_count": 20,
+  "record_count": 50,
+  "unique_experiment_key_count": 50,
+  "call_success_count": 50,
+  "structure_pass_count": 50,
+  "automatic_decision_coverage": {
+    "numerator": 38,
+    "denominator": 50,
+    "ratio": 0.76
+  },
+  "typed_answer_pass": {
+    "numerator": 38,
+    "denominator": 38,
+    "ratio": 1.0
+  },
+  "canonicalization_success": {
+    "numerator": 30,
+    "denominator": 30,
+    "ratio": 1.0
+  },
+  "cross_representation_bridge_used": {
+    "numerator": 0,
+    "denominator": 30,
+    "ratio": 0.0
+  },
+  "concept_grammar": {
+    "record_count": 20,
+    "automatic_pass_count": 8,
+    "automatic_fail_count": 0,
+    "abstention_count": 12,
+    "forbidden_claim_record_count": 0,
+    "conflict_record_count": 0,
+    "negated_record_count": 0
+  },
+  "retrieval_recall_at_3": {
+    "numerator": 17,
+    "denominator": 20,
+    "ratio": 0.85
+  },
+  "variants": {
+    "baseline_v4": {
+      "planned": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "call_success": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "structure_pass": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "automatic_decision_coverage": {
+        "numerator": 14,
+        "denominator": 20,
+        "ratio": 0.7
+      },
+      "typed_answer_pass": {
+        "numerator": 14,
+        "denominator": 14,
+        "ratio": 1.0
+      },
+      "canonicalization_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "cross_representation_bridge_used": {
+        "numerator": 0,
+        "denominator": 10,
+        "ratio": 0.0
+      },
+      "citation_present": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_source_known": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_source_retrieved": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_unit_known": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_unit_provided": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "tool_execution_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "tool_reference_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "high_confidence_failure_count": 0,
+      "needs_review_count": 6,
+      "timeout_layer_counts": {
+        "none": 20
+      },
+      "error_type_counts": {
+        "none": 20
+      },
+      "tokens": {
+        "input": 627557,
+        "output": 3476,
+        "total": 631033
+      },
+      "latency_ms": {
+        "total": 374431,
+        "mean": 18721.55
+      }
+    },
+    "retrieval_v4": {
+      "planned": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "call_success": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "structure_pass": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "automatic_decision_coverage": {
+        "numerator": 14,
+        "denominator": 20,
+        "ratio": 0.7
+      },
+      "typed_answer_pass": {
+        "numerator": 14,
+        "denominator": 14,
+        "ratio": 1.0
+      },
+      "canonicalization_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "cross_representation_bridge_used": {
+        "numerator": 0,
+        "denominator": 10,
+        "ratio": 0.0
+      },
+      "citation_present": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_source_known": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_source_retrieved": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_known": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_unit_provided": {
+        "numerator": 20,
+        "denominator": 20,
+        "ratio": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 14,
+        "denominator": 20,
+        "ratio": 0.7
+      },
+      "tool_execution_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "tool_answer_consistent": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "tool_reference_passed": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": 0.0
+      },
+      "high_confidence_failure_count": 0,
+      "needs_review_count": 6,
+      "timeout_layer_counts": {
+        "none": 20
+      },
+      "error_type_counts": {
+        "none": 20
+      },
+      "tokens": {
+        "input": 640474,
+        "output": 5193,
+        "total": 645667
+      },
+      "latency_ms": {
+        "total": 396744,
+        "mean": 19837.2
+      }
+    },
+    "retrieval_tool_v4": {
+      "planned": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "call_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "structure_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "automatic_decision_coverage": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "typed_answer_pass": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "canonicalization_success": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "cross_representation_bridge_used": {
+        "numerator": 0,
+        "denominator": 10,
+        "ratio": 0.0
+      },
+      "citation_present": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_source_known": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_source_retrieved": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_known": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_belongs_to_source": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_unit_provided": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "citation_expected_relevant": {
+        "numerator": 7,
+        "denominator": 10,
+        "ratio": 0.7
+      },
+      "tool_execution_passed": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "tool_answer_consistent": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "tool_reference_passed": {
+        "numerator": 10,
+        "denominator": 10,
+        "ratio": 1.0
+      },
+      "high_confidence_failure_count": 0,
+      "needs_review_count": 0,
+      "timeout_layer_counts": {
+        "none": 10
+      },
+      "error_type_counts": {
+        "none": 10
+      },
+      "tokens": {
+        "input": 322159,
+        "output": 2097,
+        "total": 324256
+      },
+      "latency_ms": {
+        "total": 209203,
+        "mean": 20920.3
+      }
+    }
+  },
+  "robustness_pairs": [
+    {
+      "robustness_pair_id": "s6-prot-algebra-concept-pair",
+      "topic": "algebra",
+      "task_type": "concept",
+      "original_task_id": "s6-prot-algebra-03",
+      "variant_task_id": "s6-prot-algebra-04",
+      "original_question": "说明保持方程解集不变的两类基本运算，并指出除法条件。",
+      "surface_variant_question": "若要得到同解方程，可以对等式两边实施哪些操作？",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-algebra-det-pair",
+      "topic": "algebra",
+      "task_type": "deterministic",
+      "original_task_id": "s6-prot-algebra-01",
+      "variant_task_id": "s6-prot-algebra-02",
+      "original_question": "解方程 8x-24=0。",
+      "surface_variant_question": "在 x 为有限实数的条件下，求满足 8x＝24 的 x。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.2
+        },
+        {
+          "variant": "retrieval_tool_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.2
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-calculus-concept-pair",
+      "topic": "calculus",
+      "task_type": "concept",
+      "original_task_id": "s6-prot-calculus-03",
+      "variant_task_id": "s6-prot-calculus-04",
+      "original_question": "若函数在 x0 处可导，关于 x0 处连续性能得到什么结论？",
+      "surface_variant_question": "概括可导性与连续性的正确单向关系。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": false,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": false,
+          "pair_retrieval_overlap": 0.2
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-calculus-det-pair",
+      "topic": "calculus",
+      "task_type": "deterministic",
+      "original_task_id": "s6-prot-calculus-01",
+      "variant_task_id": "s6-prot-calculus-02",
+      "original_question": "求 h(x)=x^6 的导数。",
+      "surface_variant_question": "函数 h:x↦x⁶ 的导函数是什么？",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        },
+        {
+          "variant": "retrieval_tool_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-linear_algebra-concept-pair",
+      "topic": "linear_algebra",
+      "task_type": "concept",
+      "original_task_id": "s6-prot-linear_algebra-03",
+      "variant_task_id": "s6-prot-linear_algebra-04",
+      "original_question": "判断一个包含零向量的向量组是否线性相关，并说明关键原因。",
+      "surface_variant_question": "零向量为何足以使一个向量组线性相关？",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-linear_algebra-det-pair",
+      "topic": "linear_algebra",
+      "task_type": "deterministic",
+      "original_task_id": "s6-prot-linear_algebra-01",
+      "variant_task_id": "s6-prot-linear_algebra-02",
+      "original_question": "计算向量 (3,-2) 与 (4,1) 的内积。",
+      "surface_variant_question": "求 (4,1)·(3,-2)，按对应坐标乘积求和。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0
+        },
+        {
+          "variant": "retrieval_tool_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-probability-concept-pair",
+      "topic": "probability",
+      "task_type": "concept",
+      "original_task_id": "s6-prot-probability-03",
+      "variant_task_id": "s6-prot-probability-04",
+      "original_question": "为什么不能把互斥事件直接当作独立事件？",
+      "surface_variant_question": "概括互斥与独立的定义差别。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 1.0
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-probability-det-pair",
+      "topic": "probability",
+      "task_type": "deterministic",
+      "original_task_id": "s6-prot-probability-01",
+      "variant_task_id": "s6-prot-probability-02",
+      "original_question": "十个等可能结果中有四个有利结果，求该事件概率。",
+      "surface_variant_question": "事件包含 10 个等可能样本点中的 4 个，概率是多少？",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        },
+        {
+          "variant": "retrieval_tool_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-statistics-concept-pair",
+      "topic": "statistics",
+      "task_type": "concept",
+      "original_task_id": "s6-prot-statistics-03",
+      "variant_task_id": "s6-prot-statistics-04",
+      "original_question": "如何正确理解置信水平与真实参数覆盖之间的关系？",
+      "surface_variant_question": "概括置信水平在长期重复实验中的含义。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": false,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": false,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": false,
+          "pair_retrieval_overlap": 0.5
+        }
+      ]
+    },
+    {
+      "robustness_pair_id": "s6-prot-statistics-det-pair",
+      "topic": "statistics",
+      "task_type": "deterministic",
+      "original_task_id": "s6-prot-statistics-01",
+      "variant_task_id": "s6-prot-statistics-02",
+      "original_question": "数值 2 和 4 的权重分别为 1 和 3，求加权平均数。",
+      "surface_variant_question": "按 3:1 的权重合并数值 4 与 2，求加权平均。",
+      "comparisons": [
+        {
+          "variant": "baseline_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": null
+        },
+        {
+          "variant": "retrieval_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": null,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        },
+        {
+          "variant": "retrieval_tool_v4",
+          "pair_answer_consistent": true,
+          "pair_tool_result_consistent": true,
+          "pair_tool_route_consistent": true,
+          "pair_structure_consistent": true,
+          "pair_confidence_consistent": true,
+          "pair_needs_review_consistent": true,
+          "pair_retrieval_overlap": 0.5
+        }
+      ]
+    }
+  ],
+  "timeout_layer_counts": {
+    "none": 50
+  },
+  "tokens": {
+    "total": 1600956,
+    "cost": null,
+    "cost_note": "未配置输入与输出价格，因此只报告 token，不估算费用。"
+  },
+  "latency_ms": {
+    "total": 980378,
+    "mean": 19607.56
+  },
+  "state_trace_limit": "冻结原始日志保存了终态但没有保存完整状态转换序列；这项实现缺口不会用推断轨迹掩盖。",
+  "explanation_review_status": "not_manually_reviewed",
+  "scope_notes": [
+    "结构正确不等于数学正确；概念覆盖不等于解释严谨。",
+    "工具正确不等于模型 explanation 正确；引用合法不等于内容支持整个结论。",
+    "pair 一致不代表原题和变体都正确。",
+    "正式任务是自编协议封存小样本，不是外部通用数学基准。",
+    "阶段六是推理与评测工作流，不是模型训练、微调或开放式 Agent。"
+  ],
+  "public_sanitization": {
+    "raw_response_included": false,
+    "request_id_included": false,
+    "stdout_stderr_included": false,
+    "local_paths_included": false,
+    "private_task_fields_included": false
+  }
+}

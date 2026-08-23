@@ -1,0 +1,112 @@
+{
+  "title": "阶段五公开工具回答的 v4 只读回放",
+  "created_after_stage5_result_inspection": true,
+  "replaces_stage5_frozen_metrics": false,
+  "model_calls": 0,
+  "reads_raw_logs": false,
+  "modifies_stage5_artifacts": false,
+  "scope": "只重放阶段五 10 个 retrieval-tool 公开回答，检查统一数学值能否处理 Fraction/Decimal 跨表示。",
+  "stage5_frozen_tool_consistency": {
+    "numerator": 8,
+    "denominator": 10,
+    "ratio": 0.8
+  },
+  "v4_replay_tool_consistency": {
+    "numerator": 10,
+    "denominator": 10,
+    "ratio": 1.0
+  },
+  "bridge_used_count": 2,
+  "details": [
+    {
+      "task_id": "s5-eval-algebra-01",
+      "topic": "algebra",
+      "answer_type": "equation_solution",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_equation_exact",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-algebra-02",
+      "topic": "algebra",
+      "answer_type": "equation_solution",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_equation_exact",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-calculus-01",
+      "topic": "calculus",
+      "answer_type": "symbolic_expression",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_restricted_sympy",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-calculus-02",
+      "topic": "calculus",
+      "answer_type": "symbolic_expression",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_restricted_sympy",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-01",
+      "topic": "linear_algebra",
+      "answer_type": "rational",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-linear_algebra-02",
+      "topic": "linear_algebra",
+      "answer_type": "rational",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-probability-01",
+      "topic": "probability",
+      "answer_type": "rational",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-probability-02",
+      "topic": "probability",
+      "answer_type": "rational",
+      "frozen_tool_answer_consistent": true,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": false
+    },
+    {
+      "task_id": "s5-eval-statistics-01",
+      "topic": "statistics",
+      "answer_type": "decimal",
+      "frozen_tool_answer_consistent": null,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": true
+    },
+    {
+      "task_id": "s5-eval-statistics-02",
+      "topic": "statistics",
+      "answer_type": "decimal",
+      "frozen_tool_answer_consistent": null,
+      "v4_replay_tool_answer_consistent": true,
+      "verification_method": "v4_exact_fraction_bridge",
+      "cross_representation_bridge_used": true
+    }
+  ]
+}
