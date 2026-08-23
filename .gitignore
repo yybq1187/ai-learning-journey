@@ -8,6 +8,7 @@ env/
 .env
 .env.*
 !.env.example
+**/.streamlit/secrets.toml
 
 # Test, build, and editor artifacts
 .pytest_cache/
