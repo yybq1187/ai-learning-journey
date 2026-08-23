@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "selected_option": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]},
+    "answer_value": {"type": "string"},
+    "short_answer": {"type": "string"},
+    "explanation_summary": {"type": "string"},
+    "knowledge_points": {"type": "array", "items": {"type": "string"}},
+    "confidence_percent": {"type": "integer"},
+    "needs_review": {"type": "boolean"},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {"type": "string"},
+          "evidence_unit_id": {"type": "string"},
+          "claim_ids": {"type": "array", "items": {"type": "string"}},
+          "supports": {"type": "string", "enum": ["answer_value", "explanation_summary"]}
+        },
+        "required": ["source_id", "evidence_unit_id", "claim_ids", "supports"],
+        "additionalProperties": false
+      }
+    },
+    "tool_evidence_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 0}
+  },
+  "required": ["task_id", "selected_option", "answer_value", "short_answer", "explanation_summary", "knowledge_points", "confidence_percent", "needs_review", "citations", "tool_evidence_ids"],
+  "additionalProperties": false
+}
