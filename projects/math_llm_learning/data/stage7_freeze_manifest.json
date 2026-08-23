@@ -1,0 +1,797 @@
+{
+  "experiment_id": "stage7-terra-external-retrieval-v1",
+  "implementation_commit": "c12560b24f6ba191f8702e27e9ce1077b5492384",
+  "external_task_count": 60,
+  "split_counts": {
+    "development": 20,
+    "calibration": 20,
+    "evaluation": 20
+  },
+  "planned_call_count": 60,
+  "variant_counts": {
+    "baseline_v5": 20,
+    "bm25_v5": 20,
+    "hybrid_v5": 20
+  },
+  "claim_source_count": 60,
+  "evidence_unit_count": 120,
+  "top_k": 5,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "rrf": {
+    "k": 60,
+    "bm25_weight": 1,
+    "dense_weight": 1
+  },
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "a21e66302fef369bf6ef050b5dcd6936d18b681f",
+  "model": "gpt-5.6-terra",
+  "backend": "codex_cli",
+  "reasoning_effort": "low",
+  "retry_policy": "at-most-one-automatic-attempt; retry=0",
+  "file_sha256": {
+    "data/math_tasks_v5.jsonl": "062352d92c28326bc5ef23f29589c535b1fe13d44e2d6f2e6769ff9289f252c8",
+    "data/stage7_external_snapshot.json": "eb62debd324f4241cb22616acb1e803b7387e5e21dd339d4bd29145cb0901c44",
+    "data/stage7_claim_sources.jsonl": "317bea99e7a7ed13188a9b044a37ee6b50a308b4667161e9fe48c210e1c669e0",
+    "data/stage7_evidence_units.jsonl": "8aa23c99e0f0be5f56f5a7e8934e8d886143d14eaa22cb06c264f7d7d906eecb",
+    "data/stage7_task_claim_contracts.json": "cf4fe5d1bc8a67e10062df02c9aa94da6e117ea975c3474f66be05c19c0d5fad",
+    "schemas/math_answer_v5.schema.json": "678b69d25fc2a2a269e1c542bfb0bbe7612dba42e58c4d352e5128c1217721cf",
+    "src/build_stage7_dataset.py": "d972e8f6d609f045fc81561b9c28f1071579ac574d3357b5686c1a6f48ce23af",
+    "src/build_stage7_claim_corpus.py": "47b779a47a1158a92b5b8b50613fe89d9899ebe44b3b719483316dd360ef196d",
+    "src/task_data_v5.py": "37475830e63c8dbfa9c07e4eeee6317278a98ce288cd71dfe6891667542d012b",
+    "src/structured_output_v5.py": "21b1026a47c5620eb535187e0a048c79ab1481e5aa6b06c5881ec6277eb2c62c",
+    "src/stage7_prompting.py": "515a5708d9c49965fd2f56e6cd8cf14a395b9ecf50b8c2cd62172a36032717fd",
+    "src/stage7_retrieval.py": "7986be80f89e9cd09f72d838bebe01e3673c6594e16823478e2f40ad57625092",
+    "src/evaluation_v5.py": "8755468f86f39bbb9bc1108be3fd906b9702fe9290dfb9f19e74746f8f2fce0d",
+    "src/stage7_event_store.py": "713160ffcce384914c820cc67b3990ce4cc033ed1bd92a0e33202fc3c6a86600",
+    "src/stage7_experiment.py": "f803580df00b55a2eb98202251c7ac93e38a80205cb8a24c31f8ec9cb8a8b9a5",
+    "src/stage7_reporting.py": "2725a190e29015260f7901e8c78d2ba7f0f0910db895a79c14831ee71722025a",
+    "prompts/math_answer_v5/system.txt": "75b8830bc82ab10fd45c380daa1c936e5d03a26497b30bf9114ba6c8b37e2cf8",
+    "prompts/math_answer_v5/user_template.txt": "98c3b3fed77512ff595e1df98e2f8f7cd54781f0b6b2f0357c73ec40cc1d1370",
+    "prompts/math_answer_bm25_v5/system.txt": "0d79af3ff865250c7711a049e8ce517ff23365c3c60e7d1ea92ab8f768675e29",
+    "prompts/math_answer_bm25_v5/user_template.txt": "e4ed085f593d7bd44a5c6b0b3b8206108a5fe1e05b12fe9a6914287beb796a5a",
+    "prompts/math_answer_hybrid_v5/system.txt": "370d3a727474e5c60680a0d30859950e267159fe08271843154d2362231af363",
+    "prompts/math_answer_hybrid_v5/user_template.txt": "24ccd594f4d0ff7b194a332743f7fbc4f8b813a32cd101b743ade16366e63ee7"
+  },
+  "embedding_cache_file_sha256": {
+    "CACHEDIR.TAG": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/.no_exist/a21e66302fef369bf6ef050b5dcd6936d18b681f/adapter_config.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/config.json": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/config_sentence_transformers.json": "b8c64b5cece00d8424b4896ea75b512b6008576088497609dfeb6bd63e6d36b8",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/model.safetensors": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/modules.json": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/README.md": "fdc25b813b700d2681e95fcc75e18c142c007cf88a0ee34b31926cfe8fbf094b",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/sentence_bert_config.json": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/tokenizer_config.json": "cac868512d555e9ac37a33c28300d36931ae4b5ddff43f1ca9bdacfe6fcd9dc8",
+    "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2/snapshots/a21e66302fef369bf6ef050b5dcd6936d18b681f/unigram.json": "71b44701d7efd054205115acfa6ef126c5d2f84bd3affe0c59e48163674d19a6"
+  },
+  "items": [
+    {
+      "position": 1,
+      "task_id": "s7-eval-algebra-03",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "ca1c72af831e56e1",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 2,
+      "task_id": "s7-eval-algebra-03",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "fbb3f52a449f6bf6",
+      "retrieved_source_ids": [
+        "s7-fact-8876",
+        "s7-fact-8227",
+        "s7-fact-8577",
+        "s7-fact-8002",
+        "s7-fact-8708"
+      ]
+    },
+    {
+      "position": 3,
+      "task_id": "s7-eval-algebra-03",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "abb4f4bd37fefde3",
+      "retrieved_source_ids": [
+        "s7-fact-8876",
+        "s7-fact-8037",
+        "s7-fact-7694",
+        "s7-fact-7690",
+        "s7-fact-8227"
+      ]
+    },
+    {
+      "position": 4,
+      "task_id": "s7-eval-algebra-04",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "3d2fdd62361349e4",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 5,
+      "task_id": "s7-eval-algebra-04",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "e30d14b9b7d36522",
+      "retrieved_source_ids": [
+        "s7-fact-8154",
+        "s7-fact-7697",
+        "s7-fact-8838",
+        "s7-fact-8884",
+        "s7-fact-7901"
+      ]
+    },
+    {
+      "position": 6,
+      "task_id": "s7-eval-algebra-04",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "9f0b98b06edc9ba6",
+      "retrieved_source_ids": [
+        "s7-fact-8154",
+        "s7-fact-8838",
+        "s7-fact-7901",
+        "s7-fact-8872",
+        "s7-fact-7697"
+      ]
+    },
+    {
+      "position": 7,
+      "task_id": "s7-eval-algebra-01",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "5ad2cebcd2e4d405",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 8,
+      "task_id": "s7-eval-algebra-01",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "657b6ab0bc0a292e",
+      "retrieved_source_ids": [
+        "s7-fact-8479",
+        "s7-fact-8805",
+        "s7-fact-8271",
+        "s7-fact-7731",
+        "s7-fact-8432"
+      ]
+    },
+    {
+      "position": 9,
+      "task_id": "s7-eval-algebra-01",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "cacfefa7aadc3f1e",
+      "retrieved_source_ids": [
+        "s7-fact-8479",
+        "s7-fact-7783",
+        "s7-fact-8432",
+        "s7-fact-8640",
+        "s7-fact-7868"
+      ]
+    },
+    {
+      "position": 10,
+      "task_id": "s7-eval-algebra-02",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "8b3ae6fc21faf265",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 11,
+      "task_id": "s7-eval-algebra-02",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "349fd25584acd4bd",
+      "retrieved_source_ids": [
+        "s7-fact-7922",
+        "s7-fact-8872",
+        "s7-fact-7801",
+        "s7-fact-8976",
+        "s7-fact-8869"
+      ]
+    },
+    {
+      "position": 12,
+      "task_id": "s7-eval-algebra-02",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "c674647bb7302b6d",
+      "retrieved_source_ids": [
+        "s7-fact-7922",
+        "s7-fact-7801",
+        "s7-fact-7697",
+        "s7-fact-8884",
+        "s7-fact-7901"
+      ]
+    },
+    {
+      "position": 13,
+      "task_id": "s7-eval-calculus-03",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "653eb6a1df3345d5",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 14,
+      "task_id": "s7-eval-calculus-03",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "4dfd7907e6808210",
+      "retrieved_source_ids": [
+        "s7-fact-8708",
+        "s7-fact-8271",
+        "s7-fact-8577",
+        "s7-fact-8876",
+        "s7-fact-8002"
+      ]
+    },
+    {
+      "position": 15,
+      "task_id": "s7-eval-calculus-03",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "f61a25b075cd858a",
+      "retrieved_source_ids": [
+        "s7-fact-8708",
+        "s7-fact-8271",
+        "s7-fact-8577",
+        "s7-fact-8002",
+        "s7-fact-8103"
+      ]
+    },
+    {
+      "position": 16,
+      "task_id": "s7-eval-calculus-04",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "31c3e223a11e0e16",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 17,
+      "task_id": "s7-eval-calculus-04",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "aef356277c4b1c2b",
+      "retrieved_source_ids": [
+        "s7-fact-8614",
+        "s7-fact-8805",
+        "s7-fact-8577",
+        "s7-fact-7783",
+        "s7-fact-8704"
+      ]
+    },
+    {
+      "position": 18,
+      "task_id": "s7-eval-calculus-04",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "271fc2927a78f5fe",
+      "retrieved_source_ids": [
+        "s7-fact-8614",
+        "s7-fact-8577",
+        "s7-fact-8805",
+        "s7-fact-7868",
+        "s7-fact-8271"
+      ]
+    },
+    {
+      "position": 19,
+      "task_id": "s7-eval-calculus-01",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "979c88eb52dac024",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 20,
+      "task_id": "s7-eval-calculus-01",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "d7d4242fbf761635",
+      "retrieved_source_ids": [
+        "s7-fact-8532",
+        "s7-fact-8761",
+        "s7-fact-8860",
+        "s7-fact-7868",
+        "s7-fact-8227"
+      ]
+    },
+    {
+      "position": 21,
+      "task_id": "s7-eval-calculus-01",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "e940efe13bcc9cfa",
+      "retrieved_source_ids": [
+        "s7-fact-8532",
+        "s7-fact-8761",
+        "s7-fact-8860",
+        "s7-fact-8877",
+        "s7-fact-8479"
+      ]
+    },
+    {
+      "position": 22,
+      "task_id": "s7-eval-calculus-02",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "037a67fe78cd0483",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 23,
+      "task_id": "s7-eval-calculus-02",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "3f5040ae0a7730f8",
+      "retrieved_source_ids": [
+        "s7-fact-9031",
+        "s7-fact-8704",
+        "s7-fact-8227",
+        "s7-fact-8805",
+        "s7-fact-8876"
+      ]
+    },
+    {
+      "position": 24,
+      "task_id": "s7-eval-calculus-02",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "bf3e176f628135b6",
+      "retrieved_source_ids": [
+        "s7-fact-9031",
+        "s7-fact-8037",
+        "s7-fact-8227",
+        "s7-fact-8410",
+        "s7-fact-8103"
+      ]
+    },
+    {
+      "position": 25,
+      "task_id": "s7-eval-linear_algebra-03",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "9bd47e9782fced3a",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 26,
+      "task_id": "s7-eval-linear_algebra-03",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "89e6d89fcd38e73a",
+      "retrieved_source_ids": [
+        "s7-fact-8037",
+        "s7-fact-8976",
+        "s7-fact-8704",
+        "s7-fact-8227",
+        "s7-fact-8002"
+      ]
+    },
+    {
+      "position": 27,
+      "task_id": "s7-eval-linear_algebra-03",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "0a4420304e4e2f09",
+      "retrieved_source_ids": [
+        "s7-fact-8037",
+        "s7-fact-8002",
+        "s7-fact-7936",
+        "s7-fact-8369",
+        "s7-fact-8103"
+      ]
+    },
+    {
+      "position": 28,
+      "task_id": "s7-eval-linear_algebra-04",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "99601a7f9766c5fa",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 29,
+      "task_id": "s7-eval-linear_algebra-04",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "8e7d1d4870f4e731",
+      "retrieved_source_ids": [
+        "s7-fact-7694",
+        "s7-fact-8872",
+        "s7-fact-8227",
+        "s7-fact-8002",
+        "s7-fact-8704"
+      ]
+    },
+    {
+      "position": 30,
+      "task_id": "s7-eval-linear_algebra-04",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "ca4e59d674700159",
+      "retrieved_source_ids": [
+        "s7-fact-7694",
+        "s7-fact-8872",
+        "s7-fact-8838",
+        "s7-fact-8704",
+        "s7-fact-7690"
+      ]
+    },
+    {
+      "position": 31,
+      "task_id": "s7-eval-linear_algebra-01",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "fa1b97f60826c664",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 32,
+      "task_id": "s7-eval-linear_algebra-01",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "e13d3670b74e69e3",
+      "retrieved_source_ids": [
+        "s7-fact-8931",
+        "s7-fact-8410",
+        "s7-fact-8805",
+        "s7-fact-8591",
+        "s7-fact-8976"
+      ]
+    },
+    {
+      "position": 33,
+      "task_id": "s7-eval-linear_algebra-01",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "f0be7fe10034108d",
+      "retrieved_source_ids": [
+        "s7-fact-8931",
+        "s7-fact-8410",
+        "s7-fact-8369",
+        "s7-fact-8182",
+        "s7-fact-9031"
+      ]
+    },
+    {
+      "position": 34,
+      "task_id": "s7-eval-linear_algebra-02",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "d14376f031c6273b",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 35,
+      "task_id": "s7-eval-linear_algebra-02",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "3364775025b198e3",
+      "retrieved_source_ids": [
+        "s7-fact-7731",
+        "s7-fact-8473",
+        "s7-fact-7936",
+        "s7-fact-8103",
+        "s7-fact-7868"
+      ]
+    },
+    {
+      "position": 36,
+      "task_id": "s7-eval-linear_algebra-02",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "4753218c10d20aa1",
+      "retrieved_source_ids": [
+        "s7-fact-7731",
+        "s7-fact-7936",
+        "s7-fact-8473",
+        "s7-fact-7868",
+        "s7-fact-8805"
+      ]
+    },
+    {
+      "position": 37,
+      "task_id": "s7-eval-probability-03",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "52dccf7b7988ba7d",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 38,
+      "task_id": "s7-eval-probability-03",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "a87b54b89e39082e",
+      "retrieved_source_ids": [
+        "s7-fact-7801",
+        "s7-fact-7799",
+        "s7-fact-8976",
+        "s7-fact-8838",
+        "s7-fact-8591"
+      ]
+    },
+    {
+      "position": 39,
+      "task_id": "s7-eval-probability-03",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "a09ed7419bc7151d",
+      "retrieved_source_ids": [
+        "s7-fact-7801",
+        "s7-fact-7901",
+        "s7-fact-8838",
+        "s7-fact-8663",
+        "s7-fact-7697"
+      ]
+    },
+    {
+      "position": 40,
+      "task_id": "s7-eval-probability-04",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "c62b7f209dad87da",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 41,
+      "task_id": "s7-eval-probability-04",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "275fea188c338eba",
+      "retrieved_source_ids": [
+        "s7-fact-8884",
+        "s7-fact-7899",
+        "s7-fact-7697",
+        "s7-fact-8976",
+        "s7-fact-8154"
+      ]
+    },
+    {
+      "position": 42,
+      "task_id": "s7-eval-probability-04",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "3de28c0872470735",
+      "retrieved_source_ids": [
+        "s7-fact-8884",
+        "s7-fact-7697",
+        "s7-fact-8552",
+        "s7-fact-8976",
+        "s7-fact-8037"
+      ]
+    },
+    {
+      "position": 43,
+      "task_id": "s7-eval-probability-01",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "60b0c6f8ff128835",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 44,
+      "task_id": "s7-eval-probability-01",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "c98688d970866422",
+      "retrieved_source_ids": [
+        "s7-fact-8618",
+        "s7-fact-8704",
+        "s7-fact-7731",
+        "s7-fact-8103",
+        "s7-fact-8640"
+      ]
+    },
+    {
+      "position": 45,
+      "task_id": "s7-eval-probability-01",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "93d5cbf324647eeb",
+      "retrieved_source_ids": [
+        "s7-fact-8618",
+        "s7-fact-8640",
+        "s7-fact-7783",
+        "s7-fact-8103",
+        "s7-fact-7998"
+      ]
+    },
+    {
+      "position": 46,
+      "task_id": "s7-eval-probability-02",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "a9a9d8bb19f60673",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 47,
+      "task_id": "s7-eval-probability-02",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "edcc679257a4b62c",
+      "retrieved_source_ids": [
+        "s7-fact-7799",
+        "s7-fact-7801",
+        "s7-fact-8805",
+        "s7-fact-8672",
+        "s7-fact-8037"
+      ]
+    },
+    {
+      "position": 48,
+      "task_id": "s7-eval-probability-02",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "b6149f7f5cd868df",
+      "retrieved_source_ids": [
+        "s7-fact-7799",
+        "s7-fact-7801",
+        "s7-fact-8717",
+        "s7-fact-8037",
+        "s7-fact-8805"
+      ]
+    },
+    {
+      "position": 49,
+      "task_id": "s7-eval-statistics-03",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "812b9133ef51c313",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 50,
+      "task_id": "s7-eval-statistics-03",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "a9f28a82a301124d",
+      "retrieved_source_ids": [
+        "s7-fact-8672",
+        "s7-fact-8115",
+        "s7-fact-7799",
+        "s7-fact-8369",
+        "s7-fact-7901"
+      ]
+    },
+    {
+      "position": 51,
+      "task_id": "s7-eval-statistics-03",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "22631995f705dba6",
+      "retrieved_source_ids": [
+        "s7-fact-8672",
+        "s7-fact-8369",
+        "s7-fact-8838",
+        "s7-fact-8037",
+        "s7-fact-7899"
+      ]
+    },
+    {
+      "position": 52,
+      "task_id": "s7-eval-statistics-04",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "669992ce90d35540",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 53,
+      "task_id": "s7-eval-statistics-04",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "67f0bd4675b97aad",
+      "retrieved_source_ids": [
+        "s7-fact-8336",
+        "s7-fact-7901",
+        "s7-fact-7697",
+        "s7-fact-8672",
+        "s7-fact-8119"
+      ]
+    },
+    {
+      "position": 54,
+      "task_id": "s7-eval-statistics-04",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "077386d0a8342e93",
+      "retrieved_source_ids": [
+        "s7-fact-8336",
+        "s7-fact-7697",
+        "s7-fact-7901",
+        "s7-fact-8884",
+        "s7-fact-8109"
+      ]
+    },
+    {
+      "position": 55,
+      "task_id": "s7-eval-statistics-01",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "19371c842a4c64cf",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 56,
+      "task_id": "s7-eval-statistics-01",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "121ea5bdd5ac81f9",
+      "retrieved_source_ids": [
+        "s7-fact-8432",
+        "s7-fact-9040",
+        "s7-fact-7783",
+        "s7-fact-7731",
+        "s7-fact-7899"
+      ]
+    },
+    {
+      "position": 57,
+      "task_id": "s7-eval-statistics-01",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "037e776c4c5517bc",
+      "retrieved_source_ids": [
+        "s7-fact-8432",
+        "s7-fact-7783",
+        "s7-fact-9040",
+        "s7-fact-8479",
+        "s7-fact-8591"
+      ]
+    },
+    {
+      "position": 58,
+      "task_id": "s7-eval-statistics-02",
+      "variant": "baseline_v5",
+      "prompt_version": "math_answer_v5",
+      "prompt_fingerprint": "fd192cc203038e80",
+      "retrieved_source_ids": []
+    },
+    {
+      "position": 59,
+      "task_id": "s7-eval-statistics-02",
+      "variant": "bm25_v5",
+      "prompt_version": "math_answer_bm25_v5",
+      "prompt_fingerprint": "667deca09cede58c",
+      "retrieved_source_ids": [
+        "s7-fact-8252",
+        "s7-fact-7783",
+        "s7-fact-7799",
+        "s7-fact-9040",
+        "s7-fact-8532"
+      ]
+    },
+    {
+      "position": 60,
+      "task_id": "s7-eval-statistics-02",
+      "variant": "hybrid_v5",
+      "prompt_version": "math_answer_hybrid_v5",
+      "prompt_fingerprint": "954034b67b9b7efa",
+      "retrieved_source_ids": [
+        "s7-fact-8252",
+        "s7-fact-7899",
+        "s7-fact-8838",
+        "s7-fact-8672",
+        "s7-fact-7998"
+      ]
+    }
+  ],
+  "manifest_fingerprint": "b5ebc7acae376c685314edc2a5bd524946c69b3c89a1292265a7a2c2dde42465"
+}
