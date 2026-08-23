@@ -47,7 +47,8 @@ class Stage7ArtifactTests(unittest.TestCase):
         text = "\n".join(path.read_text(encoding="utf-8", errors="ignore") for path in paths if path.suffix.lower() in {".py", ".md", ".json", ".jsonl", ".txt", ".ipynb"})
         self.assertNotRegex(text, r"(?i)Bearer\s+[A-Za-z0-9._~+/=-]{8,}")
         self.assertNotRegex(text, r"\bsk-[A-Za-z0-9_-]{8,}\b")
-        self.assertNotIn("C:\\Users\\yybq", text); self.assertNotIn("E:\\work\\project", text)
+        self.assertNotRegex(text, r"[A-Za-z]:\\Users\\[^\\\s]+")
+        self.assertNotRegex(text, r"[A-Za-z]:\\work\\project")
 
 
 if __name__ == "__main__": unittest.main()
