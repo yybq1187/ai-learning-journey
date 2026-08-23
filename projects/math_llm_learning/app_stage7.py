@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -10,6 +11,12 @@ import streamlit as st
 
 
 ROOT = Path(__file__).resolve().parent
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from settings import load_settings
+from stage7_live_support import execute_exploratory, preview_exploratory
+from stage7_retrieval import Stage7Retriever, load_real_encoder, load_stage7_corpus
 RESULTS = ROOT / "reports" / "stage7_results.jsonl"
 TASKS = ROOT / "data" / "math_tasks_v5.jsonl"
 
@@ -25,9 +32,21 @@ st.warning("解释未经人工严谨性复核；引用 ID 与 claim 对齐不等
 mode = st.radio("模式", ["离线浏览", "单题探索说明"], horizontal=True)
 
 if mode == "单题探索说明":
-    st.info("探索性调用不属于冻结 60 项。为了避免误触，本公开页面只展示调用前检查项，不自动执行。")
-    st.checkbox("我了解此次操作会发起一次真实模型调用", key="stage7_live_confirm")
-    st.button("探索性调用（当前验收禁用）", disabled=True)
+    st.info("探索性调用不属于冻结 60 项；每次点击只允许一个任务和一个变体，并写入 Git 忽略日志。正式验收不会点击按钮。")
+    all_tasks = [row for row in read_jsonl(TASKS) if row["split"] == "evaluation"]
+    task_by_id = {row["task_id"]: row for row in all_tasks}
+    task_id = st.selectbox("任务", list(task_by_id))
+    live_variant = st.selectbox("变体", ["baseline_v5", "bm25_v5", "hybrid_v5"])
+    @st.cache_resource(show_spinner="加载本地稠密检索模型…")
+    def live_retriever():
+        records, _ = load_stage7_corpus()
+        return Stage7Retriever(records, load_real_encoder())
+    retriever = live_retriever()
+    st.json(preview_exploratory(task_by_id[task_id], live_variant, retriever))
+    confirmed = st.checkbox("我了解此次操作会发起一次真实模型调用", key="stage7_live_confirm")
+    if st.button("执行一次探索性调用", disabled=not confirmed):
+        with st.spinner("正在执行单题调用…"):
+            st.json(execute_exploratory(load_settings(), task_by_id[task_id], live_variant, retriever, acknowledged=confirmed))
     st.stop()
 
 rows = read_jsonl(RESULTS); tasks = {row["task_id"]: row for row in read_jsonl(TASKS) if row["split"] == "evaluation"}

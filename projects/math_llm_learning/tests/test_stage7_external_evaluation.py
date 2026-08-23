@@ -23,6 +23,7 @@ from llm_api import CallResult
 from settings import LLMSettings
 from stage6_codex_telemetry import CodexExecutionTelemetry, Stage6CodexOutcome
 from stage7_event_store import append_event, load_events, terminal_keys, verify_chain
+from stage7_live_support import execute_exploratory, preview_exploratory
 from stage7_prompting import render_prompt_v5
 from stage7_retrieval import Stage7Retriever, load_stage7_corpus, ranking_metrics
 from structured_output_v5 import parse_structured_answer_v5
@@ -197,6 +198,22 @@ class Stage7FakeIntegrationTests(unittest.TestCase):
             self.assertEqual(Counter(v for _, v in calls), Counter(baseline_v5=20, bm25_v5=20, hybrid_v5=20))
             self.assertEqual([x.position for x in stage7_experiment.build_plan()], list(range(1, 61)))
             self.assertEqual(verify_chain(load_events(event_path)), [])
+
+    def test_exploratory_call_requires_ack_and_calls_once(self):
+        records, _ = load_stage7_corpus(); retriever = Stage7Retriever(records, FakeEncoder())
+        task = evaluation_tasks_v5()[0]; calls = []
+        def caller(settings, request, schema):
+            calls.append(request.task_id)
+            source = next(row for row in records if row["source_id"] == request.allowed_source_ids[0]) if request.allowed_source_ids else None
+            citations = [] if source is None else [{"source_id": source["source_id"], "evidence_unit_id": source["evidence_units"][0]["evidence_unit_id"], "claim_ids": source["evidence_units"][0]["supported_claim_ids"], "supports": "answer_value"}]
+            answer = {"task_id": task["task_id"], "selected_option": task["correct_option"], "answer_value": task["correct_option"], "short_answer": task["correct_option"], "explanation_summary": "fake", "knowledge_points": [task["topic"]], "confidence_percent": 80, "needs_review": False, "citations": citations, "tool_evidence_ids": []}
+            return Stage6CodexOutcome(CallResult("success", json.dumps(answer), 1, 1, 2, 1, None, None, None), CodexExecutionTelemetry(True, 1, 1, 1, 1, 1, 0, 1, None, "success", True))
+        settings = LLMSettings(None, None, None, None, "responses", "prompt", 60, None, None)
+        self.assertNotIn("correct_option", preview_exploratory(task, "baseline_v5", retriever)["task"])
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError): execute_exploratory(settings, task, "baseline_v5", retriever, acknowledged=False, caller=caller, log_path=Path(directory) / "x.jsonl")
+            result = execute_exploratory(settings, task, "baseline_v5", retriever, acknowledged=True, caller=caller, log_path=Path(directory) / "x.jsonl")
+        self.assertEqual(result["call_status"], "success"); self.assertEqual(calls, [task["task_id"]])
 
 
 if __name__ == "__main__": unittest.main()
