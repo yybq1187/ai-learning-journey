@@ -262,3 +262,28 @@ $codexBin = 'C:\path\to\current\codex.exe'
 ## 数据与公开边界
 
 任务来自我编写的学习样例，不代表真实题库或通用数学基准。阶段四固定集在设计时已经可见；阶段五和阶段六正式任务虽在冻结后才调用，仍是自编协议封存小样本。参考答案只用于回答生成后的评测。教材片段的署名、许可和改动说明见 `THIRD_PARTY_NOTICES.md`，其中 OpenStax 内容包含非商业限制。真实 API 密钥、完整原始运行日志、浏览器验收截图和缓存只保存在 Git 忽略目录。公开内容只保留源码、自编任务、许可边界清楚的固定语料与 evidence units、脱敏结果、图表、notebook 和学习记录。所有 explanation 均未进行人工数学严谨性复核；引用 ID 和 evidence-unit 机械检查也不等于内容支持。
+
+## 阶段七：外部任务、混合检索与事件链
+
+我在阶段七停止使用新自编题作为正式评测集，转而固定 MMLU-Pro math 的完整 data revision，再按答案无关规则选择 60 道题。development、calibration 和 evaluation 各 20 条；每个集合五主题各 4 条、确定性题和概念题各 10 条。正式 20 条外部题对 baseline、BM25 和 hybrid 各运行一次，共 60 个初始调用。
+
+核心答案由外部标准选项直接判断。`math_answer_v5` 同时保留 `answer_value`、简短解释、0—100 置信度和 source→evidence unit→claim 引用，但 explanation 不参与核心选项正确性。阶段七不使用数学工具，也不修改 v1—v4 历史契约。
+
+检索固定为 BM25 Top-5、多语种 MiniLM 稠密 Top-5，以及等权 RRF Top-5。事实卡与任务一一关联，目的是建立可审计的受控引用链；因此 Recall 较高不能外推为开放域检索能力。历史 OpenStax 片段不会进入阶段七请求，加载器只接受 `project_authored_math_fact`。
+
+冻结的 60/60 调用全部成功并通过 v5 结构检查。标准选项通过为 baseline 16/20、BM25 20/20、hybrid 19/20；BM25 与 hybrid Recall@5 都是 1.000，dense 为 0.983。baseline→BM25 的差异为 +0.20，McNemar exact `p=0.125`；baseline→hybrid 为 +0.15，`p=0.25`。这些统计只作小样本描述。40 个带检索回答在自动 source/unit/claim 链路检查中均为 40/40，但这仍不是独立人工数学审阅。
+
+60 个计划项各有一次 request intent 和一次 process start，最终均为 `logged`；共保存 600 条事件，SHA-256 前驱链完整。该机制证明本地追加日志没有静默改写，但 Codex CLI 没有项目可控幂等键，所以我只声明 at-most-one automatic attempt，不声称跨崩溃 exactly-once。
+
+离线复现与界面：
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\stage7_experiment.py --dry-run
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\make_stage7_figures.py
+.\.venv\Scripts\python.exe projects\math_llm_learning\src\build_stage7_notebook.py
+.\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app_stage7.py
+```
+
+普通复现不执行 `--execute`。60 个初始项已经完成，任何额外探索性调用都不是冻结实验的一部分。完整结果见 [`reports/STAGE7_SUMMARY.md`](reports/STAGE7_SUMMARY.md)，冻结协议见 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)。
