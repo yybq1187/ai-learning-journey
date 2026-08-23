@@ -1,0 +1,36 @@
+# 本项目使用独立的 WSL Python 环境，避免污染已有学习项目。
+.venv/
+
+# 原始数据、处理中间文件和可再生成的数据缓存不进入 Git。
+data/raw/
+data/processed/
+data/cache/
+
+# 训练权重、优化器状态和 TensorBoard 原始日志只保留在本地。
+artifacts/
+checkpoints/
+tensorboard/
+saved_model/
+*.keras
+*.h5
+*.weights.h5
+*.ckpt
+*.ckpt.*
+
+# Python、Notebook、测试和编辑器产生的本地文件。
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# 本地环境变量和临时文件。
+.env
+.env.*
+!.env.example
+*.tmp
+*.log

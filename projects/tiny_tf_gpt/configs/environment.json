@@ -1,0 +1,8 @@
+{
+  "schema_version": "tiny_tf_gpt.environment.v1",
+  "seed": 20260824,
+  "matrix_size": 256,
+  "linear_regression_steps": 160,
+  "linear_regression_learning_rate": 0.05,
+  "enable_op_determinism": true
+}

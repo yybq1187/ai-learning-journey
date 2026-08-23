@@ -1,0 +1,107 @@
+{
+  "schema_version": "tiny_tf_gpt.environment_report.v1",
+  "generated_at_utc": "2026-08-23T18:51:16.705964+00:00",
+  "runtime": {
+    "python_version": "3.13.15",
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1",
+    "system": "Linux",
+    "machine": "x86_64",
+    "wsl": true
+  },
+  "configuration": {
+    "seed": 20260824,
+    "matrix_size": 256,
+    "enable_op_determinism": true
+  },
+  "devices": {
+    "cpu_count": 1,
+    "gpu_count": 1,
+    "cpus": [
+      {
+        "logical_name": "/physical_device:CPU:0",
+        "device_type": "CPU",
+        "device_name": "unknown",
+        "compute_capability": []
+      }
+    ],
+    "gpus": [
+      {
+        "logical_name": "/physical_device:GPU:0",
+        "device_type": "GPU",
+        "device_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "compute_capability": [
+          12,
+          0
+        ]
+      }
+    ],
+    "memory_growth": [
+      {
+        "device": "/physical_device:GPU:0",
+        "enabled": true
+      }
+    ]
+  },
+  "probes": {
+    "cpu": {
+      "requested_device": "/CPU:0",
+      "status": "passed",
+      "matrix_shape": [
+        256,
+        256
+      ],
+      "tensor_device": "/job:localhost/replica:0/task:0/device:CPU:0",
+      "actual_device_matches_request": true,
+      "finite_values": true,
+      "parameter_updated": true,
+      "product_mean": -0.02534940466284752,
+      "gradient": [
+        42.0,
+        -12.0
+      ],
+      "value_before": [
+        2.0,
+        -1.0
+      ],
+      "value_after": [
+        1.5800000429153442,
+        -0.8799999952316284
+      ],
+      "latency_ms": 303.991
+    },
+    "gpu": {
+      "requested_device": "/GPU:0",
+      "status": "passed",
+      "matrix_shape": [
+        256,
+        256
+      ],
+      "tensor_device": "/job:localhost/replica:0/task:0/device:GPU:0",
+      "actual_device_matches_request": true,
+      "finite_values": true,
+      "parameter_updated": true,
+      "product_mean": -0.025350624695420265,
+      "gradient": [
+        42.0,
+        -12.0
+      ],
+      "value_before": [
+        2.0,
+        -1.0
+      ],
+      "value_after": [
+        1.5800000429153442,
+        -0.8799999952316284
+      ],
+      "latency_ms": 1372.394
+    }
+  },
+  "summary": {
+    "cpu_probe_passed": true,
+    "gpu_detected": true,
+    "gpu_probe_passed": true,
+    "required_probes_passed": true,
+    "status": "passed"
+  }
+}

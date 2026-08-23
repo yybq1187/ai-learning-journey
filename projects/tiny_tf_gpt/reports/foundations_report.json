@@ -1,0 +1,80 @@
+{
+  "schema_version": "tiny_tf_gpt.foundations.v1",
+  "generated_at_utc": "2026-08-23T18:51:53.673050+00:00",
+  "gradient_check": {
+    "function": "y=(w*x+b)^2",
+    "inputs": {
+      "w": 2.0,
+      "b": 1.0,
+      "x": 3.0
+    },
+    "analytic": {
+      "dy_dw": 42.0,
+      "dy_db": 14.0
+    },
+    "autodiff": {
+      "dy_dw": 42.0,
+      "dy_db": 14.0
+    },
+    "absolute_differences": {
+      "dy_dw": 0.0,
+      "dy_db": 0.0
+    },
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  "linear_regression": {
+    "target_function": "y=3*x+2",
+    "sample_count": 41,
+    "steps": 160,
+    "learning_rate": 0.05,
+    "initial_loss": 7.149999618530273,
+    "final_loss": 3.52404204022605e-05,
+    "loss_decreased": true,
+    "learned_weight": 2.9899656772613525,
+    "learned_bias": 1.9999995231628418,
+    "loss_trace": [
+      {
+        "step": 1,
+        "loss": 7.149999618530273
+      },
+      {
+        "step": 20,
+        "loss": 0.8864750862121582
+      },
+      {
+        "step": 40,
+        "loss": 0.19671140611171722
+      },
+      {
+        "step": 60,
+        "loss": 0.04706314206123352
+      },
+      {
+        "step": 80,
+        "loss": 0.0113145112991333
+      },
+      {
+        "step": 100,
+        "loss": 0.002720979740843177
+      },
+      {
+        "step": 120,
+        "loss": 0.000654360803309828
+      },
+      {
+        "step": 140,
+        "loss": 0.00015736339264549315
+      },
+      {
+        "step": 160,
+        "loss": 3.784269210882485e-05
+      }
+    ]
+  },
+  "summary": {
+    "analytic_matches_autodiff": true,
+    "loss_decreased": true,
+    "status": "passed"
+  }
+}

@@ -1,0 +1,16 @@
+# TensorFlow 2.21 is the first stable release used by this project.
+# The [and-cuda] extra is the official Linux/WSL2 GPU installation path.
+tensorflow[and-cuda]==2.21.0
+
+# Tokenizer, analysis, notebook, visualization and offline app dependencies.
+keras-hub>=0.24,<0.25
+pandas>=2.2,<3
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+jupyterlab>=4.4,<5
+nbconvert>=7.16,<8
+streamlit>=1.45,<2
+
+# uv 创建的虚拟环境默认不包含 pip；显式安装后可以使用熟悉的
+# `python -m pip check` 命令完成依赖一致性验收。
+pip>=25,<27

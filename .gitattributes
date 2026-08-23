@@ -1,11 +1,16 @@
 * text=auto
 /.gitattributes text eol=lf
 /.gitignore text eol=lf
+.gitignore text eol=lf
+*.example text eol=lf
 requirements.txt text eol=lf
 *.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
 *.md text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
 *.txt text eol=lf
+*.toml text eol=lf
 *.pdf binary
 *.png binary
