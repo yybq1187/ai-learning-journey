@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "math_answer_v4.schema.json",
+  "title": "阶段六类型化数学回答结构",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id", "answer_type", "answer_value", "short_answer", "explanation",
+    "knowledge_points", "confidence", "needs_review", "citations", "tool_evidence_ids"
+  ],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "answer_type": {
+      "type": "string",
+      "enum": ["rational", "decimal", "equation_solution", "symbolic_expression", "boolean", "concept"]
+    },
+    "answer_value": {"type": "string", "minLength": 1, "maxLength": 240},
+    "short_answer": {"type": "string", "minLength": 1, "maxLength": 400},
+    "explanation": {"type": "string", "minLength": 1, "maxLength": 1800},
+    "knowledge_points": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": {"type": "string", "minLength": 1, "maxLength": 100}
+    },
+    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    "needs_review": {"type": "boolean"},
+    "citations": {
+      "type": "array", "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "evidence_unit_id", "supports"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1, "maxLength": 160},
+          "evidence_unit_id": {"type": "string", "minLength": 1, "maxLength": 180},
+          "supports": {"type": "string", "enum": ["answer_value", "short_answer", "explanation"]}
+        }
+      }
+    },
+    "tool_evidence_ids": {
+      "type": "array", "maxItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 180}
+    }
+  }
+}
