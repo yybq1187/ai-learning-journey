@@ -36,6 +36,13 @@ class Stage7ArtifactTests(unittest.TestCase):
         figures = sorted((ROOT / "reports" / "figures" / "stage7").glob("*.png"))
         self.assertEqual(len(figures), 7); self.assertTrue(all(path.stat().st_size > 10_000 for path in figures))
 
+    def test_retrieval_resource_report_is_explicitly_posthoc(self):
+        report = json.loads((ROOT / "reports" / "stage7_retrieval_resource_report.json").read_text(encoding="utf-8"))
+        self.assertTrue(report["created_after_formal_calls"])
+        self.assertFalse(report["replaces_frozen_retrieval_metrics"])
+        self.assertEqual(set(report["methods"]), {"bm25", "dense", "hybrid"})
+        self.assertTrue(all(values["query_latency_ms_p95"] >= 0 for values in report["methods"].values()))
+
     def test_blind_packet_hides_variant_answer_and_metrics(self):
         rows = [json.loads(line) for line in (ROOT / "reports" / "stage7_blind_review_packet.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         self.assertEqual(len(rows), 20)

@@ -286,4 +286,4 @@ $env:TRANSFORMERS_OFFLINE = '1'
 .\.venv\Scripts\python.exe -m streamlit run projects\math_llm_learning\app_stage7.py
 ```
 
-普通复现不执行 `--execute`。60 个初始项已经完成，任何额外探索性调用都不是冻结实验的一部分。完整结果见 [`reports/STAGE7_SUMMARY.md`](reports/STAGE7_SUMMARY.md)，冻结协议见 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)。
+普通复现不执行 `--execute`。60 个初始项已经完成，任何额外探索性调用都不是冻结实验的一部分。完整结果见 [`reports/STAGE7_SUMMARY.md`](reports/STAGE7_SUMMARY.md)，检索延迟与 expected-claim coverage 的结果后资源测量见 [`reports/stage7_retrieval_resource_report.json`](reports/stage7_retrieval_resource_report.json)，冻结协议见 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)。
