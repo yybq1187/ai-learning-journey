@@ -1,8 +1,8 @@
-# 数学大模型学习原型：阶段二至阶段五
+# 数学大模型学习原型：阶段二至阶段七
 
-这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；阶段三把重点转向评测有效性、任务集质量和引用内容支持；阶段四验证短答案契约、受控数学工具和确定性路由；阶段五进一步建立全新协议封存任务、类型化答案评测器、evidence-unit 引用和题面改写稳健性分析。
+这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；随后逐步研究评测有效性、短答案契约、受控数学工具、协议冻结、跨表示数学值、概念语法、外部公开任务、混合检索和可验证事件链。
 
-我不按固定周次组织项目，而按可以运行和检查的成果模块推进。阶段二路线见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)，阶段三路线见 [`STAGE3_PLAN.md`](STAGE3_PLAN.md)，阶段四记录见 [`STAGE4_PLAN.md`](STAGE4_PLAN.md)，阶段五的预冻结协议与真实结果见 [`STAGE5_PLAN.md`](STAGE5_PLAN.md)。
+我不按固定周次组织项目，而按可以运行和检查的成果模块推进。各阶段的实施边界见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)、[`STAGE3_PLAN.md`](STAGE3_PLAN.md)、[`STAGE4_PLAN.md`](STAGE4_PLAN.md)、[`STAGE5_PLAN.md`](STAGE5_PLAN.md)、[`STAGE6_PLAN.md`](STAGE6_PLAN.md) 和 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)；真实结果和限制集中保存在 `reports/` 中。
 
 ## 当前已经完成
 
@@ -33,6 +33,12 @@
 - 在原 40 条语料上建立 80 个 evidence units，并完成 30 个检索项的非独立支持审核；
 - 冻结 20 条正式任务和 50 项矩阵，使用 `gpt-5.6-terra`、Codex CLI、`low` 完成全部初始项记录；
 - 阶段五脱敏结果、五组稳健性分析、阶段四 v3 回放、六张图、已执行 Notebook 和 Streamlit 学习助手 v3。
+- 80 条全新阶段六任务、统一数学值接口、预注册概念语法和 120 条人工离线回归样例；
+- 阶段六 50/50 项调用与结构成功，自动决策覆盖为 38/50，十个受控工具项的回答一致性为 10/10；
+- 固定 MMLU-Pro revision 的 60 条外部数学任务，以及不含标准答案和上游推理文本的公开输入快照；
+- 60 张项目自编数学事实卡、120 个 evidence units、多语种稠密检索和等权 RRF 混合检索；
+- 阶段七 60/60 项调用与结构成功，选项通过为 baseline 16/20、BM25 20/20、hybrid 19/20；
+- 600 条状态转换事件的 SHA-256 哈希链、脱敏结果、七张图、已执行 Notebook 和 Streamlit 离线界面。
 
 ## 当前目录
 
@@ -99,6 +105,23 @@
 | `app_stage5.py` | Streamlit 学习助手 v3：正式结果、稳健性、证据审核与单题探索模式。|
 | `notebooks/stage5_robust_evaluation.ipynb` | 只读取公开报告的阶段五已执行 Notebook。|
 | `reports/STAGE5_SUMMARY.md` | 阶段五真实结果、失败、资源、诊断和限制总结。|
+| `STAGE6_PLAN.md` | 阶段六统一数学值、概念语法、分层遥测和 50 项封存实验边界。|
+| `data/math_tasks_v4.jsonl` | 阶段六 80 条新任务及模型输入与本地评测字段。|
+| `data/stage6_freeze_manifest.json` | 阶段六任务、评测器、提示词、工具、模型和 50 项顺序的冻结指纹。|
+| `src/evaluation_v4.py` | Fraction、Decimal、方程解、受限符号表达式与概念语法的 v4 评测器。|
+| `data/concept_grammars_v4.json` | required、forbidden、否定和冲突组成的预注册概念语法。|
+| `src/stage6_experiment.py` | 阶段六 dry-run、真实调用、恢复、分层遥测和脱敏报告入口。|
+| `reports/STAGE6_SUMMARY.md` | 阶段六真实结果、自动 abstention、工具、检索和限制总结。|
+| `STAGE7_PLAN.md` | 阶段七外部任务、混合检索、claim 引用链与事件溯源边界。|
+| `data/stage7_external_snapshot.json` | 固定 revision 的外部任务来源、许可、选择规则和文件哈希。|
+| `data/stage7_claim_sources.jsonl` | 60 张项目自编数学事实卡。|
+| `data/stage7_evidence_units.jsonl` | 与事实卡对应的 120 个双语 evidence units。|
+| `data/stage7_task_claim_contracts.json` | 不进入模型输入的 task—claim 预注册对齐契约。|
+| `schemas/math_answer_v5.schema.json` | 选项答案、百分比置信度和 claim 级引用的回答契约。|
+| `src/stage7_retrieval.py` | BM25、多语种稠密检索和固定参数 RRF。|
+| `src/stage7_event_store.py` | 请求意图和状态转换的追加式哈希链事件日志。|
+| `src/stage7_experiment.py` | 阶段七 60 项矩阵、dry-run、真实执行、恢复和公开结果入口。|
+| `reports/STAGE7_SUMMARY.md` | 阶段七外部任务实验、检索对照、资源、失败和限制总结。|
 
 ## 运行当前内容
 
