@@ -2,6 +2,8 @@
 
 这是我在阶段一数据与模型基础之上继续推进的学习项目。我从 10 条固定自编数学任务开始，练习提示词、结构化输出、真实调用、实验记录、本地检索和轻量界面；随后逐步研究评测有效性、短答案契约、受控数学工具、协议冻结、跨表示数学值、概念语法、外部公开任务、混合检索和可验证事件链。
 
+> **当前状态：阶段二至阶段七已经完成，项目进入维护模式。** 我保留各阶段冻结结果和失败记录，后续不再为了改善指标重跑历史实验。完整结项边界见仓库根目录 [`PROJECT_CLOSEOUT.md`](../../PROJECT_CLOSEOUT.md)。
+
 我不按固定周次组织项目，而按可以运行和检查的成果模块推进。各阶段的实施边界见 [`STAGE2_PLAN.md`](STAGE2_PLAN.md)、[`STAGE3_PLAN.md`](STAGE3_PLAN.md)、[`STAGE4_PLAN.md`](STAGE4_PLAN.md)、[`STAGE5_PLAN.md`](STAGE5_PLAN.md)、[`STAGE6_PLAN.md`](STAGE6_PLAN.md) 和 [`STAGE7_PLAN.md`](STAGE7_PLAN.md)；真实结果和限制集中保存在 `reports/` 中。
 
 ## 当前已经完成
