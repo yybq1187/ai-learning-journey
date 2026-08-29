@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”和阶段 C“字符语料与无泄漏数据管线”已经完成并验证。我已经建立独立环境、CPU/GPU 实算检查、基础训练闭环，并真实下载和校验 Tiny Shakespeare，完成连续切分、训练集字符词表、下一字符滑动窗口和已执行 Notebook；还没有定义或训练 Bigram、注意力或 GPT 模型。
+阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”、阶段 C“字符语料与无泄漏数据管线”和阶段 D“字符级 Bigram 基线”已经完成并验证。我已经建立独立环境、CPU/GPU 实算检查、基础训练闭环，并真实下载和校验 Tiny Shakespeare，完成连续切分、训练集字符词表、下一字符滑动窗口，以及一个真实训练、恢复和测试的最小语言模型实验。阶段 D 仍没有注意力、Transformer 或 GPT 结构。
 
 我会把后续状态明确区分为：
 
@@ -45,6 +45,12 @@ bash scripts/tf_python.sh scripts/build_stage_b_notebook.py
 bash scripts/tf_python.sh scripts/download_text_data.py --execute
 bash scripts/tf_python.sh scripts/prepare_char_data.py
 bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
+
+# 阶段 D：先检查、再冒烟，最后才执行正式训练。
+bash scripts/tf_python.sh scripts/run_stage_d_bigram.py --dry-run
+bash scripts/tf_python.sh scripts/run_stage_d_smoke.py
+bash scripts/tf_python.sh scripts/run_stage_d_bigram.py --execute
+bash scripts/tf_python.sh scripts/build_stage_d_notebook.py
 bash scripts/tf_python.sh -m unittest discover -s tests -v
 ```
 
@@ -93,6 +99,19 @@ reports/stage_c_data_report.json
 notebooks/02_character_data_pipeline.ipynb
 ```
 
+阶段 D 会公开生成：
+
+```text
+reports/stage_d_bigram_report.json
+reports/STAGE_D_SUMMARY.md
+reports/figures/stage_d_loss_curve.png
+reports/figures/stage_d_baseline_comparison.png
+reports/figures/stage_d_transition_heatmap.png
+notebooks/03_bigram_language_model.ipynb
+```
+
+最佳权重、冒烟报告和训练恢复状态写入 `artifacts/stage_d_bigram/`，该目录已由 Git 忽略。正式命令会训练模型和读取测试集；它不是日常检查命令，也不应在只想浏览报告时重复运行。
+
 报告只保存复现所需的公开字段，不保存用户名、虚拟环境绝对路径、认证信息或完整本地命令。
 
 `setup_wsl.sh` 会按照 TensorFlow 官方说明，在项目 `.venv` 内配置 NVIDIA
@@ -129,7 +148,7 @@ tiny_tf_gpt/
 └── requirements.txt
 ```
 
-## 当前准备阶段的完成标准
+## 环境准备的完成标准
 
 - 独立分支和目录已经建立；
 - WSL2 中的 Python 3.13 虚拟环境可以复现；
@@ -177,12 +196,28 @@ bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
 
 原始文本、处理正文和 token ID 都在 Git 忽略目录。公开仓库只保存下载配置、来源与内容哈希、切分清单、词表、脱敏统计和自编测试。阶段 C 没有模型参数、训练损失、困惑度或生成结果。
 
+## 阶段 D 的学习闭环
+
+阶段 D 的完整结果见 [`reports/STAGE_D_SUMMARY.md`](reports/STAGE_D_SUMMARY.md)，机器可读指标见 [`reports/stage_d_bigram_report.json`](reports/stage_d_bigram_report.json)。我实现了三层对照：
+
+- 均匀分布基线：零 logits 下理论交叉熵为 `log(66)`，perplexity 为 66；
+- 计数式 Bigram：只统计训练区间的相邻字符，使用 Laplace 平滑；
+- 可训练 Bigram：一个 `66×66` 的 logits 表，共 4,356 个参数，通过 `GradientTape` 和 Adam 学习。
+
+正式实验最多训练 12 个 epoch，只根据验证 loss 保存最佳 checkpoint，最终恢复第 9 个 epoch 的权重后评估测试集。最佳模型验证 loss 为 `2.468773`、perplexity 为 `11.807947`；测试 loss 为 `2.490513`、perplexity 为 `12.067465`、token accuracy 为 `0.270869`。计数式 Bigram 的测试 loss 为 `2.489577`，与可训练模型接近，符合两者都只建模一阶字符转移的结构预期。
+
+第一次正式运行已经完成训练、checkpoint 恢复和测试计算，但在写报告时读取 Keras 包装变量的 `.device` 属性失败。修复只改变设备信息的读取方式，没有修改模型、数据或超参数；随后用同一配置确定性重跑。因此公开报告中的成功运行只评估测试集一次，但本地两次运行合计读取测试集两次。这个事实保存在 `execution_audit`，第一次结果没有用于调参或选择模型。
+
+生成样例使用同一最佳 checkpoint、固定 prompt 和 stateless seed，比较 greedy 与温度 `0.5/1.0/1.5`。样例能出现局部英文字符模式和换行，但不能保持人物、句法或长距离语义，这正是 Bigram 只看当前一个字符的预期限制。
+
 ## 已知边界
 
 - 设备可用不代表后续长训练一定稳定，因此正式训练前仍需要单 batch 和短步数冒烟；
 - TensorFlow 设备识别不是充分证据，项目使用真实张量计算和梯度更新作为验收；
-- 当前基础示例不是语言模型训练结果；
+- 阶段 D 已经有真实语言模型训练结果，但它只是 Bigram 基线；
 - 字符数据只来自一份英文戏剧文本，不能代表开放域或中文分布；
 - 连续切分避免窗口跨界，但相邻集合仍来自同一作品；
-- 当前 `tf.data` 文本窗口已经完成，但尚未用于任何语言模型训练；
+- 长度 128 的训练窗口只提供并行监督位置，Bigram 的有效上下文仍是 1 个字符；
+- token accuracy 容易被空格、换行和高频字符影响，不能单独表示文本质量；
+- 验证和测试都来自同一作品的连续后段，结果不能外推到其他作者、中文或开放域文本；
 - 后续字符模型、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。

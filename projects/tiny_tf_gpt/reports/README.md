@@ -10,6 +10,11 @@
 - `STAGE_B_SUMMARY.md`：阶段 B 中文学习总结、验收与限制。
 - `stage_c_data_report.json`：阶段 C 来源、清洗、连续切分、字符词表和窗口统计；
 - `STAGE_C_SUMMARY.md`：阶段 C 中文学习总结、数据边界与下一步。
+- `stage_d_bigram_report.json`：阶段 D 冻结配置、训练历史、三种基线、测试指标、生成样例和执行审计；
+- `STAGE_D_SUMMARY.md`：阶段 D 中文学习总结、真实失败、结果与边界；
+- `figures/stage_d_loss_curve.png`：训练与验证交叉熵曲线；
+- `figures/stage_d_baseline_comparison.png`：均匀、计数和可训练 Bigram 对照；
+- `figures/stage_d_transition_heatmap.png`：部分字符的已学习转移概率。
 
 后续模型权重、原始 TensorBoard event 和本地训练状态不会放在这里，它们保留
 在 Git 忽略目录；公开报告只保存必要指标和有限生成样例。
