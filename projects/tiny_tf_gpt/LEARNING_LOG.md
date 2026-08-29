@@ -85,9 +85,22 @@ Keras 内置 `MultiHeadAttention(use_causal_mask=True)` 只用于独立检查输
 
 阶段 E 没有读取任何文本切分，没有使用阶段 D 测试指标，没有保存权重，也没有训练语言模型。两张 heatmap 来自合成输入和随机初始化参数，只用于观察 mask 和张量方向。
 
+## 阶段 F：Pre-LN Transformer Block 与字符级 Decoder-only GPT
+
+我把阶段 E 的手写注意力放入 Pre-LN Block，并增加两层 LayerNorm、两条残差、`Dense → exact GELU → Dense → Dropout` 前馈网络。完整模型在 Block 前加入 66 项字符 token embedding 和 128 个可学习位置 embedding，四个 Block 后再经过 final LayerNorm 与独立词表投影。输入 embedding 和输出头没有共享权重，实际参数量严格为 824,576。
+
+我先用完整公开接口统一建立模型变量，再记录 `[2,16] → [2,16,66]` 的前向形状。每个 Block 都保持 `[2,16,128]`，四层注意力概率分别为 `[2,4,16,16]`；最大上下文 `[1,128]` 也能得到 `[1,128,66]`。相同 token 在两个位置的 token embedding 完全一致，加入不同 position embedding 后表示不同，这让我可以把“字符是什么”和“字符在哪里”分开理解。
+
+完整模型的因果测试仍使用两组前缀相同、未来不同的合成 ID。前缀 logits 和四层前缀注意力最大差都是 0，每层未来位置权重为 0。这个结果说明因果边界穿过 embedding、四个 Block、final LayerNorm 和输出头后仍成立，但不能说明长距离语言关系已经学会。
+
+我使用合成下一字符目标计算一次交叉熵，并只调用 `GradientTape`。53 个可训练变量全部获得有限且非零梯度，检查前后参数逐项不变；没有创建优化器或执行更新。embedding、attention probability 和 residual 三类 dropout 都在训练模式启用，推理模式重复调用完全一致。
+
+第一次正式执行在内存序列化阶段使用了 Keras 旧入口 `models.serialize()`，当前 Keras 3.15 没有该 API，程序停止且没有写出通过报告。我切换到对象序列化接口后，内存往返通过，但临时 `.keras` 加载 logits 相差约 4.64。警告指出子类化模型不能从 build config 自动重建变量，因此我为 Transformer Block 和完整模型补充显式 `build()`。这一修改没有改变模型、参数量或容差，最终内存和临时文件往返 logits 最大差都为 0，临时目录随后删除。
+
+阶段 F 没有读取语料、使用阶段 D 测试指标、运行优化器、保存 checkpoint 或生成文本。现在完成的是 GPT 风格结构和工程接口，随机初始化参数没有语言能力。阶段 G 才会建立训练/验证、梯度裁剪、checkpoint 和恢复训练。
+
 ## 当前尚未开始的内容
 
-- Transformer Block；
 - GPT 训练；
 - WordPiece；
 - 指令微调；

@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-我已经完成阶段 D 字符级 Bigram 的真实训练实验，并在阶段 E 增加独立的因果多头自注意力组件。Bigram 是当前唯一训练过的语言模型；阶段 E 注意力层只在合成张量上验证公式、因果遮挡和梯度，没有训练为新的语言模型。当前仍没有完整 Transformer Block 或 GPT。
+我已经完成阶段 D 字符级 Bigram 的真实训练实验、阶段 E 因果注意力组件和阶段 F 字符级 decoder-only GPT 前向结构。Bigram 仍是当前唯一训练过的语言模型；阶段 F 的 824,576 参数模型只在合成 token 上验证形状、因果性、梯度、dropout 和序列化，所有参数仍是随机初始化。
 
 ## 模型结构
 
@@ -39,13 +39,26 @@
 
 该参数量不能与阶段 D 的 4,356 参数直接比较模型效果，因为阶段 E 没有 token embedding、位置编码、语言模型输出头或文本训练指标。阶段 E 的验证状态只说明注意力公式和信息边界实现正确。
 
+## 阶段 F Decoder-only 结构
+
+- 输入：`[B,T]` 字符 token ID，词表大小 66，最大上下文 128；
+- 表示：128 维 token embedding 与可学习绝对 position embedding；
+- 主体：4 个 Pre-LN Transformer Block，每层 4 个 head、head 维度 32、FFN 维度 512；
+- 正则：embedding、attention probability 和 residual 路径 dropout 均为 0.1；
+- 输出：final LayerNorm 后使用独立无 bias `128×66` 投影得到 logits；
+- 权重共享：输入 embedding 和输出投影不共享；
+- 参数量：824,576；
+- 状态：结构已验证，未训练。
+
+完整模型在合成输入上保持 future-token invariance，53 个可训练变量全部位于有限且非零的梯度路径中，最大上下文前向、训练/推理 dropout 语义及 Keras 临时保存/恢复均通过。没有优化器更新、checkpoint、训练 loss 或生成样例，因此这些结构检查不能与阶段 D 的真实实验指标比较。
+
 ## 计划模型
 
 我计划依次建立：
 
 1. 已完成：Bigram 下一字符预测基线；
 2. 已完成组件：因果多头自注意力；
-3. 待完成：约一百万参数的字符级 decoder-only Transformer；
+3. 已完成结构、待训练：824,576 参数的字符级 decoder-only Transformer；
 4. 待完成：数百万参数的 WordPiece 子词模型；
 5. 待完成：基于子词 checkpoint 的最小监督式指令微调实验。
 

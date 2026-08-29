@@ -16,6 +16,7 @@ if [[ -f data/raw/tiny_shakespeare.txt ]]; then
   bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
   bash scripts/tf_python.sh scripts/run_stage_d_bigram.py --dry-run
   bash scripts/tf_python.sh scripts/run_stage_e_attention.py --dry-run
+  bash scripts/tf_python.sh scripts/run_stage_f_decoder.py --dry-run
 else
   echo "Stage C raw text is absent; run download_text_data.py --execute to rebuild data artifacts."
 fi

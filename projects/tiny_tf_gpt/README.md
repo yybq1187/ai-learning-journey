@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”、阶段 C“字符语料与无泄漏数据管线”、阶段 D“字符级 Bigram 基线”和阶段 E“因果多头自注意力”已经完成并验证。我已经建立独立环境、数据与 Bigram 训练闭环，并从公式手写 Q/K/V、缩放点积、多头拆分和 softmax 前因果遮挡。阶段 E 只验证注意力层，没有位置编码、残差、LayerNorm、前馈网络或完整 GPT。
+阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”、阶段 C“字符语料与无泄漏数据管线”、阶段 D“字符级 Bigram 基线”、阶段 E“因果多头自注意力”和阶段 F“Pre-LN Transformer Block 与字符级 Decoder-only GPT”已经完成并验证。我已经把手写注意力与 token/position embedding、LayerNorm、残差、FFN 和词表输出头组合成完整前向模型。阶段 F 只验证随机初始化结构，没有训练新的语言模型。
 
 我会把后续状态明确区分为：
 
@@ -56,6 +56,11 @@ bash scripts/tf_python.sh scripts/build_stage_d_notebook.py
 bash scripts/tf_python.sh scripts/run_stage_e_attention.py --dry-run
 bash scripts/tf_python.sh scripts/run_stage_e_attention.py --execute
 bash scripts/tf_python.sh scripts/build_stage_e_notebook.py
+
+# 阶段 F：只验证完整 decoder-only 前向结构，不读取语料或更新参数。
+bash scripts/tf_python.sh scripts/run_stage_f_decoder.py --dry-run
+bash scripts/tf_python.sh scripts/run_stage_f_decoder.py --execute
+bash scripts/tf_python.sh scripts/build_stage_f_notebook.py
 bash scripts/tf_python.sh -m unittest discover -s tests -v
 ```
 
@@ -128,6 +133,18 @@ notebooks/04_causal_self_attention.ipynb
 ```
 
 阶段 E 的 `--execute` 只使用固定合成张量完成公式、因果性、梯度、dropout 和 Keras 语义对照，不读取阶段 C 的任何数据切分，也不保存权重。
+
+阶段 F 会公开生成：
+
+```text
+reports/stage_f_decoder_report.json
+reports/STAGE_F_SUMMARY.md
+reports/figures/stage_f_decoder_architecture.png
+reports/figures/stage_f_parameter_breakdown.png
+notebooks/05_decoder_only_gpt_architecture.ipynb
+```
+
+阶段 F 的 `--execute` 只使用合成 token ID 验证 824,576 参数的四层 Pre-LN decoder。梯度检查不创建优化器或更新参数；Keras 文件往返仅使用自动清理的临时目录，不产生持久权重。
 
 报告只保存复现所需的公开字段，不保存用户名、虚拟环境绝对路径、认证信息或完整本地命令。
 
@@ -245,6 +262,18 @@ Keras 内置 MHA 只用于独立检查相同的形状、causal mask、前缀不�
 - 长度 128 的训练窗口只提供并行监督位置，Bigram 的有效上下文仍是 1 个字符；
 - 阶段 E 的 causal attention 可以建立“只能看当前和历史位置”的信息边界，但尚未加入位置表示，也没有在文本上训练；
 - future-token invariance 证明遮挡方向正确，不证明语言理解或长距离依赖已经学会；
+- 阶段 F 已有完整 GPT 风格前向结构和位置表示，但参数仍为随机初始化，不能报告有意义的语言 loss、perplexity 或生成质量；
+- 阶段 F 的合成交叉熵只用于梯度连通性，不是一次训练实验；
 - token accuracy 容易被空格、换行和高频字符影响，不能单独表示文本质量；
 - 验证和测试都来自同一作品的连续后段，结果不能外推到其他作者、中文或开放域文本；
-- 后续字符模型、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。
+- 后续字符 GPT 训练、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。
+
+## 阶段 F 的学习闭环
+
+阶段 F 的完整结果见 [`reports/STAGE_F_SUMMARY.md`](reports/STAGE_F_SUMMARY.md)，机器可读证据见 [`reports/stage_f_decoder_report.json`](reports/stage_f_decoder_report.json)。模型使用 66 项字符词表、128 最大上下文、128 维表示、4 个 head、4 个 Pre-LN Block 和 512 维 FFN，共 824,576 个可训练参数。
+
+输入 `[B,T]` 字符 ID 先变为 token embedding 与可学习 position embedding 的和，再经过 embedding dropout、四个 Block、final LayerNorm 和独立词表投影，得到 `[B,T,66]` logits。每个 Block 复用阶段 E 手写因果注意力，并执行 `x + attention(LN(x))` 与 `x + FFN(LN(x))` 两条残差路径。
+
+合成输入下 `[2,16]` 得到 `[2,16,66]`，最大长度 `[1,128]` 得到 `[1,128,66]`。改变未来 token 后，前缀 logits 和四层前缀注意力均保持不变；53 个变量都获得有限且非零梯度，检查前后参数完全不变。embedding、attention 和 residual dropout 的训练路径、推理确定性及 Keras 临时保存/恢复均通过。
+
+第一次执行在 Keras 3 的旧序列化入口处停止；改用当前对象序列化接口后，进一步发现子类化模型缺少显式 `build()`，导致临时文件不能恢复全部权重。我补齐模型和 Block 的构建协议，没有修改配置或容差，最终内存和文件往返的 logits 最大差均为 0。阶段 F 没有读取语料、训练模型或保留权重，下一步阶段 G 才建立真实训练系统。

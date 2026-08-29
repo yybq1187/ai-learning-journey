@@ -14,6 +14,8 @@
 - [`06_temperature_sampling.md`](06_temperature_sampling.md)：比较 greedy、不同 temperature 和 stateless seed。
 - [`07_attention_shape_tracing.md`](07_attention_shape_tracing.md)：追踪 Q/K/V、拆头、scores、context 和拼头形状。
 - [`08_causal_mask_and_future_invariance.md`](08_causal_mask_and_future_invariance.md)：解释 softmax 前遮挡、未来信息不变性和可视化边界。
+- [`09_pre_ln_residual_tracing.md`](09_pre_ln_residual_tracing.md)：追踪 Pre-LN、两条残差和三类 dropout 的位置。
+- [`10_decoder_shape_and_parameter_count.md`](10_decoder_shape_and_parameter_count.md)：从字符 ID 追踪到 logits，并手算 824,576 个参数。
 
 完成练习时，我应当先写自己的推导，再查看报告。是否完成由我实际复述和
 理解决定，不能因为参考代码已经存在就自动记为完成。

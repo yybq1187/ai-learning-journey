@@ -19,6 +19,10 @@
 - `STAGE_E_SUMMARY.md`：阶段 E 第一人称学习总结和实现边界；
 - `figures/stage_e_causal_mask.png`：长度 4 的下三角可见规则；
 - `figures/stage_e_attention_weights.png`：固定合成输入下第一个 head 的随机初始化注意力概率。
+- `stage_f_decoder_report.json`：阶段 F 完整前向结构、参数、因果性、位置表示、梯度、dropout 和序列化证据；
+- `STAGE_F_SUMMARY.md`：阶段 F 第一人称学习总结、实际失败与训练边界；
+- `figures/stage_f_decoder_architecture.png`：随机初始化 decoder-only 前向数据流；
+- `figures/stage_f_parameter_breakdown.png`：824,576 个参数的组件分布。
 
 后续模型权重、原始 TensorBoard event 和本地训练状态不会放在这里，它们保留
 在 Git 忽略目录；公开报告只保存必要指标和有限生成样例。
