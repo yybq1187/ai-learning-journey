@@ -1,4 +1,9 @@
-"""Generate my AI learning and project-practice roadmap PDF."""
+"""生成项目最初的中文 AI 学习行动计划 PDF。
+
+脚本使用 ReportLab 的 Flowable 体系拼装页面。内容、版式和输出路径都写在本文件中，
+因此它适合生成固定版本的学习手册，不是通用文档转换器。运行入口是 :func:`build`，
+最终文件写入 ``output/pdf/``。
+"""
 
 from pathlib import Path
 
@@ -28,6 +33,8 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUT_FILE = ROOT / "output" / "pdf" / "2027_math_postgraduate_ai_learning_action_plan.pdf"
 
+# ReportLab 的内置字体不完整覆盖中文，所以显式注册 Windows 微软雅黑。
+# 这也意味着当前生成脚本默认面向 Windows；迁移到 Linux 时需要替换字体路径。
 pdfmetrics.registerFont(TTFont("YaHei", r"C:\Windows\Fonts\msyh.ttc", subfontIndex=0))
 pdfmetrics.registerFont(TTFont("YaHeiBold", r"C:\Windows\Fonts\msyhbd.ttc", subfontIndex=0))
 
@@ -45,10 +52,13 @@ WHITE = colors.white
 
 
 def p(text, style):
+    """用统一的简写创建 ReportLab 段落，减少正文定义中的重复样板。"""
     return Paragraph(text, style)
 
 
 class AccentRule(Flowable):
+    """绘制标题下方的圆角强调色短线。"""
+
     def __init__(self, width=48 * mm, color=BLUE):
         super().__init__()
         self.width = width
@@ -64,6 +74,7 @@ class AccentRule(Flowable):
 
 
 def bullets(items, styles, color=BLUE):
+    """把字符串列表转换为使用中文字体的项目符号列表。"""
     return ListFlowable(
         [ListItem(p(item, styles["body"]), leftIndent=4 * mm) for item in items],
         bulletType="bullet",
@@ -77,6 +88,7 @@ def bullets(items, styles, color=BLUE):
 
 
 def info_box(title, text, styles, fill=PALE_BLUE, accent=BLUE):
+    """构造左侧带强调色的两行信息卡片。"""
     table = Table(
         [[p(title, styles["box_title"])], [p(text, styles["box_body"])]],
         colWidths=[166 * mm],
@@ -94,6 +106,7 @@ def info_box(title, text, styles, fill=PALE_BLUE, accent=BLUE):
 
 
 def styled_table(rows, widths, styles, alternate=True):
+    """生成统一表头、网格和可选隔行底色的表格。"""
     table = Table(rows, colWidths=widths, repeatRows=1)
     commands = [
         ("BACKGROUND", (0, 0), (-1, 0), NAVY),
@@ -111,6 +124,7 @@ def styled_table(rows, widths, styles, alternate=True):
 
 
 def footer(canvas, doc):
+    """在每页底部绘制分隔线、文档名和当前页码。"""
     canvas.saveState()
     width, _ = A4
     canvas.setStrokeColor(RULE)
@@ -124,6 +138,7 @@ def footer(canvas, doc):
 
 
 def make_styles():
+    """集中定义字号、行距、颜色和段落间距，避免正文散落版式常量。"""
     base = getSampleStyleSheet()
     return {
         "cover_label": ParagraphStyle("cover_label", parent=base["Normal"], fontName="YaHeiBold", fontSize=10, leading=15, textColor=TEAL, alignment=TA_CENTER, spaceAfter=5 * mm),
@@ -144,6 +159,7 @@ def make_styles():
 
 
 def build():
+    """组装完整 story，创建输出目录并写出最终 PDF。"""
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     styles = make_styles()
     doc = BaseDocTemplate(

@@ -41,6 +41,7 @@ CPU/GPU 实算和复现协议，以及阶段 B 的张量形状、mini-batch、`t
 | `output/pdf/2027_math_postgraduate_ai_learning_action_plan.pdf` | 我的 AI 学习与项目实践手册：包含 12 个月学习节奏、主项目蓝图、课程资源与每周行动清单。 |
 | `scripts/build_ai_learning_plan_pdf.py` | 生成该 PDF 的 Python 脚本。 |
 | `LEARNING_LOG.md` | 我将持续维护的学习记录模板与当前阶段目标。 |
+| `CODE_READING_GUIDE.md` | 按数据流、模块责任和证据边界整理的阶段一至阶段七中文代码导览。 |
 | `projects/math_ai_foundations/` | 阶段一的数据、SQL、规则验证与 PyTorch 小实验。 |
 | `projects/math_llm_learning/` | 阶段二至阶段七的结构化调用、数学评测器、受控工具、协议封存任务、外部任务、混合检索与可审计实验。 |
 | `projects/tiny_tf_gpt/` | TensorFlow、自动微分、字符语言模型、因果注意力与小型 decoder-only GPT 的独立学习线。 |
@@ -75,6 +76,8 @@ python scripts\build_ai_learning_plan_pdf.py
 - 简短演示或项目日志。
 
 我会优先保留过程证据，而不只展示最终结果。这样既方便我回顾自己的学习，也便于其他人理解每一步是如何做出来的。
+
+如果我要从代码层面重新复习数学 AI 主线，会先阅读 [`CODE_READING_GUIDE.md`](CODE_READING_GUIDE.md)，再进入两个项目各自的 `src/README.md`，沿一条任务从数据、Prompt、调用、解析、评测一直追踪到公开报告。TinyTF-GPT 是之后建立的独立学习线，不混入阶段一至阶段七的冻结实验说明。
 
 ## 更新原则
 
