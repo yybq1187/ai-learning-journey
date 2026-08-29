@@ -10,6 +10,8 @@
 - [`02_tensor_shapes_and_broadcasting.md`](02_tensor_shapes_and_broadcasting.md)：追踪 rank、shape、广播、矩阵乘法和动态批大小。
 - [`03_minibatch_and_tf_data.md`](03_minibatch_and_tf_data.md)：解释一次 mini-batch 更新、`tf.data` 顺序和训练/测试边界。
 - [`04_character_data_pipeline.md`](04_character_data_pipeline.md)：手工完成字符词表、连续切分、未知字符和下一字符标签。
+- [`05_bigram_cross_entropy.md`](05_bigram_cross_entropy.md)：推导转移表、稀疏交叉熵、困惑度和 Count Bigram。
+- [`06_temperature_sampling.md`](06_temperature_sampling.md)：比较 greedy、不同 temperature 和 stateless seed。
 
 完成练习时，我应当先写自己的推导，再查看报告。是否完成由我实际复述和
 理解决定，不能因为参考代码已经存在就自动记为完成。

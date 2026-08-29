@@ -1,0 +1,403 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_d_report.v1",
+  "status": "experimented",
+  "generated_at_utc": "2026-08-29T11:00:47.827902+00:00",
+  "experiment_id": "stage-d-character-bigram-v1",
+  "config_fingerprint_sha256": "e764cb48fdf10f923e4d9c98195ff4190058b72e65d2335c5119a27106ca6b0b",
+  "runtime": {
+    "python_version": "3.13.15",
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1",
+    "trainable_variable_device": "/job:localhost/replica:0/task:0/device:GPU:0"
+  },
+  "data_contract": {
+    "source_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "clean_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "vocabulary_fingerprint": "ef3f24570594510a367a82b74d42ecca40e8f7150dd082fb799bcdcfdfaf13f7",
+    "split_sha256": {
+      "train": "a9e24e23a1ec77744dad26844bfd5a09b6e041954e1eef0000e7f24cba6db735",
+      "validation": "2005a733cb87b490f256a123d9dc47073809546e912a45fd9a0eb504f7562f3e",
+      "test": "2762f01f8b72c92df265d3f3d1f16606421d6c7d11ae688a065f6a421915e43c"
+    },
+    "window_counts": {
+      "train": 15684,
+      "validation": 870,
+      "test": 870
+    },
+    "test_used_for_selection": false
+  },
+  "model": {
+    "type": "character_bigram",
+    "vocabulary_size": 66,
+    "parameter_count": 4356,
+    "uses_attention": false,
+    "uses_position_embedding": false,
+    "effective_context_characters": 1,
+    "initialization": "zeros"
+  },
+  "initial_metrics": {
+    "theoretical_uniform_loss": 4.189654742026425,
+    "theoretical_uniform_perplexity": 66.0,
+    "validation": {
+      "loss": 4.189654823829388,
+      "perplexity": 66.00000539899573,
+      "token_accuracy": 0.0,
+      "token_count": 111360
+    },
+    "test": {
+      "loss": 4.189654823829388,
+      "perplexity": 66.00000539899573,
+      "token_accuracy": 0.0,
+      "token_count": 111360
+    }
+  },
+  "training": {
+    "optimizer": "adam",
+    "learning_rate": 0.003,
+    "gradient_clip_norm": 1.0,
+    "best_epoch": 9,
+    "best_validation_loss": 2.468772780758211,
+    "stopped_early": true,
+    "total_training_seconds": 39.47914636199948,
+    "history": [
+      {
+        "epoch": 1,
+        "train": {
+          "loss": 2.6944814176469456,
+          "perplexity": 14.7978428629971,
+          "token_accuracy": 0.2707491512050497,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.486558726738239,
+          "perplexity": 12.019841308574307,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014649438465017893,
+        "max_gradient_norm": 0.04068714380264282,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 5.088768964999872,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "loss": 2.4665321710917816,
+          "perplexity": 11.781519633997924,
+          "token_accuracy": 0.27134141481764856,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.4725689734535656,
+          "perplexity": 11.852857449048273,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014448498239145138,
+        "max_gradient_norm": 0.04066941514611244,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1243564700007482,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "loss": 2.457639490089621,
+          "perplexity": 11.677214800344414,
+          "token_accuracy": 0.2713444035322622,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.470312666618961,
+          "perplexity": 11.8261439140752,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014443982921753177,
+        "max_gradient_norm": 0.040667012333869934,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.0891482739998537,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "loss": 2.4551408104189987,
+          "perplexity": 11.648073603533009,
+          "token_accuracy": 0.27134340729405765,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.4695485049280625,
+          "perplexity": 11.817110279963162,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.01444318837651228,
+        "max_gradient_norm": 0.040665917098522186,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.092067118000159,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "loss": 2.454064008807139,
+          "perplexity": 11.635537689659078,
+          "token_accuracy": 0.2713399204603418,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.469186846415202,
+          "perplexity": 11.812837294160422,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.01444296652447364,
+        "max_gradient_norm": 0.04066538065671921,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1369581200005996,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 6,
+        "train": {
+          "loss": 2.4534934558177657,
+          "perplexity": 11.628900892349591,
+          "token_accuracy": 0.2713394223412395,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468989584911829,
+          "perplexity": 11.810507305932719,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442880467232886,
+        "max_gradient_norm": 0.04066513478755951,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1056814310004484,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 7,
+        "train": {
+          "loss": 2.4531528550245056,
+          "perplexity": 11.624940753932343,
+          "token_accuracy": 0.27134091669854626,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.4688755462909566,
+          "perplexity": 11.809160528761513,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442842248865155,
+        "max_gradient_norm": 0.040665023028850555,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.124199349000264,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 8,
+        "train": {
+          "loss": 2.4529333931850674,
+          "perplexity": 11.622389802979557,
+          "token_accuracy": 0.2713419129367508,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468809316350126,
+          "perplexity": 11.808378434657742,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.01444282426163099,
+        "max_gradient_norm": 0.040664974600076675,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1046611969995865,
+        "checkpoint_saved": false
+      },
+      {
+        "epoch": 9,
+        "train": {
+          "loss": 2.452784446270239,
+          "perplexity": 11.620658812791493,
+          "token_accuracy": 0.27134290917495535,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468772780758211,
+          "perplexity": 11.807947016443185,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442815155155062,
+        "max_gradient_norm": 0.040664948523044586,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1650426859996514,
+        "checkpoint_saved": true
+      },
+      {
+        "epoch": 10,
+        "train": {
+          "loss": 2.4526794827492133,
+          "perplexity": 11.619439131538005,
+          "token_accuracy": 0.27134290917495535,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468755875510731,
+          "perplexity": 11.807747401863912,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442810145739747,
+        "max_gradient_norm": 0.04066493734717369,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.1188275640006395,
+        "checkpoint_saved": false
+      },
+      {
+        "epoch": 11,
+        "train": {
+          "loss": 2.4526035274908393,
+          "perplexity": 11.6185566075532,
+          "token_accuracy": 0.27134290917495535,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468752417071112,
+          "perplexity": 11.807706565553104,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442806976208132,
+        "max_gradient_norm": 0.040664929896593094,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.126442574000066,
+        "checkpoint_saved": false
+      },
+      {
+        "epoch": 12,
+        "train": {
+          "loss": 2.4525474379543626,
+          "perplexity": 11.617904946374413,
+          "token_accuracy": 0.27134290917495535,
+          "token_count": 2007552
+        },
+        "validation": {
+          "loss": 2.468758490989948,
+          "perplexity": 11.807778284822229,
+          "token_accuracy": 0.26929777298850577,
+          "token_count": 111360
+        },
+        "mean_gradient_norm": 0.014442804768347691,
+        "max_gradient_norm": 0.0406649224460125,
+        "clipped_step_count": 0,
+        "elapsed_seconds": 3.2012872410005,
+        "checkpoint_saved": false
+      }
+    ]
+  },
+  "checkpoint": {
+    "stored_in_git_ignored_directory": true,
+    "best_weights_exist_locally": true,
+    "restore_max_abs_difference": 0.0
+  },
+  "baselines": {
+    "uniform": {
+      "validation": {
+        "loss": 4.189654823829388,
+        "perplexity": 66.00000539899573,
+        "token_accuracy": 0.0,
+        "token_count": 111360
+      },
+      "test": {
+        "loss": 4.189654823829388,
+        "perplexity": 66.00000539899573,
+        "token_accuracy": 0.0,
+        "token_count": 111360
+      }
+    },
+    "count_bigram": {
+      "alpha": 1.0,
+      "validation": {
+        "loss": 2.474139535356185,
+        "perplexity": 11.871487721563494,
+        "token_accuracy": 0.26901041666666664,
+        "token_count": 111360
+      },
+      "test": {
+        "loss": 2.489577366864088,
+        "perplexity": 12.056179702528238,
+        "token_accuracy": 0.2706537356321839,
+        "token_count": 111360
+      }
+    }
+  },
+  "final_metrics": {
+    "validation": {
+      "loss": 2.468772780758211,
+      "perplexity": 11.807947016443185,
+      "token_accuracy": 0.26929777298850577,
+      "token_count": 111360
+    },
+    "test": {
+      "loss": 2.490512980537853,
+      "perplexity": 12.06746490758414,
+      "token_accuracy": 0.2708692528735632,
+      "token_count": 111360
+    },
+    "test_evaluation_count": 1
+  },
+  "execution_audit": {
+    "successful_attempt_number": 2,
+    "prior_attempt_status": "reporting_error_after_test_evaluation",
+    "prior_attempt_error_type": "keras_variable_device_attribute_error",
+    "model_or_hyperparameters_changed_after_failure": false,
+    "prior_result_used_for_selection": false,
+    "current_attempt_test_evaluations": 1,
+    "total_local_test_evaluations": 2
+  },
+  "generations": [
+    {
+      "temperature": 0.0,
+      "seed": 20260829,
+      "prompt": "ROMEO:",
+      "new_token_count": 240,
+      "text": "ROMEO:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "temperature": 0.5,
+      "seed": 20260829,
+      "prompt": "ROMEO:",
+      "new_token_count": 240,
+      "text": "ROMEO:\nT: be within thangouse thou the t thers t ure nouce ghed t ake d he f anthey it thice mind me th thand pous we ck tr tore fir win t mane had t t myord, t st tomanuce hit athe ais mithersanore wast the and thous wino or barest f me y s t y "
+    },
+    {
+      "temperature": 1.0,
+      "seed": 20260829,
+      "prompt": "ROMEO:",
+      "new_token_count": 240,
+      "text": "ROMEO:\nT: bonild ik I fel.\nTE llou thobrirt I:\nWe owenopuse mad t nkeld, han ay.\nLANA oustowomis' me pe tha n poaze phe atr Toyot\nOr's fraveane had t tt'lord,\nUESCES:\nHAUCl himpashesaisteite tra olisir nk, s as.\n\nSol, wilf o's areflloue ig she y;"
+    },
+    {
+      "temperature": 1.5,
+      "seed": 20260829,
+      "prompt": "ROMEO:",
+      "new_token_count": 240,
+      "text": "ROMEO:\nT: bonild ibede.\nARife llou r HOUMAg Isonkuawenopuseghldgrenkeld, hantaft; y,\nQUCLicecrs;' me pe Cam: thoazew,'juatr Toyot\nOr's Jotamawe:\n'dotott'lord,\nUESCLAwif uce himpaed! risteitt Pra ohidir nk, s as.\n\nSol, wilf o'wourefl, he ig.\nR:\nGo"
+    }
+  ],
+  "boundaries": {
+    "raw_text_committed": false,
+    "checkpoint_committed": false,
+    "external_api_used": false,
+    "uses_long_context": false,
+    "is_transformer": false,
+    "is_gpt": false
+  }
+}
