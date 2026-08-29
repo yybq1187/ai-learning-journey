@@ -10,4 +10,11 @@ bash scripts/tf_python.sh scripts/check_environment.py
 bash scripts/tf_python.sh scripts/run_foundations.py
 bash scripts/tf_python.sh scripts/run_stage_b.py
 bash scripts/tf_python.sh scripts/build_stage_b_notebook.py
+bash scripts/tf_python.sh scripts/download_text_data.py --dry-run
+if [[ -f data/raw/tiny_shakespeare.txt ]]; then
+  bash scripts/tf_python.sh scripts/prepare_char_data.py
+  bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
+else
+  echo "Stage C raw text is absent; run download_text_data.py --execute to rebuild data artifacts."
+fi
 bash scripts/tf_python.sh -m unittest discover -s tests -v

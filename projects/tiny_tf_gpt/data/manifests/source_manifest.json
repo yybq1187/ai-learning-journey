@@ -1,0 +1,14 @@
+{
+  "schema_version": "tiny_tf_gpt.source_manifest.v1",
+  "source_id": "tensorflow-tiny-shakespeare-2018",
+  "title": "Tiny Shakespeare",
+  "author": "William Shakespeare",
+  "language": "English",
+  "source_page": "https://www.tensorflow.org/text/tutorials/text_generation",
+  "download_url": "https://storage.googleapis.com/download.tensorflow.org/data/shakespeare.txt",
+  "license_page": "https://www.tensorflow.org/text/tutorials/text_generation",
+  "download_verified_on": "2026-08-29",
+  "raw_byte_count": 1115394,
+  "raw_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "redistribution_policy": "raw_text_not_committed"
+}

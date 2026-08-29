@@ -1,0 +1,274 @@
+{
+  "schema_version": "tiny_tf_gpt.char_vocabulary.v1",
+  "construction_scope": "train_only",
+  "unknown_token": "[UNK]",
+  "unknown_token_id": 0,
+  "vocabulary_size": 66,
+  "entries": [
+    {
+      "id": 0,
+      "token": "[UNK]"
+    },
+    {
+      "id": 1,
+      "token": "\n"
+    },
+    {
+      "id": 2,
+      "token": " "
+    },
+    {
+      "id": 3,
+      "token": "!"
+    },
+    {
+      "id": 4,
+      "token": "$"
+    },
+    {
+      "id": 5,
+      "token": "&"
+    },
+    {
+      "id": 6,
+      "token": "'"
+    },
+    {
+      "id": 7,
+      "token": ","
+    },
+    {
+      "id": 8,
+      "token": "-"
+    },
+    {
+      "id": 9,
+      "token": "."
+    },
+    {
+      "id": 10,
+      "token": "3"
+    },
+    {
+      "id": 11,
+      "token": ":"
+    },
+    {
+      "id": 12,
+      "token": ";"
+    },
+    {
+      "id": 13,
+      "token": "?"
+    },
+    {
+      "id": 14,
+      "token": "A"
+    },
+    {
+      "id": 15,
+      "token": "B"
+    },
+    {
+      "id": 16,
+      "token": "C"
+    },
+    {
+      "id": 17,
+      "token": "D"
+    },
+    {
+      "id": 18,
+      "token": "E"
+    },
+    {
+      "id": 19,
+      "token": "F"
+    },
+    {
+      "id": 20,
+      "token": "G"
+    },
+    {
+      "id": 21,
+      "token": "H"
+    },
+    {
+      "id": 22,
+      "token": "I"
+    },
+    {
+      "id": 23,
+      "token": "J"
+    },
+    {
+      "id": 24,
+      "token": "K"
+    },
+    {
+      "id": 25,
+      "token": "L"
+    },
+    {
+      "id": 26,
+      "token": "M"
+    },
+    {
+      "id": 27,
+      "token": "N"
+    },
+    {
+      "id": 28,
+      "token": "O"
+    },
+    {
+      "id": 29,
+      "token": "P"
+    },
+    {
+      "id": 30,
+      "token": "Q"
+    },
+    {
+      "id": 31,
+      "token": "R"
+    },
+    {
+      "id": 32,
+      "token": "S"
+    },
+    {
+      "id": 33,
+      "token": "T"
+    },
+    {
+      "id": 34,
+      "token": "U"
+    },
+    {
+      "id": 35,
+      "token": "V"
+    },
+    {
+      "id": 36,
+      "token": "W"
+    },
+    {
+      "id": 37,
+      "token": "X"
+    },
+    {
+      "id": 38,
+      "token": "Y"
+    },
+    {
+      "id": 39,
+      "token": "Z"
+    },
+    {
+      "id": 40,
+      "token": "a"
+    },
+    {
+      "id": 41,
+      "token": "b"
+    },
+    {
+      "id": 42,
+      "token": "c"
+    },
+    {
+      "id": 43,
+      "token": "d"
+    },
+    {
+      "id": 44,
+      "token": "e"
+    },
+    {
+      "id": 45,
+      "token": "f"
+    },
+    {
+      "id": 46,
+      "token": "g"
+    },
+    {
+      "id": 47,
+      "token": "h"
+    },
+    {
+      "id": 48,
+      "token": "i"
+    },
+    {
+      "id": 49,
+      "token": "j"
+    },
+    {
+      "id": 50,
+      "token": "k"
+    },
+    {
+      "id": 51,
+      "token": "l"
+    },
+    {
+      "id": 52,
+      "token": "m"
+    },
+    {
+      "id": 53,
+      "token": "n"
+    },
+    {
+      "id": 54,
+      "token": "o"
+    },
+    {
+      "id": 55,
+      "token": "p"
+    },
+    {
+      "id": 56,
+      "token": "q"
+    },
+    {
+      "id": 57,
+      "token": "r"
+    },
+    {
+      "id": 58,
+      "token": "s"
+    },
+    {
+      "id": 59,
+      "token": "t"
+    },
+    {
+      "id": 60,
+      "token": "u"
+    },
+    {
+      "id": 61,
+      "token": "v"
+    },
+    {
+      "id": 62,
+      "token": "w"
+    },
+    {
+      "id": 63,
+      "token": "x"
+    },
+    {
+      "id": 64,
+      "token": "y"
+    },
+    {
+      "id": 65,
+      "token": "z"
+    }
+  ],
+  "fingerprint_sha256": "ef3f24570594510a367a82b74d42ecca40e8f7150dd082fb799bcdcfdfaf13f7"
+}

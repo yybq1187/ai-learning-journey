@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 A“项目边界、环境与复现协议”和阶段 B“张量、自动微分与 `tf.data` 基础”已经完成并验证。我已经建立独立环境、工程骨架、CPU/GPU 实算检查、张量与广播示例、两种梯度更新方式、可复现 mini-batch 流水线、eager/`@tf.function` 对照和已执行 Notebook；还没有下载文本语料，也没有训练 GPT 模型。
+阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”和阶段 C“字符语料与无泄漏数据管线”已经完成并验证。我已经建立独立环境、CPU/GPU 实算检查、基础训练闭环，并真实下载和校验 Tiny Shakespeare，完成连续切分、训练集字符词表、下一字符滑动窗口和已执行 Notebook；还没有定义或训练 Bigram、注意力或 GPT 模型。
 
 我会把后续状态明确区分为：
 
@@ -42,6 +42,9 @@ bash scripts/tf_python.sh scripts/check_environment.py
 bash scripts/tf_python.sh scripts/run_foundations.py
 bash scripts/tf_python.sh scripts/run_stage_b.py
 bash scripts/tf_python.sh scripts/build_stage_b_notebook.py
+bash scripts/tf_python.sh scripts/download_text_data.py --execute
+bash scripts/tf_python.sh scripts/prepare_char_data.py
+bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
 bash scripts/tf_python.sh -m unittest discover -s tests -v
 ```
 
@@ -78,6 +81,16 @@ reports/foundations_report.json
 ```text
 reports/stage_b_foundations_report.json
 notebooks/01_tensorflow_and_data.ipynb
+```
+
+阶段 C 会生成：
+
+```text
+data/manifests/source_manifest.json
+data/manifests/split_manifest.json
+data/manifests/char_vocabulary.json
+reports/stage_c_data_report.json
+notebooks/02_character_data_pipeline.ipynb
 ```
 
 报告只保存复现所需的公开字段，不保存用户名、虚拟环境绝对路径、认证信息或完整本地命令。
@@ -144,10 +157,32 @@ tiny_tf_gpt/
 
 当前固定配置使用 50 条自生成无噪声样本，其中 40 条训练、10 条测试。两种更新方式都把训练 MSE 从约 8.76 降到约 `2.31e-12`，并学到 `w≈3、b≈2`。这个接近精确解的结果来自非常简单的线性无噪声数据，只证明基础训练程序正确，不代表复杂模型的泛化能力。
 
+## 阶段 C 的学习闭环
+
+阶段 C 的完整数据边界和真实统计见 [`reports/STAGE_C_SUMMARY.md`](reports/STAGE_C_SUMMARY.md)。运行顺序为：
+
+```bash
+# 只检查计划和本地哈希，不联网
+bash scripts/tf_python.sh scripts/download_text_data.py --dry-run
+
+# 缺少有效缓存时才从固定 HTTPS 地址下载
+bash scripts/tf_python.sh scripts/download_text_data.py --execute
+
+# 后两步完全离线
+bash scripts/tf_python.sh scripts/prepare_char_data.py
+bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
+```
+
+真实语料含 1,115,394 个字符。连续 90%/5%/5% 切分得到 1,003,854 个训练字符、55,769 个验证字符和 55,771 个测试字符。66 项字符词表只从训练区间建立，`[UNK]` 为 0。以长度 128、步长 64 构造 17,424 个下一字符窗口，训练第一批输入和目标形状都是 `[32, 128]`。
+
+原始文本、处理正文和 token ID 都在 Git 忽略目录。公开仓库只保存下载配置、来源与内容哈希、切分清单、词表、脱敏统计和自编测试。阶段 C 没有模型参数、训练损失、困惑度或生成结果。
+
 ## 已知边界
 
 - 设备可用不代表后续长训练一定稳定，因此正式训练前仍需要单 batch 和短步数冒烟；
 - TensorFlow 设备识别不是充分证据，项目使用真实张量计算和梯度更新作为验收；
 - 当前基础示例不是语言模型训练结果；
-- 当前 `tf.data` 示例使用自生成线性数据，还没有涉及文本窗口和 tokenizer；
+- 字符数据只来自一份英文戏剧文本，不能代表开放域或中文分布；
+- 连续切分避免窗口跨界，但相邻集合仍来自同一作品；
+- 当前 `tf.data` 文本窗口已经完成，但尚未用于任何语言模型训练；
 - 后续字符模型、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。

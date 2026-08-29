@@ -8,6 +8,8 @@
 - `PREPARATION_SUMMARY.md`：准备阶段中文学习总结。
 - `stage_b_foundations_report.json`：阶段 B 张量、`tf.data`、两种更新方式和执行模式结果；
 - `STAGE_B_SUMMARY.md`：阶段 B 中文学习总结、验收与限制。
+- `stage_c_data_report.json`：阶段 C 来源、清洗、连续切分、字符词表和窗口统计；
+- `STAGE_C_SUMMARY.md`：阶段 C 中文学习总结、数据边界与下一步。
 
 后续模型权重、原始 TensorBoard event 和本地训练状态不会放在这里，它们保留
 在 Git 忽略目录；公开报告只保存必要指标和有限生成样例。

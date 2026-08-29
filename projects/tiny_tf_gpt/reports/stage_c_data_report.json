@@ -1,0 +1,116 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_c_report.v1",
+  "status": "verified",
+  "source": {
+    "schema_version": "tiny_tf_gpt.source_manifest.v1",
+    "source_id": "tensorflow-tiny-shakespeare-2018",
+    "title": "Tiny Shakespeare",
+    "author": "William Shakespeare",
+    "language": "English",
+    "source_page": "https://www.tensorflow.org/text/tutorials/text_generation",
+    "download_url": "https://storage.googleapis.com/download.tensorflow.org/data/shakespeare.txt",
+    "license_page": "https://www.tensorflow.org/text/tutorials/text_generation",
+    "download_verified_on": "2026-08-29",
+    "raw_byte_count": 1115394,
+    "raw_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "redistribution_policy": "raw_text_not_committed"
+  },
+  "cleaning": {
+    "encoding": "utf-8",
+    "raw_character_count": 1115394,
+    "clean_character_count": 1115394,
+    "line_count": 40000,
+    "clean_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "transformations": []
+  },
+  "split": {
+    "schema_version": "tiny_tf_gpt.continuous_split.v1",
+    "clean_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "total_character_count": 1115394,
+    "split_method": "continuous_character_ranges",
+    "fractions": {
+      "train": 0.9,
+      "validation": 0.05,
+      "test": 0.05
+    },
+    "partitions": [
+      {
+        "name": "train",
+        "start": 0,
+        "end_exclusive": 1003854,
+        "character_count": 1003854,
+        "sha256": "a9e24e23a1ec77744dad26844bfd5a09b6e041954e1eef0000e7f24cba6db735",
+        "unknown_character_count": 0,
+        "unknown_character_types": 0,
+        "window_count": 15684,
+        "batch_count": 491,
+        "first_window_start": 0,
+        "last_window_start": 1003712
+      },
+      {
+        "name": "validation",
+        "start": 1003854,
+        "end_exclusive": 1059623,
+        "character_count": 55769,
+        "sha256": "2005a733cb87b490f256a123d9dc47073809546e912a45fd9a0eb504f7562f3e",
+        "unknown_character_count": 0,
+        "unknown_character_types": 0,
+        "window_count": 870,
+        "batch_count": 28,
+        "first_window_start": 0,
+        "last_window_start": 55616
+      },
+      {
+        "name": "test",
+        "start": 1059623,
+        "end_exclusive": 1115394,
+        "character_count": 55771,
+        "sha256": "2762f01f8b72c92df265d3f3d1f16606421d6c7d11ae688a065f6a421915e43c",
+        "unknown_character_count": 0,
+        "unknown_character_types": 0,
+        "window_count": 870,
+        "batch_count": 28,
+        "first_window_start": 0,
+        "last_window_start": 55616
+      }
+    ],
+    "boundary_checks": {
+      "ordered": true,
+      "full_coverage": true,
+      "windows_built_after_split": true
+    }
+  },
+  "vocabulary": {
+    "construction_scope": "train_only",
+    "vocabulary_size": 66,
+    "unknown_token": "[UNK]",
+    "unknown_token_id": 0,
+    "fingerprint_sha256": "ef3f24570594510a367a82b74d42ecca40e8f7150dd082fb799bcdcfdfaf13f7"
+  },
+  "language_model_windows": {
+    "context_length": 128,
+    "window_stride": 64,
+    "batch_size": 32,
+    "shuffle_buffer_size": 10000,
+    "reshuffle_each_iteration": false,
+    "drop_remainder": false,
+    "total_window_count": 17424,
+    "train_first_batch_shapes": {
+      "inputs": [
+        32,
+        128
+      ],
+      "targets": [
+        32,
+        128
+      ]
+    },
+    "target_rule": "targets are inputs shifted one character to the right"
+  },
+  "boundaries": {
+    "raw_text_committed": false,
+    "processed_text_committed": false,
+    "model_trained": false,
+    "validation_or_test_used_to_build_vocabulary": false
+  }
+}
