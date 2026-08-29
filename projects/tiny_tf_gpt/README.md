@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”、阶段 C“字符语料与无泄漏数据管线”和阶段 D“字符级 Bigram 基线”已经完成并验证。我已经建立独立环境、CPU/GPU 实算检查、基础训练闭环，并真实下载和校验 Tiny Shakespeare，完成连续切分、训练集字符词表、下一字符滑动窗口，以及一个真实训练、恢复和测试的最小语言模型实验。阶段 D 仍没有注意力、Transformer 或 GPT 结构。
+阶段 A“项目边界、环境与复现协议”、阶段 B“张量、自动微分与 `tf.data` 基础”、阶段 C“字符语料与无泄漏数据管线”、阶段 D“字符级 Bigram 基线”和阶段 E“因果多头自注意力”已经完成并验证。我已经建立独立环境、数据与 Bigram 训练闭环，并从公式手写 Q/K/V、缩放点积、多头拆分和 softmax 前因果遮挡。阶段 E 只验证注意力层，没有位置编码、残差、LayerNorm、前馈网络或完整 GPT。
 
 我会把后续状态明确区分为：
 
@@ -51,6 +51,11 @@ bash scripts/tf_python.sh scripts/run_stage_d_bigram.py --dry-run
 bash scripts/tf_python.sh scripts/run_stage_d_smoke.py
 bash scripts/tf_python.sh scripts/run_stage_d_bigram.py --execute
 bash scripts/tf_python.sh scripts/build_stage_d_notebook.py
+
+# 阶段 E：只验证注意力公式和信息边界，不训练语言模型。
+bash scripts/tf_python.sh scripts/run_stage_e_attention.py --dry-run
+bash scripts/tf_python.sh scripts/run_stage_e_attention.py --execute
+bash scripts/tf_python.sh scripts/build_stage_e_notebook.py
 bash scripts/tf_python.sh -m unittest discover -s tests -v
 ```
 
@@ -111,6 +116,18 @@ notebooks/03_bigram_language_model.ipynb
 ```
 
 最佳权重、冒烟报告和训练恢复状态写入 `artifacts/stage_d_bigram/`，该目录已由 Git 忽略。正式命令会训练模型和读取测试集；它不是日常检查命令，也不应在只想浏览报告时重复运行。
+
+阶段 E 会公开生成：
+
+```text
+reports/stage_e_attention_report.json
+reports/STAGE_E_SUMMARY.md
+reports/figures/stage_e_causal_mask.png
+reports/figures/stage_e_attention_weights.png
+notebooks/04_causal_self_attention.ipynb
+```
+
+阶段 E 的 `--execute` 只使用固定合成张量完成公式、因果性、梯度、dropout 和 Keras 语义对照，不读取阶段 C 的任何数据切分，也不保存权重。
 
 报告只保存复现所需的公开字段，不保存用户名、虚拟环境绝对路径、认证信息或完整本地命令。
 
@@ -210,6 +227,14 @@ bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
 
 生成样例使用同一最佳 checkpoint、固定 prompt 和 stateless seed，比较 greedy 与温度 `0.5/1.0/1.5`。样例能出现局部英文字符模式和换行，但不能保持人物、句法或长距离语义，这正是 Bigram 只看当前一个字符的预期限制。
 
+## 阶段 E 的学习闭环
+
+阶段 E 的完整结果见 [`reports/STAGE_E_SUMMARY.md`](reports/STAGE_E_SUMMARY.md)，机器可读证据见 [`reports/stage_e_attention_report.json`](reports/stage_e_attention_report.json)。主实现使用 `d_model=64`、4 个 head、每个 head 16 维，Q/K/V/O 四个无 bias 投影共有 16,384 个参数。
+
+我没有把 `keras.layers.MultiHeadAttention` 当作主实现，而是显式完成 `[B,T,C] → [B,H,T,D] → [B,H,T,T] → [B,T,C]` 的形状变化。恒等投影小矩阵与独立 NumPy 公式的输出误差不超过 `1e-6`；改变未来输入后，前缀输出和权重保持不变；所有未来位置权重为 0，未 dropout 的概率行和接近 1。全部投影变量都获得有限梯度，一次 SGD 更新真实改变参数。
+
+Keras 内置 MHA 只用于独立检查相同的形状、causal mask、前缀不变性和推理确定性。两层没有对齐随机投影，因此不比较绝对输出值。阶段 E 的 heatmap 来自固定合成输入和随机初始化权重，只能说明遮挡和形状，不能被解释为已经学到语言关系。
+
 ## 已知边界
 
 - 设备可用不代表后续长训练一定稳定，因此正式训练前仍需要单 batch 和短步数冒烟；
@@ -218,6 +243,8 @@ bash scripts/tf_python.sh scripts/build_stage_c_notebook.py
 - 字符数据只来自一份英文戏剧文本，不能代表开放域或中文分布；
 - 连续切分避免窗口跨界，但相邻集合仍来自同一作品；
 - 长度 128 的训练窗口只提供并行监督位置，Bigram 的有效上下文仍是 1 个字符；
+- 阶段 E 的 causal attention 可以建立“只能看当前和历史位置”的信息边界，但尚未加入位置表示，也没有在文本上训练；
+- future-token invariance 证明遮挡方向正确，不证明语言理解或长距离依赖已经学会；
 - token accuracy 容易被空格、换行和高频字符影响，不能单独表示文本质量；
 - 验证和测试都来自同一作品的连续后段，结果不能外推到其他作者、中文或开放域文本；
 - 后续字符模型、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。

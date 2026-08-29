@@ -15,6 +15,10 @@
 - `figures/stage_d_loss_curve.png`：训练与验证交叉熵曲线；
 - `figures/stage_d_baseline_comparison.png`：均匀、计数和可训练 Bigram 对照；
 - `figures/stage_d_transition_heatmap.png`：部分字符的已学习转移概率。
+- `stage_e_attention_report.json`：阶段 E 配置、公式参考、因果性、梯度、dropout 和 Keras 语义对照；
+- `STAGE_E_SUMMARY.md`：阶段 E 第一人称学习总结和实现边界；
+- `figures/stage_e_causal_mask.png`：长度 4 的下三角可见规则；
+- `figures/stage_e_attention_weights.png`：固定合成输入下第一个 head 的随机初始化注意力概率。
 
 后续模型权重、原始 TensorBoard event 和本地训练状态不会放在这里，它们保留
 在 Git 忽略目录；公开报告只保存必要指标和有限生成样例。
