@@ -1,0 +1,551 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_f_report.v1",
+  "status": "verified",
+  "generated_at_utc": "2026-08-29T14:36:25.734672+00:00",
+  "experiment_id": "stage-f-character-decoder-v1",
+  "config_fingerprint_sha256": "78f1e66423789864c5e2c091f580b5d17261880fbee27ec3f2d7f2b0ee8af000",
+  "runtime": {
+    "python_version": "3.13.15",
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1",
+    "trainable_variable_device": "/job:localhost/replica:0/task:0/device:GPU:0"
+  },
+  "configuration": {
+    "vocabulary_size": 66,
+    "context_length": 128,
+    "d_model": 128,
+    "num_heads": 4,
+    "head_dim": 32,
+    "num_layers": 4,
+    "d_ff": 512,
+    "embedding_dropout_rate": 0.1,
+    "attention_dropout_rate": 0.1,
+    "residual_dropout_rate": 0.1,
+    "layer_norm_epsilon": 1e-05,
+    "tie_token_embeddings": false
+  },
+  "vocabulary_contract": {
+    "vocabulary_size": 66,
+    "vocabulary_fingerprint": "ef3f24570594510a367a82b74d42ecca40e8f7150dd082fb799bcdcfdfaf13f7",
+    "vocabulary_manifest_read_during_execute": false
+  },
+  "theoretical_parameters": {
+    "token_embedding": 8448,
+    "position_embedding": 16384,
+    "attention_per_block": 65536,
+    "layer_norms_per_block": 512,
+    "feed_forward_per_block": 131712,
+    "one_block": 197760,
+    "all_blocks": 791040,
+    "final_layer_norm": 256,
+    "output_projection": 8448,
+    "total": 824576
+  },
+  "actual_parameters": {
+    "token_embedding": 8448,
+    "position_embedding": 16384,
+    "blocks": [
+      197760,
+      197760,
+      197760,
+      197760
+    ],
+    "all_blocks": 791040,
+    "final_layer_norm": 256,
+    "output_projection": 8448,
+    "total": 824576
+  },
+  "actual_parameter_count": 824576,
+  "trainable_variable_count": 53,
+  "shape_trace": {
+    "input_ids": [
+      2,
+      16
+    ],
+    "token_embedding": [
+      2,
+      16,
+      128
+    ],
+    "position_embedding": [
+      16,
+      128
+    ],
+    "combined_embedding": [
+      2,
+      16,
+      128
+    ],
+    "block_outputs": [
+      [
+        2,
+        16,
+        128
+      ],
+      [
+        2,
+        16,
+        128
+      ],
+      [
+        2,
+        16,
+        128
+      ],
+      [
+        2,
+        16,
+        128
+      ]
+    ],
+    "attention_scores": [
+      [
+        2,
+        4,
+        16,
+        16
+      ],
+      [
+        2,
+        4,
+        16,
+        16
+      ],
+      [
+        2,
+        4,
+        16,
+        16
+      ],
+      [
+        2,
+        4,
+        16,
+        16
+      ]
+    ],
+    "final_hidden": [
+      2,
+      16,
+      128
+    ],
+    "logits": [
+      2,
+      16,
+      66
+    ]
+  },
+  "maximum_context_logits_shape": [
+    1,
+    128,
+    66
+  ],
+  "causality": {
+    "prefix_length": 8,
+    "prefix_logit_max_abs_difference": 0.0,
+    "layers": [
+      {
+        "layer_index": 0,
+        "prefix_score_max_abs_difference": 0.0,
+        "future_attention_max": 0.0,
+        "row_sum_max_abs_error": 1.1920928955078125e-07
+      },
+      {
+        "layer_index": 1,
+        "prefix_score_max_abs_difference": 0.0,
+        "future_attention_max": 0.0,
+        "row_sum_max_abs_error": 1.1920928955078125e-07
+      },
+      {
+        "layer_index": 2,
+        "prefix_score_max_abs_difference": 0.0,
+        "future_attention_max": 0.0,
+        "row_sum_max_abs_error": 1.1920928955078125e-07
+      },
+      {
+        "layer_index": 3,
+        "prefix_score_max_abs_difference": 0.0,
+        "future_attention_max": 0.0,
+        "row_sum_max_abs_error": 1.1920928955078125e-07
+      }
+    ],
+    "passed": true
+  },
+  "position_representation": {
+    "same_token_embedding_max_abs_difference": 0.0,
+    "position_embedding_max_abs_difference": 0.0972181111574173,
+    "combined_embedding_max_abs_difference": 0.0972181111574173,
+    "passed": true
+  },
+  "gradients": {
+    "synthetic_cross_entropy": 4.819076061248779,
+    "trainable_variable_count": 53,
+    "gradient_count": 53,
+    "all_gradients_finite": true,
+    "all_gradient_norms_nonzero": true,
+    "variable_gradients": [
+      {
+        "variable": "character_decoder_only_gpt/token_embedding/embeddings",
+        "present": true,
+        "finite": true,
+        "norm": 6.356631755828857
+      },
+      {
+        "variable": "character_decoder_only_gpt/position_embedding/embeddings",
+        "present": true,
+        "finite": true,
+        "norm": 6.599213123321533
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/layer_norm_1/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.24419836699962616
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/layer_norm_1/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.5397993922233582
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/causal_self_attention/query_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.1806013584136963
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/causal_self_attention/key_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.1940487623214722
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/causal_self_attention/value_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 2.552377700805664
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/causal_self_attention/output_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 2.596198081970215
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/layer_norm_2/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.13678425550460815
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/layer_norm_2/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.1850299835205078
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/feed_forward/expand/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 2.5256221294403076
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/feed_forward/expand/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.2877804636955261
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/feed_forward/contract/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 2.4334216117858887
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_0/feed_forward/contract/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.3669379651546478
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/layer_norm_1/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.17618055641651154
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/layer_norm_1/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.23108232021331787
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/causal_self_attention/query_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.4185503125190735
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/causal_self_attention/key_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.4243980348110199
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/causal_self_attention/value_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.8093080520629883
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/causal_self_attention/output_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.8471614122390747
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/layer_norm_2/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.09114906191825867
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/layer_norm_2/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.09333931654691696
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/feed_forward/expand/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.558444857597351
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/feed_forward/expand/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.155847430229187
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/feed_forward/contract/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.5350712537765503
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_1/feed_forward/contract/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.20312638580799103
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/layer_norm_1/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.12408021837472916
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/layer_norm_1/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.15154284238815308
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/causal_self_attention/query_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.2331347018480301
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/causal_self_attention/key_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.23180624842643738
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/causal_self_attention/value_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.3435783386230469
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/causal_self_attention/output_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.2094842195510864
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/layer_norm_2/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.0636296421289444
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/layer_norm_2/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.06397514790296555
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/feed_forward/expand/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.1479157209396362
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/feed_forward/expand/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.10349605232477188
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/feed_forward/contract/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.128650188446045
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_2/feed_forward/contract/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.1276099979877472
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/layer_norm_1/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.09480663388967514
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/layer_norm_1/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.09273140132427216
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/causal_self_attention/query_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.15746468305587769
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/causal_self_attention/key_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.16578887403011322
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/causal_self_attention/value_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.0095348358154297
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/causal_self_attention/output_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 1.0674842596054077
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/layer_norm_2/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.04863816127181053
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/layer_norm_2/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.0497107096016407
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/feed_forward/expand/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.9211901426315308
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/feed_forward/expand/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.07776819169521332
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/feed_forward/contract/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 0.9157302975654602
+      },
+      {
+        "variable": "character_decoder_only_gpt/block_3/feed_forward/contract/bias",
+        "present": true,
+        "finite": true,
+        "norm": 0.10353667289018631
+      },
+      {
+        "variable": "character_decoder_only_gpt/final_layer_norm/gamma",
+        "present": true,
+        "finite": true,
+        "norm": 0.21439194679260254
+      },
+      {
+        "variable": "character_decoder_only_gpt/final_layer_norm/beta",
+        "present": true,
+        "finite": true,
+        "norm": 0.20536912977695465
+      },
+      {
+        "variable": "character_decoder_only_gpt/vocabulary_projection/kernel",
+        "present": true,
+        "finite": true,
+        "norm": 2.0522165298461914
+      }
+    ],
+    "parameters_unchanged": true,
+    "optimizer_created": false,
+    "optimizer_update_performed": false,
+    "passed": true
+  },
+  "dropout": {
+    "inference_repeat_max_abs_difference": 0.0,
+    "training_repeat_max_abs_difference": 3.7015838623046875,
+    "training_vs_inference_max_abs_difference": 3.10146164894104,
+    "embedding_dropout_active": true,
+    "attention_dropout_active": true,
+    "residual_dropout_active": true,
+    "passed": true
+  },
+  "serialization": {
+    "memory_round_trip_max_abs_difference": 0.0,
+    "temporary_keras_round_trip_max_abs_difference": 0.0,
+    "temporary_artifact_removed": true,
+    "persistent_weight_artifact_created": false,
+    "passed": true
+  },
+  "checks": {
+    "demo_shape": true,
+    "maximum_context_shape": true,
+    "parameter_formula_matches": true,
+    "parameter_actual_matches": true,
+    "variable_count": true,
+    "causality": true,
+    "position_embedding": true,
+    "gradients": true,
+    "dropout": true,
+    "serialization": true
+  },
+  "boundaries": {
+    "external_api_used": false,
+    "raw_or_processed_text_read": false,
+    "data_split_read": false,
+    "stage_d_test_metrics_used": false,
+    "language_model_trained": false,
+    "optimizer_update_performed": false,
+    "weights_persisted": false,
+    "checkpoint_created": false,
+    "is_decoder_only_gpt_architecture": true,
+    "is_trained_language_model": false
+  }
+}
