@@ -1,6 +1,6 @@
 {
   "schema_version": "tiny_tf_gpt.foundations.v1",
-  "generated_at_utc": "2026-08-23T18:51:53.673050+00:00",
+  "generated_at_utc": "2026-08-29T09:18:56.445155+00:00",
   "gradient_check": {
     "function": "y=(w*x+b)^2",
     "inputs": {

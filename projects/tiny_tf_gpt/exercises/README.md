@@ -3,10 +3,12 @@
 这里保存我需要亲自计算、补全或解释的练习。完整参考实现仍保存在 `src/`，
 不会为了练习而故意让主项目代码残缺。
 
-准备阶段已经提供第一个检查点：
+当前检查点建议按以下顺序完成：
 
 - [`01_gradient_check.md`](01_gradient_check.md)：手算 `y=(wx+b)^2` 的梯度，
   再与 `reports/foundations_report.json` 中的 TensorFlow 结果比较。
+- [`02_tensor_shapes_and_broadcasting.md`](02_tensor_shapes_and_broadcasting.md)：追踪 rank、shape、广播、矩阵乘法和动态批大小。
+- [`03_minibatch_and_tf_data.md`](03_minibatch_and_tf_data.md)：解释一次 mini-batch 更新、`tf.data` 顺序和训练/测试边界。
 
 完成练习时，我应当先写自己的推导，再查看报告。是否完成由我实际复述和
 理解决定，不能因为参考代码已经存在就自动记为完成。

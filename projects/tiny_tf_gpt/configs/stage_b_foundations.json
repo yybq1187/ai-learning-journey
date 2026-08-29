@@ -1,0 +1,11 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_b.v1",
+  "seed": 20260829,
+  "sample_count": 50,
+  "test_stride": 5,
+  "batch_size": 7,
+  "epochs": 80,
+  "learning_rate": 0.05,
+  "feature_scale": 2.0,
+  "enable_op_determinism": true
+}

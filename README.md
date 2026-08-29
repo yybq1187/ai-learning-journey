@@ -30,8 +30,9 @@
 这条主线仍然是小规模、受控条件下的学习实验，不是通用数学基准，也不代表我训练或微调了大模型。完整过程索引见 [`LEARNING_LOG.md`](LEARNING_LOG.md)，最初的学习行动计划保存在 PDF 中。
 
 在阶段七之后，我另外建立了 [`projects/tiny_tf_gpt/`](projects/tiny_tf_gpt/)，
-补充此前项目中缺少的模型基础实现。当前只完成 TensorFlow 环境、CPU/GPU
-实算、自动微分和最小训练闭环，还没有训练语言模型。
+补充此前项目中缺少的模型基础实现。当前已经完成阶段 A 的 TensorFlow 环境、
+CPU/GPU 实算和复现协议，以及阶段 B 的张量形状、mini-batch、`tf.data`、
+手工/Keras 梯度更新和 eager/`@tf.function` 对照；还没有训练语言模型。
 
 ## 仓库内容
 

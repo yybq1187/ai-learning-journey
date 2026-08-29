@@ -1,6 +1,6 @@
 {
   "schema_version": "tiny_tf_gpt.environment_report.v1",
-  "generated_at_utc": "2026-08-23T18:51:16.705964+00:00",
+  "generated_at_utc": "2026-08-29T09:18:15.223502+00:00",
   "runtime": {
     "python_version": "3.13.15",
     "tensorflow_version": "2.21.0",
@@ -68,7 +68,7 @@
         1.5800000429153442,
         -0.8799999952316284
       ],
-      "latency_ms": 303.991
+      "latency_ms": 320.512
     },
     "gpu": {
       "requested_device": "/GPU:0",
@@ -94,7 +94,7 @@
         1.5800000429153442,
         -0.8799999952316284
       ],
-      "latency_ms": 1372.394
+      "latency_ms": 1525.449
     }
   },
   "summary": {

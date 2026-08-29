@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-“环境与复现协议”准备阶段已经完成并验证。当前已经建立独立环境、工程骨架、自动微分示例、设备实算检查、依赖锁定和自动化测试；还没有下载训练语料，也没有训练 GPT 模型。
+阶段 A“项目边界、环境与复现协议”和阶段 B“张量、自动微分与 `tf.data` 基础”已经完成并验证。我已经建立独立环境、工程骨架、CPU/GPU 实算检查、张量与广播示例、两种梯度更新方式、可复现 mini-batch 流水线、eager/`@tf.function` 对照和已执行 Notebook；还没有下载文本语料，也没有训练 GPT 模型。
 
 我会把后续状态明确区分为：
 
@@ -35,10 +35,13 @@ wsl.exe -d Ubuntu
 在 WSL 中执行：
 
 ```bash
-cd /mnt/e/work/project/projects/tiny_tf_gpt
+# 先进入仓库根目录，再进入本项目。
+cd projects/tiny_tf_gpt
 bash scripts/setup_wsl.sh
 bash scripts/tf_python.sh scripts/check_environment.py
 bash scripts/tf_python.sh scripts/run_foundations.py
+bash scripts/tf_python.sh scripts/run_stage_b.py
+bash scripts/tf_python.sh scripts/build_stage_b_notebook.py
 bash scripts/tf_python.sh -m unittest discover -s tests -v
 ```
 
@@ -70,6 +73,13 @@ reports/environment_report.json
 reports/foundations_report.json
 ```
 
+阶段 B 会生成：
+
+```text
+reports/stage_b_foundations_report.json
+notebooks/01_tensorflow_and_data.ipynb
+```
+
 报告只保存复现所需的公开字段，不保存用户名、虚拟环境绝对路径、认证信息或完整本地命令。
 
 `setup_wsl.sh` 会按照 TensorFlow 官方说明，在项目 `.venv` 内配置 NVIDIA
@@ -90,6 +100,8 @@ tiny_tf_gpt/
 ├── configs/                   # 可复现的环境与实验配置
 ├── data/                      # 数据边界说明；原始和缓存数据默认忽略
 ├── docs/                      # 环境和学习说明
+├── exercises/                 # 需要我回看、手算和解释的学习检查点
+├── notebooks/                 # 保存真实输出的只读学习 Notebook
 ├── reports/                   # 可公开的脱敏报告
 ├── scripts/                   # 环境安装、检查和基础示例入口
 ├── src/tiny_tf_gpt/           # 可复用 Python 包
@@ -120,9 +132,22 @@ tiny_tf_gpt/
 以上准备项已经在 2026-08-24 完成。实际结果见
 [`reports/PREPARATION_SUMMARY.md`](reports/PREPARATION_SUMMARY.md)。
 
+## 阶段 B 的学习闭环
+
+阶段 B 的完整结果见
+[`reports/STAGE_B_SUMMARY.md`](reports/STAGE_B_SUMMARY.md)，核心代码分为：
+
+- `foundations/tensor_ops.py`：标量、向量、矩阵、批量张量、广播、矩阵乘法、reshape、transpose、gather 和动态批大小；
+- `data/pipeline.py`：先划分训练/测试 ID，再执行 `shuffle → map → batch → prefetch`；
+- `foundations/linear_regression.py`：同一数据和初始化下对比手工 `assign_sub` 与 Keras SGD；
+- `foundations/execution_modes.py`：对比 eager 与 `@tf.function` 的输出、梯度和动态输入签名。
+
+当前固定配置使用 50 条自生成无噪声样本，其中 40 条训练、10 条测试。两种更新方式都把训练 MSE 从约 8.76 降到约 `2.31e-12`，并学到 `w≈3、b≈2`。这个接近精确解的结果来自非常简单的线性无噪声数据，只证明基础训练程序正确，不代表复杂模型的泛化能力。
+
 ## 已知边界
 
 - 设备可用不代表后续长训练一定稳定，因此正式训练前仍需要单 batch 和短步数冒烟；
 - TensorFlow 设备识别不是充分证据，项目使用真实张量计算和梯度更新作为验收；
 - 当前基础示例不是语言模型训练结果；
+- 当前 `tf.data` 示例使用自生成线性数据，还没有涉及文本窗口和 tokenizer；
 - 后续字符模型、WordPiece 模型和最小指令微调仍需要按独立阶段实现与验收。

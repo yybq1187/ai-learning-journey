@@ -9,6 +9,8 @@ matplotlib>=3.9,<4
 seaborn>=0.13,<0.14
 jupyterlab>=4.4,<5
 nbconvert>=7.16,<8
+nbformat>=5.10,<6
+nbclient>=0.10,<0.12
 streamlit>=1.45,<2
 
 # uv 创建的虚拟环境默认不包含 pip；显式安装后可以使用熟悉的
