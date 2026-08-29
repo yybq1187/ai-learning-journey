@@ -1,0 +1,14 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_e.v1",
+  "experiment_id": "stage-e-causal-attention-v1",
+  "seed": 20260829,
+  "d_model": 64,
+  "num_heads": 4,
+  "head_dim": 16,
+  "dropout_rate": 0.1,
+  "use_bias": false,
+  "mask_example_length": 4,
+  "demo_batch_size": 2,
+  "demo_sequence_length": 8,
+  "comparison_atol": 1e-6
+}
