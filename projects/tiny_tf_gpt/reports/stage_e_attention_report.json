@@ -1,0 +1,277 @@
+{
+  "schema_version": "tiny_tf_gpt.stage_e_report.v1",
+  "status": "verified",
+  "generated_at_utc": "2026-08-29T13:13:06.754221+00:00",
+  "experiment_id": "stage-e-causal-attention-v1",
+  "config_fingerprint_sha256": "812f1579809e99fe9e6ee79f4d82aa624d3395c7894259de722bb7ef4f71e2dd",
+  "runtime": {
+    "python_version": "3.13.15",
+    "tensorflow_version": "2.21.0",
+    "keras_version": "3.15.1",
+    "trainable_variable_device": "/job:localhost/replica:0/task:0/device:GPU:0"
+  },
+  "configuration": {
+    "seed": 20260829,
+    "d_model": 64,
+    "num_heads": 4,
+    "head_dim": 16,
+    "dropout_rate": 0.1,
+    "use_bias": false,
+    "demo_batch_size": 2,
+    "demo_sequence_length": 8,
+    "comparison_atol": 1e-06
+  },
+  "parameter_count": 16384,
+  "expected_parameter_count": 16384,
+  "causal_mask": {
+    "shape": [
+      4,
+      4
+    ],
+    "values": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "meaning": "key_position <= query_position",
+    "applied_before_softmax": true
+  },
+  "formula_reference": {
+    "execution_device_policy": "CPU for strict float32 formula tolerance",
+    "input_shape": [
+      1,
+      4,
+      4
+    ],
+    "output_shape": [
+      1,
+      4,
+      4
+    ],
+    "attention_shape": [
+      1,
+      1,
+      4,
+      4
+    ],
+    "raw_scores": [
+      [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        2.0
+      ]
+    ],
+    "masked_scores": [
+      [
+        0.5,
+        -1000000000.0,
+        -1000000000.0,
+        -1000000000.0
+      ],
+      [
+        0.0,
+        0.5,
+        -1000000000.0,
+        -1000000000.0
+      ],
+      [
+        0.5,
+        0.5,
+        1.0,
+        -1000000000.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "reference_weights": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.37754066879814546,
+        0.6224593312018546,
+        0.0,
+        0.0
+      ],
+      [
+        0.274068619061197,
+        0.274068619061197,
+        0.45186276187760605,
+        0.0
+      ],
+      [
+        0.17487770452710943,
+        0.17487770452710943,
+        0.17487770452710943,
+        0.4753668864186717
+      ]
+    ],
+    "output_max_abs_difference": 3.4522329661612616e-08,
+    "score_max_abs_difference": 2.579054364515443e-08,
+    "passed": true
+  },
+  "custom_attention": {
+    "prefix_length": 4,
+    "shapes": {
+      "inputs": [
+        2,
+        8,
+        64
+      ],
+      "query_projected": [
+        2,
+        8,
+        64
+      ],
+      "key_projected": [
+        2,
+        8,
+        64
+      ],
+      "value_projected": [
+        2,
+        8,
+        64
+      ],
+      "query_heads": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "key_heads": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "value_heads": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "scores": [
+        2,
+        4,
+        8,
+        8
+      ],
+      "output": [
+        2,
+        8,
+        64
+      ],
+      "attention_scores": [
+        2,
+        4,
+        8,
+        8
+      ]
+    },
+    "prefix_output_max_abs_difference": 0.0,
+    "prefix_score_max_abs_difference": 0.0,
+    "future_attention_max": 0.0,
+    "row_sum_max_abs_error": 1.1920928955078125e-07,
+    "inference_repeat_output_max_abs_difference": 0.0,
+    "inference_repeat_score_max_abs_difference": 0.0,
+    "passed": true
+  },
+  "gradient_and_dropout": {
+    "trainable_variable_count": 4,
+    "gradient_count": 4,
+    "gradient_norms": [
+      0.2673049569129944,
+      0.2530585527420044,
+      0.5744454860687256,
+      0.39826351404190063
+    ],
+    "all_gradients_finite": true,
+    "nonzero_gradient_count": 4,
+    "max_parameter_change": 5.8084726333618164e-05,
+    "dropout_training_output_differs_from_inference": true,
+    "dropout_output_max_abs_difference": 1.0208162069320679,
+    "returned_scores_are_pre_dropout": true,
+    "returned_score_max_abs_difference": 0.0,
+    "training_scores_future_attention_max": 0.0,
+    "language_model_training_performed": false,
+    "passed": true
+  },
+  "keras_semantic_reference": {
+    "comparison_scope": "shape_and_causal_semantics_not_projection_value_equality",
+    "output_shape": [
+      2,
+      8,
+      64
+    ],
+    "attention_shape": [
+      2,
+      4,
+      8,
+      8
+    ],
+    "prefix_output_max_abs_difference": 0.0,
+    "prefix_score_max_abs_difference": 0.0,
+    "future_attention_max": 0.0,
+    "inference_repeat_output_max_abs_difference": 0.0,
+    "inference_repeat_score_max_abs_difference": 0.0,
+    "passed": true
+  },
+  "boundaries": {
+    "external_api_used": false,
+    "language_model_trained": false,
+    "stage_c_data_read": false,
+    "stage_d_test_metrics_used": false,
+    "weights_saved": false,
+    "attention_visualization_is_learned_language_evidence": false,
+    "is_transformer_block": false,
+    "is_gpt": false
+  }
+}
